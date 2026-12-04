@@ -37,7 +37,7 @@ To restore, choose all parts of one backup in **⋯ → Backup**.
 
 ## Manual backup format
 
-A backup is one or more ZIP parts of up to 80 MB each; a part holds as many files as fit, so most backups are a single ZIP. The first part contains `kanbonk-backup.json`:
+A backup is one ZIP of any size (Zip64 past 4 GB). It is built from references to the stored files and streamed to disk, so it never has to fit in memory. Backups made by earlier versions may come in several parts; restore takes them all at once. The first part contains `kanbonk-backup.json`:
 
 ```json
 {

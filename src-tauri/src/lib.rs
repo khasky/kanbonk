@@ -74,9 +74,18 @@ mod backup_folder {
         let dir = header(&request, "x-dir")?;
         let path = backup_file(&dir, &header(&request, "x-name")?)?;
         fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-        // Write next to the target and rename, so a crash never leaves a truncated ZIP under the real name.
+        // The file arrives in chunks, so a backup of any size never sits in memory whole: the first chunk starts
+        // the file, later ones append, and the last renames it. Writing next to the target means a crash never
+        // leaves a cut-off ZIP under the real name.
+        write_chunk(&path, data, header(&request, "x-first")? == "1", header(&request, "x-last")? == "1")
+    }
+
+    fn write_chunk(path: &std::path::Path, data: &[u8], first: bool, last: bool) -> Result<(), String> {
         let partial = path.with_extension("zip.partial");
-        fs::write(&partial, data).and_then(|_| fs::rename(&partial, &path)).map_err(|e| { let _ = fs::remove_file(&partial); e.to_string() })
+        let result = fs::OpenOptions::new().create(true).write(true).append(!first).truncate(first).open(&partial)
+            .and_then(|mut file| std::io::Write::write_all(&mut file, data))
+            .and_then(|_| if last { fs::rename(&partial, path) } else { Ok(()) });
+        result.map_err(|e| { let _ = fs::remove_file(&partial); e.to_string() })
     }
 
     #[tauri::command]
@@ -107,6 +116,23 @@ mod backup_folder {
             backup_remove(dir_str.clone(), "kanbonk-auto-1-1of1.zip".into()).unwrap();
             assert!(backup_list(dir_str.clone()).unwrap().is_empty());
             assert!(dir.join("notes.zip").exists());
+            fs::remove_dir_all(&dir).unwrap();
+        }
+
+        #[test]
+        fn joins_chunks_and_shows_the_file_only_after_the_last() {
+            let dir = std::env::temp_dir().join(format!("kanbonk-chunks-{}", std::process::id()));
+            fs::create_dir_all(&dir).unwrap();
+            let path = dir.join("kanbonk-auto-x-1of1.zip");
+            fs::write(dir.join("kanbonk-auto-x-1of1.zip.partial"), b"stale").unwrap();
+            write_chunk(&path, b"ab", true, false).unwrap();
+            write_chunk(&path, b"cd", false, false).unwrap();
+            assert!(!path.exists());
+            write_chunk(&path, b"e", false, true).unwrap();
+            assert_eq!(fs::read(&path).unwrap(), b"abcde");
+            assert!(!dir.join("kanbonk-auto-x-1of1.zip.partial").exists());
+            write_chunk(&path, b"new", true, true).unwrap();
+            assert_eq!(fs::read(&path).unwrap(), b"new");
             fs::remove_dir_all(&dir).unwrap();
         }
     }

@@ -33,7 +33,7 @@ export async function saveFile(blob: Blob, name: string): Promise<boolean> {
     ]);
     const path = await save({ defaultPath: name });
     if (!path) return false;
-    await writeFile(path, new Uint8Array(await blob.arrayBuffer()));
+    await writeFile(path, blob.stream());
     return true;
   }
   const url = URL.createObjectURL(blob);
@@ -105,9 +105,17 @@ async function tauriFolder(dir: string): Promise<BackupDestination> {
   return {
     label: dir,
     write: async (name, blob) => {
-      await invoke("backup_write", new Uint8Array(await blob.arrayBuffer()), {
-        headers: { "x-dir": encodeURIComponent(dir), "x-name": encodeURIComponent(name) },
-      });
+      // In chunks, so a backup of any size never has to fit in memory.
+      const chunk = 32 * 1024 * 1024;
+      for (let start = 0; start === 0 || start < blob.size; start += chunk)
+        await invoke("backup_write", new Uint8Array(await blob.slice(start, start + chunk).arrayBuffer()), {
+          headers: {
+            "x-dir": encodeURIComponent(dir),
+            "x-name": encodeURIComponent(name),
+            "x-first": start === 0 ? "1" : "0",
+            "x-last": start + chunk >= blob.size ? "1" : "0",
+          },
+        });
     },
     list: () => invoke<string[]>("backup_list", { dir }),
     remove: async (name) => {
@@ -128,9 +136,8 @@ export async function folderDestination(folder: BackupFolder, interactive: boole
   return {
     label: handle.name,
     write: async (name, blob) => {
-      const writable = await (await handle.getFileHandle(name, { create: true })).createWritable();
-      await writable.write(blob);
-      await writable.close();
+      // Streamed: the browser writes to a temporary file and puts it in place only once the stream closes.
+      await blob.stream().pipeTo(await (await handle.getFileHandle(name, { create: true })).createWritable());
     },
     list: async () => {
       const names: string[] = [];

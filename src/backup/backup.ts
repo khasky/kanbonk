@@ -1,4 +1,3 @@
-import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import { sha256 } from "@noble/hashes/sha2.js";
 import {
   isApprovals,
@@ -13,6 +12,7 @@ import {
 import { loadAttachment, saveAttachment } from "../lib/storage";
 import { mergeStates, type SyncConflict } from "../sync/sync";
 import { t } from "../i18n";
+import { crc32Update, readChunks, unzipBlob, zipBlob, type ZipEntry } from "./zipStream";
 
 interface BackupFile {
   id: string;
@@ -242,14 +242,15 @@ function groupFiles(files: BackupFile[], maxBytes: number): BackupFile[][] {
 export async function* createBackupParts(
   state: AppState,
   read = loadAttachment,
-  maxBytes = 80 * 1024 * 1024,
+  /** Splits the backup into ZIPs of about this size; by default it is one ZIP however large, streamed to disk. */
+  maxBytes = Number.POSITIVE_INFINITY,
 ): AsyncGenerator<BackupPart> {
   const { ids, unavailable } = backupFiles(state);
   const files: BackupFile[] = [];
   for (const id of ids) {
     const blob = await read(id);
     if (!blob) throw new Error(t("backup.fileMissing", { id }));
-    files.push({ id, type: blob.type, size: blob.size, hash: await hash(blob) });
+    files.push({ id, type: blob.type, size: blob.size, hash: (await digest(blob)).hash });
   }
   const groups = groupFiles(files, maxBytes);
   const backupId = newId();
@@ -264,20 +265,20 @@ export async function* createBackupParts(
   };
   const stamp = new Date().toISOString().slice(0, 10);
   for (let index = 0; index < groups.length; index++) {
-    const entries: Record<string, Uint8Array> = { "backup-id.txt": strToU8(backupId) };
-    if (index === 0) entries[manifestName] = strToU8(JSON.stringify(manifest));
+    const entries: ZipEntry[] = [{ name: "backup-id.txt", data: new Blob([backupId]) }];
+    if (index === 0) entries.push({ name: manifestName, data: new Blob([JSON.stringify(manifest)]) });
     for (const file of groups[index]) {
       const blob = await read(file.id);
       if (!blob || blob.size !== file.size || blob.type !== file.type)
         throw new Error(t("backup.fileChanged", { id: file.id }));
-      const data = new Uint8Array(await blob.arrayBuffer());
-      if ((await hash(data)) !== file.hash) throw new Error(t("backup.fileChanged", { id: file.id }));
-      entries[`files/${file.id}`] = data;
+      // Read again to check nothing changed since the manifest was written; the same pass gives the ZIP its CRC.
+      const { hash: current, crc } = await digest(blob);
+      if (current !== file.hash) throw new Error(t("backup.fileChanged", { id: file.id }));
+      entries.push({ name: `files/${file.id}`, data: blob, crc });
     }
-    const archive = zipSync(entries, { level: 0 });
     yield {
       name: `${stamp}-kanbonk-${backupId.slice(0, 8)}-${index + 1}of${groups.length}.zip`,
-      blob: new Blob([new Uint8Array(archive)], { type: "application/zip" }),
+      blob: await zipBlob(entries),
       index: index + 1,
       total: groups.length,
       unavailable,
@@ -326,11 +327,18 @@ function readManifest(raw: unknown): BackupManifest {
   return raw as unknown as BackupManifest;
 }
 
-async function hash(data: Uint8Array | Blob): Promise<string> {
-  const bytes = data instanceof Blob ? new Uint8Array(await data.arrayBuffer()) : data;
-  const digest = sha256(bytes);
-  return Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join("");
+/** The SHA-256 and CRC-32 of a file, read as a stream so a large file is never held in memory whole. */
+async function digest(blob: Blob): Promise<{ hash: string; crc: number }> {
+  const sum = sha256.create();
+  let crc = 0;
+  await readChunks(blob, (chunk) => {
+    sum.update(chunk);
+    crc = crc32Update(crc, chunk);
+  });
+  return { hash: Array.from(sum.digest(), (byte) => byte.toString(16).padStart(2, "0")).join(""), crc };
 }
+
+const hash = async (blob: Blob) => (await digest(blob)).hash;
 
 export async function restoreBackup(
   parts: File[],
@@ -341,31 +349,31 @@ export async function restoreBackup(
   if (!parts.length) throw new Error(t("backup.selectParts"));
   let manifest: BackupManifest | undefined;
   let backupId = "";
-  const found = new Map<string, { size: number; hash: string }>();
+  const found = new Map<string, { size: number; hash: string; data: Blob }>();
   for (const part of parts) {
-    let entries: Record<string, Uint8Array>;
+    let entries: Map<string, Blob>;
     try {
-      entries = unzipSync(new Uint8Array(await part.arrayBuffer()));
+      entries = await unzipBlob(part);
     } catch {
       throw new Error(t("backup.zipUnreadable", { name: part.name }));
     }
-    const id = entries["backup-id.txt"] ? strFromU8(entries["backup-id.txt"]) : "";
+    const id = (await entries.get("backup-id.txt")?.text()) ?? "";
     if (!id || (backupId && id !== backupId)) throw new Error(t("backup.differentBackups"));
     backupId = id;
-    const manifestEntry = entries[manifestName] ?? entries[legacyManifestName];
+    const manifestEntry = entries.get(manifestName) ?? entries.get(legacyManifestName);
     if (manifestEntry) {
       if (manifest) throw new Error(t("backup.severalManifests"));
       try {
-        manifest = readManifest(JSON.parse(strFromU8(manifestEntry)));
+        manifest = readManifest(JSON.parse(await manifestEntry.text()));
       } catch (cause) {
         throw new Error(t("backup.manifestUnreadable", { error: String(cause) }));
       }
     }
-    for (const [path, data] of Object.entries(entries)) {
+    for (const [path, data] of entries) {
       if (path === "backup-id.txt" || path === manifestName || path === legacyManifestName) continue;
       const fileId = path.match(/^files\/([a-z0-9-]+)$/i)?.[1];
       if (!fileId || found.has(fileId)) throw new Error(t("backup.invalidFile", { path }));
-      found.set(fileId, { size: data.length, hash: await hash(data) });
+      found.set(fileId, { size: data.size, hash: await hash(data), data });
     }
   }
   if (!manifest || manifest.id !== backupId || manifest.parts !== parts.length)
@@ -381,12 +389,7 @@ export async function restoreBackup(
       throw new Error(t("backup.fileConflict", { id }));
   }
   const merged = mergeStates(current, manifest.state);
-  for (const part of parts) {
-    const entries = unzipSync(new Uint8Array(await part.arrayBuffer()));
-    for (const [path, data] of Object.entries(entries)) {
-      const id = path.match(/^files\/([a-z0-9-]+)$/i)?.[1];
-      if (id && !(await read(id))) await write(id, new Blob([new Uint8Array(data)], { type: expected.get(id)!.type }));
-    }
-  }
+  for (const [id, { data }] of found)
+    if (!(await read(id))) await write(id, new Blob([data], { type: expected.get(id)!.type }));
   return { ...merged, files: expected.size, unavailable: manifest.unavailable };
 }
