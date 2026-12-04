@@ -1,0 +1,73 @@
+# Releasing (maintainers)
+
+The runbook for cutting a release: what to run, what the tag triggers and what ends up on the release page.
+
+## Before any release
+
+Releases are cut from `main`, and every build comes from a `v*` tag on it. Rehearse the packaging when the Tauri config, the icons, the Android project or a platform dependency changed: a manual run builds every platform and keeps the files as workflow artifacts without publishing anything.
+
+```bash
+gh workflow run Release --ref main
+```
+
+## The first release
+
+The first tag takes `--first-release`: it tags the version already in `package.json` instead of bumping it.
+
+```bash
+pnpm release --first-release --dry-run
+pnpm release --first-release
+git push --follow-tags origin main
+```
+
+The flag must not be reused: a second run would tag a version that already exists.
+
+## A normal release
+
+```bash
+pnpm release --dry-run   # prints the computed version and changelog section, writes nothing
+pnpm release
+git push --follow-tags origin main
+```
+
+`pnpm release` ([`commit-and-tag-version`](https://github.com/absolute-version/commit-and-tag-version)) derives the next version from the Conventional Commits since the last `v*` tag (a breaking change bumps major, `feat` minor, anything else patch) and writes it to every version file in lockstep: `package.json`, `src-tauri/tauri.conf.json`, `extension/manifest.json`, `src-tauri/Cargo.toml` and `src-tauri/Cargo.lock`. Android takes its version code and name from `tauri.conf.json`. It then writes the `CHANGELOG.md` section, commits `chore(release): <version>` and tags it. `--release-as minor` or `--release-as 1.0.0` overrides the derived version.
+
+## What the tag triggers
+
+Pushing the tag starts [`.github/workflows/release.yml`](../.github/workflows/release.yml):
+
+| Job | Does |
+| --- | --- |
+| `checks` | the CI workflow: lint, unit tests, builds, browser tests |
+| `create-release` | creates the release as a draft |
+| `desktop` | Windows x64 and ARM64, Linux x64 and ARM64, macOS Apple Silicon and Intel, with `tauri build` |
+| `android` | a signed universal APK and App Bundle |
+| `web-and-extension` | the static web app and the Chromium extension (Chrome, Edge, Brave, Opera), zipped |
+| `finalize-release` | replaces the placeholder notes with the version's `CHANGELOG.md` section |
+
+Each build job names its files `Kanbonk-<version>-<os>-<arch>[-setup].<ext>` (`scripts/rename-release-assets.mjs`) before uploading. The draft is never published automatically: check the files, then publish it on the Releases page.
+
+## Secrets
+
+| Secret | Used for |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | the release keystore, `base64 -w0 kanbonk.jks` |
+| `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | its key alias and password (one password for the store and the key) |
+| `GITLAB_TOKEN`, `CODEBERG_TOKEN`, `BITBUCKET_TOKEN` | the mirrors in `mirror.yml`; a host whose secret is empty is skipped |
+
+The Android job fails without the keystore: an unsigned release APK does not install. Desktop installers are unsigned, so Windows SmartScreen and macOS Gatekeeper warn on first launch.
+
+## Not built
+
+- iOS: needs an Apple developer account and signing certificates.
+- Firefox: the extension's background service worker is Chromium-only in its manifest.
+
+## When a release goes wrong
+
+Delete the draft and the tag, fix the cause on `main`, and release again:
+
+```bash
+gh release delete vX.Y.Z --yes
+git push origin :refs/tags/vX.Y.Z
+git tag -d vX.Y.Z
+```
