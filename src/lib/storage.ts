@@ -3,80 +3,19 @@ import { migrateLegacyState } from "../model/legacy";
 import { t } from "../i18n";
 import { attachmentStore, databaseName } from "./database";
 
-const legacyDatabaseName = "listva";
-
-// "app" comes last: the copy of a legacy database counts as finished once the state is in place.
 const storeNames = [attachmentStore, "backups", "settings", "app"] as const;
 type StoreName = (typeof storeNames)[number];
 
-/** Opens a database; with existingOnly, resolves undefined instead of creating a missing one. */
-function open(name: string, existingOnly = false): Promise<IDBDatabase | undefined> {
+function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(name, 2);
-    request.onupgradeneeded = (event) => {
-      if (existingOnly && event.oldVersion === 0) {
-        request.transaction?.abort();
-        return;
-      }
+    const request = indexedDB.open(databaseName, 2);
+    request.onupgradeneeded = () => {
       for (const store of storeNames)
         if (!request.result.objectStoreNames.contains(store)) request.result.createObjectStore(store);
     };
     request.onsuccess = () => resolve(request.result);
-    request.onerror = () =>
-      existingOnly && request.error?.name === "AbortError" ? resolve(undefined) : reject(request.error);
-  });
-}
-
-function settle<T>(request: IDBRequest<T>): Promise<T> {
-  return new Promise((resolve, reject) => {
-    request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
   });
-}
-
-function put(database: IDBDatabase, store: StoreName, key: IDBValidKey, value: unknown): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const transaction = database.transaction(store, "readwrite");
-    transaction.objectStore(store).put(value, key);
-    transaction.oncomplete = () => resolve();
-    transaction.onerror = () => reject(transaction.error);
-  });
-}
-
-/** Copies the database the app used under its old name, record by record, then deletes it. */
-async function adoptLegacyDatabase(): Promise<void> {
-  const legacy = await open(legacyDatabaseName, true);
-  if (!legacy) return;
-  const target = (await open(databaseName))!;
-  try {
-    const copied = await settle(target.transaction("app").objectStore("app").getKey("state"));
-    if (copied === undefined) {
-      for (const store of storeNames) {
-        for (const key of await settle(legacy.transaction(store).objectStore(store).getAllKeys())) {
-          await put(target, store, key, await settle(legacy.transaction(store).objectStore(store).get(key)));
-        }
-      }
-    }
-  } finally {
-    legacy.close();
-    target.close();
-  }
-  await new Promise<void>((resolve) => {
-    const request = indexedDB.deleteDatabase(legacyDatabaseName);
-    request.onsuccess = request.onerror = request.onblocked = () => resolve();
-  });
-}
-
-let adoption: Promise<void> | undefined;
-
-async function openDatabase(): Promise<IDBDatabase> {
-  // A failed copy rejects every access, so the app never writes to the new database before the old data is in it.
-  adoption ??= adoptLegacyDatabase().catch((cause) => {
-    adoption = undefined;
-    throw cause;
-  });
-  await adoption;
-  return (await open(databaseName))!;
 }
 
 async function accessStore<T>(

@@ -55,13 +55,11 @@ export function trustDevice(
   return [...devices.filter((item) => item.deviceId !== peer.deviceId), entry];
 }
 
-function key(code: string, prefix = "kanbonk"): Uint8Array {
-  return sha256(new TextEncoder().encode(`${prefix}-key:${code.trim().toLowerCase()}`));
+function key(code: string): Uint8Array {
+  return sha256(new TextEncoder().encode(`kanbonk-key:${code.trim().toLowerCase()}`));
 }
 
 const bundleMagic = "KANBONK-SYNC-1";
-// Bundles made before the rename carry this header and use the "listva" key prefix.
-const legacyBundleMagic = "LISTVA-SYNC-1";
 
 /** Encrypted sync package (state + local files) for Bluetooth/USB/messenger transfer between trusted devices. */
 export async function createSyncBundle(
@@ -89,17 +87,15 @@ export async function openSyncBundle(
   data: Uint8Array,
   codes: string[],
 ): Promise<{ state: AppState; sender?: PeerInfo; files: Array<{ id: string; blob: Blob }>; code: string }> {
-  const header = [bundleMagic, legacyBundleMagic].find(
-    (magic) => data.length >= magic.length + 24 && strFromU8(data.slice(0, magic.length)) === magic,
-  );
-  if (!header) throw new Error(t("sync.notBundle"));
-  const prefix = header === legacyBundleMagic ? "listva" : "kanbonk";
-  const nonce = data.slice(header.length, header.length + 24);
-  const sealed = data.slice(header.length + 24);
+  const header = bundleMagic.length;
+  if (data.length < header + 24 || strFromU8(data.slice(0, header)) !== bundleMagic)
+    throw new Error(t("sync.notBundle"));
+  const nonce = data.slice(header, header + 24);
+  const sealed = data.slice(header + 24);
   for (const code of codes) {
     let plain: Uint8Array;
     try {
-      plain = xchacha20poly1305(key(code, prefix), nonce).decrypt(sealed);
+      plain = xchacha20poly1305(key(code), nonce).decrypt(sealed);
     } catch {
       continue;
     }

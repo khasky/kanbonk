@@ -72,8 +72,6 @@ Revision IDs use 12 characters. Older data with UUIDs keeps working: IDs are opa
 
 ## Storage
 
-The project was previously called Listva, and data written under that name is migrated by [`src/model/legacy.ts`](../src/model/legacy.ts) and [`src/lib/storage.ts`](../src/lib/storage.ts): on start the IndexedDB database `listva` is copied into `kanbonk` and deleted, and `localStorage` keys `listva-*` move to `kanbonk-*`. The inbox and personal workspace IDs `listva-*` are renamed to `kanbonk-*` everywhere they are referenced (entities, revisions, heads, tombstones) when the state is loaded and in every incoming state, so backups, sync bundles (header `LISTVA-SYNC-1`, key prefix `listva-key:`) and Trello helper exports (`listva*` fields) made before the rename are still read. Live sync uses the new room and key prefixes, so a device has to run the renamed version to pair. The desktop app's identifier changed from `app.listva.local` to `com.khasky.kanbonk`; on Windows the first start copies the old WebView profile ([`src-tauri/src/lib.rs`](../src-tauri/src/lib.rs)). On Android the new identifier is a separate app: move data with a backup or sync.
-
 | Where | What |
 |---|---|
 | IndexedDB `kanbonk`, store `app` | The `AppState` |

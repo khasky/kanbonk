@@ -22,11 +22,9 @@ interface BackupFile {
 }
 
 const manifestName = "kanbonk-backup.json";
-// Backups made before the rename use these names; they are still restored.
-const legacyManifestName = "listva-backup.json";
 
 interface BackupManifest {
-  format: "kanbonk-backup" | "listva-backup";
+  format: "kanbonk-backup";
   version: 1 | 2;
   id: string;
   parts: number;
@@ -289,7 +287,7 @@ export async function* createBackupParts(
 function readManifest(raw: unknown): BackupManifest {
   if (
     !isRecord(raw) ||
-    (raw.format !== "kanbonk-backup" && raw.format !== "listva-backup") ||
+    raw.format !== "kanbonk-backup" ||
     (raw.version !== 1 && raw.version !== 2) ||
     typeof raw.id !== "string" ||
     !Number.isInteger(raw.parts) ||
@@ -360,7 +358,7 @@ export async function restoreBackup(
     const id = (await entries.get("backup-id.txt")?.text()) ?? "";
     if (!id || (backupId && id !== backupId)) throw new Error(t("backup.differentBackups"));
     backupId = id;
-    const manifestEntry = entries.get(manifestName) ?? entries.get(legacyManifestName);
+    const manifestEntry = entries.get(manifestName);
     if (manifestEntry) {
       if (manifest) throw new Error(t("backup.severalManifests"));
       try {
@@ -370,7 +368,7 @@ export async function restoreBackup(
       }
     }
     for (const [path, data] of entries) {
-      if (path === "backup-id.txt" || path === manifestName || path === legacyManifestName) continue;
+      if (path === "backup-id.txt" || path === manifestName) continue;
       const fileId = path.match(/^files\/([a-z0-9-]+)$/i)?.[1];
       if (!fileId || found.has(fileId)) throw new Error(t("backup.invalidFile", { path }));
       found.set(fileId, { size: data.size, hash: await hash(data), data });

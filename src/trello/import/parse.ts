@@ -38,20 +38,8 @@ export interface ImportResult {
   warnings: string[];
 }
 
-/** Exports saved by the Trello helper before the rename carry its fields as listva*. */
-function legacyTrelloFields(source: TrelloRecord): TrelloRecord {
-  return "listvaComments" in source || "listvaCommentsComplete" in source || "listvaOrganizationName" in source
-    ? {
-        ...source,
-        kanbonkComments: source.kanbonkComments ?? source.listvaComments,
-        kanbonkCommentsComplete: source.kanbonkCommentsComplete ?? source.listvaCommentsComplete,
-        kanbonkOrganizationName: source.kanbonkOrganizationName ?? source.listvaOrganizationName,
-      }
-    : source;
-}
-
 export function parseTrelloBoard(raw: unknown, workspaceId: string): ImportResult {
-  const source = legacyTrelloFields(object(raw));
+  const source = object(raw);
   if (!string(source.id) || !string(source.name) || !Array.isArray(source.lists) || !Array.isArray(source.cards)) {
     throw new Error(t("trello.notTrelloJson"));
   }
