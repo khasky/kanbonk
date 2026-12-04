@@ -31,7 +31,7 @@ Native builds (Windows, Android) and the browser extension are described in [doc
 | `extension/` | Manifest and service worker of the Kanbonk browser extension |
 | `trello-import-extension/` | Browser extension that exports a Trello board with its files for import |
 | `src-tauri/` | Tauri shell for desktop and mobile |
-| `server.mjs` | LAN server: serves `dist/` and relays encrypted sync packets |
+| `server.mjs` | LAN server: serves `dist/web/` and relays encrypted sync packets |
 | `scripts/` | Build scripts |
 | `docs/` | Documentation |
 

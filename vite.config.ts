@@ -8,6 +8,8 @@ const host = process.env.TAURI_DEV_HOST;
 // https://vite.dev/config/
 export default defineConfig(() => ({
   plugins: [react(), tailwindcss()],
+  // Every build goes under dist/: web here, extension/ and mcp/ beside it.
+  build: { outDir: "dist/web" },
 
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
   //

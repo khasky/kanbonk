@@ -10,9 +10,9 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-dist-extension
-dist-mcp
 *.local
+
+kanbonk.jks
 
 # Kotlin compiler data from Android builds (src-tauri/gen/android)
 .kotlin

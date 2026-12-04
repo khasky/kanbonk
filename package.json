@@ -41,7 +41,7 @@
     "serve:lan": "node server.mjs",
     "test:e2e": "playwright test",
     "test:load": "node scripts/load-test.mjs",
-    "build:mcp": "vite build --ssr src/mcp/agent.ts --outDir dist-mcp --emptyOutDir",
+    "build:mcp": "vite build --ssr src/mcp/agent.ts --outDir dist/mcp --emptyOutDir",
     "mcp": "node mcp/kanbonk-mcp.mjs",
     "build:extension": "tsc && node scripts/build-extension.mjs",
     "dev:extension": "node scripts/build-extension.mjs --watch",

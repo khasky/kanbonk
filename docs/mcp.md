@@ -8,7 +8,7 @@ Kanbonk has no server, so the MCP server is a **headless Kanbonk device**: it ke
 
 ```sh
 pnpm install
-pnpm build:mcp            # bundles src/mcp/agent.ts into dist-mcp/
+pnpm build:mcp            # bundles src/mcp/agent.ts into dist/mcp/
 pnpm build && pnpm serve:lan   # the app and the Wi-Fi relay on http://127.0.0.1:4173, if not running yet
 ```
 

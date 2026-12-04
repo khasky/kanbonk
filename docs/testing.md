@@ -121,7 +121,7 @@ Run these before a release, and report results in an issue.
 3. **Internet P2P.** Two computers on different networks, transport **Internet: direct P2P connection (WebRTC)**. Exchange the invitation and the reply through a messenger. Expect a connection; with symmetric NAT on both sides it may fail (known limitation).
 4. **Bluetooth.** Transport **File: Bluetooth / USB / messenger**, **Send package** on the phone (browser: share sheet → Bluetooth; Android app: save the file, then Files → Share → Bluetooth), receive on the computer and open it with **Open received package**. Expect the data and attachments.
 5. **Android app.** Install the APK (`adb install -r app-universal-debug.apk`) and repeat step 1 with the app instead of the phone browser.
-6. **Extension in Chrome.** Load `dist-extension/` unpacked, create a workspace, reload the tab, sync with the web app over Wi-Fi.
+6. **Extension in Chrome.** Load `dist/extension/chromium/` unpacked, create a workspace, reload the tab, sync with the web app over Wi-Fi.
 
 ## Known limitations
 

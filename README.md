@@ -93,8 +93,9 @@ One React app in `src/` runs everywhere; the platform-specific code lives in a s
 
 | Platform | Develop | Build | Output |
 | --- | --- | --- | --- |
-| Web | `pnpm dev` | `pnpm build` | `dist/` |
-| Chrome / Edge extension | `pnpm dev:extension` | `pnpm build:extension` | `dist-extension/` (load unpacked) |
+| Web | `pnpm dev` | `pnpm build` | `dist/web/` |
+| Chrome / Edge extension | `pnpm dev:extension` | `pnpm build:extension` | `dist/extension/chromium/` (load unpacked) |
+| Firefox extension | `pnpm dev:extension` | `pnpm build:extension` | `dist/extension/firefox/` (load temporary add-on) |
 | Windows (Tauri) | `pnpm tauri dev` | `pnpm tauri build` | NSIS `.exe` and `.msi` in `src-tauri/target/release/bundle/` |
 | Android (Tauri) | `pnpm tauri android dev` | `pnpm tauri android build -- --apk` | APK in `src-tauri/gen/android/app/build/outputs/apk/` |
 | macOS, Linux, iOS (Tauri) | `pnpm tauri dev` / `pnpm tauri ios dev` | `pnpm tauri build` / `pnpm tauri ios build` | not built or tested yet |

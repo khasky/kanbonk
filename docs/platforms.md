@@ -4,8 +4,9 @@ All platforms build from the same `src/`. Platform-specific behavior is limited 
 
 | Platform | Develop | Build | Output | Tested |
 |---|---|---|---|---|
-| Web | `pnpm dev` | `pnpm build` | `dist/` | yes |
-| Chrome / Edge extension | `pnpm dev:extension` | `pnpm build:extension` | `dist-extension/` | Edge 157, Chromium |
+| Web | `pnpm dev` | `pnpm build` | `dist/web/` | yes |
+| Chrome / Edge extension | `pnpm dev:extension` | `pnpm build:extension` | `dist/extension/chromium/` | Edge 157, Chromium |
+| Firefox extension | `pnpm dev:extension` | `pnpm build:extension` | `dist/extension/firefox/` | no |
 | Windows | `pnpm tauri dev` | `pnpm tauri build` | NSIS `.exe`, `.msi` | build and LAN sync |
 | Android | `pnpm tauri android dev` | `pnpm tauri android build -- --apk` | `.apk` | Android 15 emulator |
 | macOS, Linux | `pnpm tauri dev` | `pnpm tauri build` | `.dmg`/`.app`, `.deb`/`.AppImage` | not built |
@@ -17,11 +18,11 @@ Every build needs `pnpm install` first. Run `pnpm test` before shipping.
 
 ```sh
 pnpm dev       # Vite dev server on http://localhost:1420 (fixed port, used by Tauri too)
-pnpm build     # tsc type check + production build into dist/
-pnpm preview   # serve dist/ locally
+pnpm build     # tsc type check + production build into dist/web/
+pnpm preview   # serve dist/web/ locally
 ```
 
-`dist/` is a static site. Any static host works if it serves `index.html` for unknown paths (needed for `/b/<id>` links). The bundled LAN server does this:
+`dist/web/` is a static site. Any static host works if it serves `index.html` for unknown paths (needed for `/b/<id>` links). The bundled LAN server does this:
 
 ```sh
 pnpm serve:lan                         # http://127.0.0.1:4173
@@ -31,14 +32,14 @@ node server.mjs 0.0.0.0 4174              # all interfaces
 
 The LAN server also relays sync traffic; see [sync.md](sync.md#wi-fi--lan-relay).
 
-## Browser extension (Chrome, Edge)
+## Browser extension (Chromium browsers, Firefox)
 
 ```sh
-pnpm build:extension    # one-off build into dist-extension/
+pnpm build:extension    # one-off build into dist/extension/chromium/
 pnpm dev:extension      # rebuild on every change
 ```
 
-Load it: open `chrome://extensions` (or `edge://extensions`), enable **Developer mode**, choose **Load unpacked** and select `dist-extension/`. After a rebuild press the reload button on the extension card.
+Load it: open `chrome://extensions` (or `edge://extensions`), enable **Developer mode**, choose **Load unpacked** and select `dist/extension/chromium/`. After a rebuild press the reload button on the extension card. In Firefox open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `dist/extension/firefox/manifest.json`.
 
 How it is put together ([`scripts/build-extension.mjs`](../scripts/build-extension.mjs)):
 

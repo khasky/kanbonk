@@ -12,7 +12,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { createAgent } from "../dist-mcp/agent.js";
+import { createAgent } from "../dist/mcp/agent.js";
 
 const dir = process.env.KANBONK_MCP_DIR || join(homedir(), ".kanbonk-mcp");
 const files = join(dir, "files");

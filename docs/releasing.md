@@ -42,7 +42,7 @@ Pushing the tag starts [`.github/workflows/release.yml`](../.github/workflows/re
 | `create-release` | creates the release as a draft |
 | `desktop` | Windows x64 and ARM64, Linux x64 and ARM64, macOS Apple Silicon and Intel, with `tauri build` |
 | `android` | a signed universal APK and App Bundle |
-| `web-and-extension` | the static web app and the Chromium extension (Chrome, Edge, Brave, Opera), zipped |
+| `web-and-extension` | the static web app and the extension for Chromium browsers (Chrome, Edge, Brave, Opera, Vivaldi) and for Firefox, zipped |
 | `finalize-release` | replaces the placeholder notes with the version's `CHANGELOG.md` section |
 
 Each build job names its files `Kanbonk-<version>-<os>-<arch>[-setup].<ext>` (`scripts/rename-release-assets.mjs`) before uploading. The draft is never published automatically: check the files, then publish it on the Releases page.
@@ -60,7 +60,7 @@ The Android job fails without the keystore: an unsigned release APK does not ins
 ## Not built
 
 - iOS: needs an Apple developer account and signing certificates.
-- Firefox: the extension's background service worker is Chromium-only in its manifest.
+- Safari: the extension has to be wrapped in a macOS app with Xcode and signed with an Apple developer account, and Safari has no `downloads` API, which automatic backups in the extension use.
 
 ## When a release goes wrong
 

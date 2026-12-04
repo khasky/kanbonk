@@ -7,7 +7,7 @@ import { WebSocket, WebSocketServer } from "ws";
 const host = process.argv[2] ?? "127.0.0.1";
 const port = Number(process.argv[3] ?? 4173);
 if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error("Invalid port");
-const root = resolve(fileURLToPath(new URL("./dist/", import.meta.url)));
+const root = resolve(fileURLToPath(new URL("./dist/web/", import.meta.url)));
 const rooms = new Map();
 const sockets = new WebSocketServer({ noServer: true, maxPayload: 128 * 1024, perMessageDeflate: false });
 const types = {
