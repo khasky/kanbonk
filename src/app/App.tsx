@@ -56,10 +56,21 @@ function App() {
     onError: setError,
   });
   const { route, navigate, back } = useRoute();
-  const page: Route = route.page === "card" ? (route.background ?? { page: "card", id: route.id }) : route;
+  // A card link opened on its own (a new tab, a pasted link) shows the card over its board, as if opened from it.
+  const linkedBoardId =
+    route.page === "card" && !route.background
+      ? state.cards.find((item) => item.id === route.id && !item.deletedAt)?.boardId
+      : undefined;
+  const page: Route =
+    route.page === "card"
+      ? (route.background ??
+        (linkedBoardId && linkedBoardId !== inboxBoardId
+          ? { page: "board", id: linkedBoardId, view: "lists", scale: "month" }
+          : { page: "card", id: route.id }))
+      : route;
   const boardId = page.page === "board" ? page.id : null;
   const cardId = route.page === "card" ? route.id : null;
-  const cardAsPage = route.page === "card" && !route.background;
+  const cardAsPage = route.page === "card" && page.page === "card";
 
   const [search, setSearch] = useState("");
   const [localAuthor, setLocalAuthor] = useState(readLocalAuthor);
@@ -236,8 +247,17 @@ function App() {
     [],
   );
 
+  // A new card shows on the board even when the search would hide it.
   const cardActionsWithFilters: CardActions = {
     ...cardActions,
+    createCard: (...args) => {
+      view.clearKeyword();
+      return cardActions.createCard(...args);
+    },
+    addCardFromTemplate: (...args) => {
+      view.clearKeyword();
+      return cardActions.addCardFromTemplate(...args);
+    },
     removeLabel: (id) => {
       const label = state.labels.find((item) => item.id === id);
       cardActions.removeLabel(id);
@@ -319,7 +339,7 @@ function App() {
     showBoard,
     panels,
     boardActions,
-    cardActions,
+    cardActions: cardActionsWithFilters,
     trash,
     sync,
     overlays,
@@ -408,6 +428,7 @@ function App() {
                 showBoard(id);
                 setCardId(null);
               }}
+              onMoveBoard={(id, workspaceId) => boardActions.updateBoard(id, (item) => ({ ...item, workspaceId }))}
               navigate={navigate}
             />
             {panels.shownPanels.map((name) => (

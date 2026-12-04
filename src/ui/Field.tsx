@@ -1,4 +1,13 @@
-import type { InputHTMLAttributes, Ref, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import {
+  type InputHTMLAttributes,
+  type Ref,
+  type RefObject,
+  type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+} from "react";
 
 export type FieldSize = "sm" | "md";
 
@@ -55,18 +64,56 @@ export function Select({
   return <select ref={ref} className={fieldClass(size, className, tone)} {...props} />;
 }
 
-/** A multi-line field with the look of `Input`; it resizes vertically. */
+/**
+ * Keeps a textarea as high as its text: one line when empty, one more line each time the text wraps. Native
+ * `field-sizing: content` would do it, but Firefox and Safari lack it.
+ */
+export function useAutoHeight(ref: RefObject<HTMLTextAreaElement | null>, enabled = true) {
+  // After every render, since the text may have changed; it is cheap next to the render itself.
+  useLayoutEffect(() => {
+    if (enabled && ref.current) fitHeight(ref.current);
+  });
+  // A narrower field wraps the text onto more lines.
+  useLayoutEffect(() => {
+    const field = ref.current;
+    if (!enabled || !field) return;
+    const observer = new ResizeObserver(() => fitHeight(field));
+    observer.observe(field);
+    return () => observer.disconnect();
+  }, [ref, enabled]);
+}
+
+function fitHeight(field: HTMLTextAreaElement) {
+  field.style.height = "auto";
+  field.style.height = `${field.scrollHeight + field.offsetHeight - field.clientHeight}px`;
+}
+
+/**
+ * A multi-line field with the look of `Input`; it resizes vertically. With `autoSize` it starts one line high, as high
+ * as an `Input`, and grows with its text instead.
+ */
 export function Textarea({
   size = "md",
   className,
   ref,
+  autoSize = false,
   ...props
 }: TextareaHTMLAttributes<HTMLTextAreaElement> & {
   size?: FieldSize;
   ref?: Ref<HTMLTextAreaElement>;
+  autoSize?: boolean;
 }) {
+  const field = useRef<HTMLTextAreaElement>(null);
+  useImperativeHandle(ref, () => field.current as HTMLTextAreaElement);
+  useAutoHeight(field, autoSize);
+  const resize = autoSize ? "resize-none overflow-hidden" : "resize-y";
   return (
-    <textarea ref={ref} className={fieldClass(size, className ? `resize-y ${className}` : "resize-y")} {...props} />
+    <textarea
+      ref={field}
+      rows={autoSize ? 1 : undefined}
+      className={fieldClass(size, className ? `${resize} ${className}` : resize)}
+      {...props}
+    />
   );
 }
 

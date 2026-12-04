@@ -160,6 +160,19 @@ async function destination(settings: AutoBackupSettings, interactive: boolean): 
   return fallback;
 }
 
+/** Whether the data is the same as in the last automatic full backup, so a scheduled one would only repeat it. */
+export async function unchangedSinceAutoBackup(state: AppState): Promise<boolean> {
+  return (await loadSetting<string>("backup-folder-hash")) === stateHash(JSON.stringify(state));
+}
+
+/**
+ * Counts a due backup as done without writing it, when the data has not changed since the last one: the schedule
+ * moves on and nothing is saved or asked.
+ */
+export async function skipUnchangedAutoBackup(now = new Date()): Promise<void> {
+  await saveSetting("backup-folder-last", now.toISOString());
+}
+
 /** Writes a full ZIP backup (data and files) and deletes backups beyond the newest `keep`. Returns a short report. */
 export async function writeAutoBackup(
   state: AppState,
@@ -176,6 +189,7 @@ export async function writeAutoBackup(
     written++;
   }
   await saveSetting("backup-folder-last", now.toISOString());
+  await saveSetting("backup-folder-hash", stateHash(JSON.stringify(state)));
   let removed = 0;
   if (target.list && target.remove) {
     for (const name of backupsToDelete(await target.list(), settings.keep, device)) {

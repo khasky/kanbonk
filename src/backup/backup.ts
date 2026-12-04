@@ -229,7 +229,7 @@ function groupFiles(files: BackupFile[], maxBytes: number): BackupFile[][] {
   let size = 0;
   for (const file of files) {
     const current = groups[groups.length - 1];
-    if (current.length && (current.length >= 20 || size + file.size > maxBytes)) {
+    if (current.length && size + file.size > maxBytes) {
       groups.push([]);
       size = 0;
     }

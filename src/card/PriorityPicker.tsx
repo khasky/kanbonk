@@ -19,7 +19,7 @@ export function PriorityChip({ priority, className = "" }: { priority: Priority;
   const color = priorityColors[priority];
   return (
     <span
-      className={`inline-flex items-center rounded-[3px] font-bold ${className}`}
+      className={`inline-flex items-center rounded-[3px] font-semibold ${className}`}
       style={{ background: color, color: readableTextColor(color) }}
     >
       {priorityName(priority)}

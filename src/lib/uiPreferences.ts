@@ -69,3 +69,36 @@ export function readPanelWidths(): PanelWidths {
     return { inbox: 300, planner: 400 };
   }
 }
+
+/** Where cards were dragged to in a board's Graph view, by card id; a card not in it keeps its automatic place. */
+export type GraphLayout = Record<string, { x: number; y: number }>;
+
+const graphLayoutKey = "kanbonk-graph-layout";
+
+function readGraphLayouts(): Record<string, GraphLayout> {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(graphLayoutKey) ?? "{}");
+    return saved && typeof saved === "object" && !Array.isArray(saved) ? (saved as Record<string, GraphLayout>) : {};
+  } catch {
+    return {};
+  }
+}
+
+/** The cards moved in a board's Graph view on this device. */
+export function readGraphLayout(boardId: string): GraphLayout {
+  const layout = readGraphLayouts()[boardId] ?? {};
+  return Object.fromEntries(
+    Object.entries(layout).filter(([, point]) => point && Number.isFinite(point.x) && Number.isFinite(point.y)),
+  );
+}
+
+export function saveGraphLayout(boardId: string, layout: GraphLayout) {
+  const layouts = readGraphLayouts();
+  if (Object.keys(layout).length) layouts[boardId] = layout;
+  else delete layouts[boardId];
+  try {
+    localStorage.setItem(graphLayoutKey, JSON.stringify(layouts));
+  } catch {
+    // Storage may be full or blocked; the cards then stay where they were dragged only until the page is reloaded.
+  }
+}

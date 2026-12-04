@@ -6,7 +6,7 @@ import { SectionTitle } from "../ui/SectionTitle";
 import { Input, Select } from "../ui/Field";
 import { t } from "../i18n";
 
-const labelClass = "grid gap-[5px] font-semibold";
+const labelClass = "grid gap-1 font-semibold";
 
 /** Filters the cards shown on a board by text, label, member, priority and due date. */
 export function BoardFilterPanel({

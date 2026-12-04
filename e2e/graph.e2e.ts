@@ -1,8 +1,9 @@
 import type { Page } from "@playwright/test";
 import { expect, importTrelloBoard, test } from "./fixtures";
 
-/** Drags from the link dot of one card node to another card node. */
+/** Drags from the link dot of one card node to another card node, with every card brought into view first. */
 async function drawLink(page: Page, from: string, to: string) {
+  await page.getByRole("button", { name: "Fit to screen" }).click();
   const handle = page.locator(`[data-node]:has(button[aria-label^="${from},"]) > span[aria-hidden]`);
   const target = page.getByRole("button", { name: new RegExp(`^${to},`) });
   const start = await handle.boundingBox();
@@ -68,4 +69,40 @@ test("shows dependencies and sub-cards as a graph and edits them by dragging and
   await expect(cardLinks.getByRole("button", { name: "Design", exact: true })).toBeVisible();
   await expect(cardLinks.getByText("Is blocked by", { exact: true })).toBeVisible();
   await expect(cardLinks.getByRole("button", { name: "Build", exact: true })).toBeVisible();
+});
+
+test("moves cards and the view on the graph canvas, keeps where cards were put and arranges them again", async ({
+  page,
+}) => {
+  await importTrelloBoard(page);
+  await page.getByRole("tab", { name: "Graph" }).click();
+  const view = page.getByRole("region", { name: "Dependency graph" });
+  await view.getByRole("checkbox", { name: "Only linked cards" }).uncheck();
+  const node = view.getByRole("button", { name: /^Card from Trello,/ });
+  const before = await node.boundingBox();
+  if (!before) throw new Error("card node not shown");
+
+  // Dragging a card moves it, and it stays there after a reload.
+  await page.mouse.move(before.x + 40, before.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(before.x + 240, before.y + 140, { steps: 8 });
+  await page.mouse.up();
+  await expect.poll(async () => (await node.boundingBox())?.x).toBeCloseTo(before.x + 200, 0);
+  await page.reload();
+  await view.getByRole("checkbox", { name: "Only linked cards" }).uncheck();
+  await expect.poll(async () => (await node.boundingBox())?.x).toBeCloseTo(before.x + 200, 0);
+
+  // Dragging the background pans the view; zooming changes the shown scale.
+  const moved = await node.boundingBox();
+  if (!moved) throw new Error("card node not shown");
+  await page.mouse.move(moved.x + 400, moved.y + 300);
+  await page.mouse.down();
+  await page.mouse.move(moved.x + 300, moved.y + 250, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(async () => (await node.boundingBox())?.x).toBeCloseTo(moved.x - 100, 0);
+  await view.getByRole("button", { name: "Zoom out" }).click();
+  await expect(view.getByText("83%")).toBeVisible();
+
+  await view.getByRole("button", { name: "Arrange automatically" }).click();
+  await expect(view.getByRole("button", { name: "Arrange automatically" })).toBeDisabled();
 });

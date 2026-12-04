@@ -119,7 +119,7 @@ export const CardTile = memo(function CardTile({
               label?.color && (
                 <span
                   key={id}
-                  className="min-w-10 rounded-[3px] px-2 py-0.5 text-[11px] font-bold"
+                  className="min-w-10 rounded-[3px] px-2 py-0.5 text-[11px] font-semibold"
                   style={{ background: label.color, color: readableTextColor(label.color) }}
                 >
                   {label.name}
@@ -131,10 +131,19 @@ export const CardTile = memo(function CardTile({
       )}
       <span className={tileNameClass}>
         {item.doneAt && (
-          <span className="mr-1 inline-grid size-4 place-items-center rounded-full bg-success align-[-2px] text-white">
-            <Icon name="check" className="size-3" />
-            <span className="sr-only">{t("cardDone.tileTitle")}</span>
-          </span>
+          // One SVG keeps the mark round: a rounded box in wrapping text can render as an oval.
+          <svg className="mr-1 inline size-4 align-[-2px] text-success" viewBox="0 0 16 16" role="img">
+            <title>{t("cardDone.tileTitle")}</title>
+            <circle cx="8" cy="8" r="8" fill="currentColor" />
+            <path
+              d="M4.75 8.25l2.25 2.25 4.25-4.5"
+              fill="none"
+              stroke="white"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         )}
         {item.name}
       </span>
@@ -150,7 +159,7 @@ export const CardTile = memo(function CardTile({
         </span>
       )}
       {item.isTemplate && (
-        <span className="self-start rounded-[3px] bg-line px-[5px] py-0.5 text-[11px] font-bold text-ink-subtle">
+        <span className="self-start rounded-[3px] bg-line px-1 py-0.5 text-[11px] font-bold text-ink-subtle">
           {t("board.template")}
         </span>
       )}

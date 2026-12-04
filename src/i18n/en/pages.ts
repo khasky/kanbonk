@@ -32,6 +32,7 @@ export const pages = {
   kindBoards: "Boards",
   kindLists: "Lists",
   kindCards: "Cards",
+  trashSize: "Takes {size} on this device",
   trashPeriod: {
     one: "Items are deleted forever {count} day after they were moved here. Change it in ⋯ → Settings.",
     other: "Items are deleted forever {count} days after they were moved here. Change it in ⋯ → Settings.",

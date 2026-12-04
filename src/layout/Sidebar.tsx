@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type DragEvent, useState } from "react";
 import { t } from "../i18n";
 import { inboxBoardId, inboxWorkspaceId } from "../model/inbox";
 import { type AppState, backdropFill, type Board } from "../model";
@@ -12,9 +12,11 @@ import { TemporaryBadge } from "../board/TemporaryBadge";
 import type { PanelName } from "../lib/uiPreferences";
 
 const collapsedKey = "kanbonk-sidebar-collapsed";
+/** The drag data type of a board dragged in the sidebar; its value is the board id. */
+const boardDragType = "application/x-kanbonk-board";
 
 const boardLook =
-  "flex w-full items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap rounded-sm border-0 py-[7px] pr-[9px] pl-[42px] text-left text-inherit no-underline hover:bg-brand-soft";
+  "flex w-full items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap rounded-sm border-0 py-2 pr-2 pl-10.5 text-left text-inherit no-underline hover:bg-brand-soft";
 
 /**
  * A top link: its icon sits in the same 24px column as the workspace avatars; collapsed, only the icon shows. With an
@@ -85,6 +87,7 @@ export function Sidebar({
   onCreateWorkspace,
   onCreateBoard,
   onOpenBoard,
+  onMoveBoard,
   navigate,
 }: {
   state: AppState;
@@ -98,9 +101,14 @@ export function Sidebar({
   onCreateWorkspace: () => void;
   onCreateBoard: (workspaceId: string) => void;
   onOpenBoard: (boardId: string) => void;
+  /** Moves a board, dragged onto another workspace, there. */
+  onMoveBoard: (boardId: string, workspaceId: string) => void;
   navigate: (href: string) => void;
 }) {
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem(collapsedKey) === "true");
+  /** The workspace a dragged board is over, highlighted as where it would land. */
+  const [dropWorkspaceId, setDropWorkspaceId] = useState<string | null>(null);
+  const dragged = (event: DragEvent) => event.dataTransfer.types.includes(boardDragType);
   function toggle() {
     localStorage.setItem(collapsedKey, String(!collapsed));
     setCollapsed(!collapsed);
@@ -110,7 +118,7 @@ export function Sidebar({
       className={
         collapsed
           ? "sidebar collapsed w-[52px] flex-none overflow-auto border-r border-line bg-surface-soft px-1 py-3.5 max-phone:hidden"
-          : "sidebar w-[260px] flex-none overflow-auto border-r border-line bg-surface-soft px-2.5 py-[18px] max-tablet:w-[190px] max-phone:hidden"
+          : "sidebar w-[260px] flex-none overflow-auto border-r border-line bg-surface-soft px-2.5 py-4.5 max-tablet:w-[190px] max-phone:hidden"
       }
     >
       <Button
@@ -168,8 +176,28 @@ export function Sidebar({
       {state.workspaces
         .filter((item) => item.id !== inboxWorkspaceId && !item.deletedAt)
         .map((workspace) => (
-          <div className={collapsed ? undefined : "mb-3"} key={workspace.id}>
-            <div className={`flex items-center gap-2 ${collapsed ? "justify-center p-0.5" : "py-[3px] pr-1.5 pl-0.5"}`}>
+          <div
+            className={`rounded-md ${collapsed ? "" : "mb-3"} ${dropWorkspaceId === workspace.id ? "bg-brand-soft outline-2 outline-brand outline-dashed" : ""}`}
+            key={workspace.id}
+            onDragOver={(event) => {
+              if (!dragged(event)) return;
+              event.preventDefault();
+              event.dataTransfer.dropEffect = "move";
+              setDropWorkspaceId(workspace.id);
+            }}
+            onDragLeave={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDropWorkspaceId(null);
+            }}
+            onDrop={(event) => {
+              setDropWorkspaceId(null);
+              const id = event.dataTransfer.getData(boardDragType);
+              const moved = state.boards.find((item) => item.id === id);
+              if (!moved || moved.workspaceId === workspace.id) return;
+              event.preventDefault();
+              onMoveBoard(id, workspace.id);
+            }}
+          >
+            <div className={`flex items-center gap-2 ${collapsed ? "justify-center p-0.5" : "py-1 pr-1.5 pl-0.5"}`}>
               <AppLink
                 className={`flex min-w-0 items-center gap-3 rounded-sm border-0 bg-transparent p-1 text-left font-bold no-underline hover:bg-brand-soft hover:text-brand ${collapsed ? "" : "flex-1"} ${workspace.id === workspaceId ? "text-brand" : "text-inherit"}`}
                 href={`/w/${encodeURIComponent(workspace.id)}`}
@@ -199,6 +227,12 @@ export function Sidebar({
                   }
                   href={boardHref(item.id)}
                   onOpen={() => onOpenBoard(item.id)}
+                  draggable
+                  onDragStart={(event) => {
+                    event.dataTransfer.setData(boardDragType, item.id);
+                    event.dataTransfer.effectAllowed = "move";
+                  }}
+                  onDragEnd={() => setDropWorkspaceId(null)}
                 >
                   <BoardSwatch board={item} />
                   {item.name}

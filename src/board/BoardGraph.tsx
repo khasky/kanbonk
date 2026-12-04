@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type PointerEvent, useMemo, useRef, useState } from "react";
+import { type KeyboardEvent, type PointerEvent, useEffect, useMemo, useRef, useState } from "react";
 import { type MessageKey, t } from "../i18n";
 import type { CardActions } from "../hooks/useCardActions";
 import type { AppState, Card } from "../model";
@@ -8,6 +8,8 @@ import { CardLinks, epicBadgeClass } from "../card/CardRelations";
 import { Button } from "../ui/Button";
 import { Checkbox, Select } from "../ui/Field";
 import { Hint } from "../ui/Hint";
+import { Icon } from "../ui/Icon";
+import { type GraphLayout, readGraphLayout, saveGraphLayout } from "../lib/uiPreferences";
 import { Segmented, SegmentedTab } from "../ui/Segmented";
 
 type Selection = { card: string } | { edge: GraphEdge } | undefined;
@@ -66,19 +68,38 @@ const fillOf: Record<string, string> = { "ink-subtle": "bg-ink-subtle", brand: "
 
 const sameEdge = (a: GraphEdge, b: GraphEdge) => a.from === b.from && a.to === b.to && a.kind === b.kind;
 
+type Point = { x: number; y: number };
+/** The pan (in screen pixels) and zoom of the graph's endless canvas. */
+type Camera = Point & { zoom: number };
+const zoomLimits = { min: 0.2, max: 2 };
+const clampZoom = (zoom: number) => Math.min(zoomLimits.max, Math.max(zoomLimits.min, zoom));
+/** How far, in screen pixels, a card must move before a press on it counts as a drag rather than a click. */
+const dragThreshold = 4;
+/** The spacing of the dots on the canvas, in canvas pixels. */
+const gridStep = 24;
+
+/** What a pointer pressed on the canvas is doing: panning the canvas or moving a card. */
+type Gesture =
+  | { kind: "pan"; start: Point; camera: Camera }
+  | { kind: "card"; id: string; start: Point; origin: Point; moved: boolean };
+
 /**
- * The board's cards as a graph of their links: dependencies, sub-cards, related cards and duplicates. A link is drawn
- * by dragging from the dot on a card to another card, and removed by selecting it and pressing Delete; the selected
- * card's links are listed beside the graph, where they can be added and removed without a mouse. Choosing an epic
- * narrows the graph to the epic, its sub-cards at every level and the cards linked to them.
+ * The board's cards as a graph of their links: dependencies, sub-cards, related cards and duplicates, on an endless
+ * canvas like a node editor's. Dragging the background pans it, the wheel zooms at the pointer, and dragging a card
+ * moves it; where cards were moved is remembered per board on this device. A link is drawn by dragging from the dot on
+ * a card to another card, and removed by selecting it and pressing Delete; the selected card's links are listed beside
+ * the graph, where they can be added and removed without a mouse. Choosing an epic narrows the graph to the epic, its
+ * sub-cards at every level and the cards linked to them.
  */
 export function BoardGraph({
   state,
+  boardId,
   cardIds,
   cardActions,
   onOpenCard,
 }: {
   state: AppState;
+  boardId: string;
   cardIds: Set<string>;
   cardActions: CardActions;
   onOpenCard: (card: Card) => void;
@@ -88,7 +109,12 @@ export function BoardGraph({
   const [epicId, setEpicId] = useState("");
   const [selected, setSelected] = useState<Selection>();
   const [drag, setDrag] = useState<{ from: string; x: number; y: number }>();
-  const canvas = useRef<HTMLDivElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
+  const [camera, setCamera] = useState<Camera>({ x: 0, y: 0, zoom: 1 });
+  const [layout, setLayout] = useState<GraphLayout>(() => readGraphLayout(boardId));
+  const gesture = useRef<Gesture>(undefined);
+  /** Set when a card was just dragged, so the click that ends the drag does not select it. */
+  const dragged = useRef(false);
   const epics = state.cards.filter((card) => card.isEpic && cardIds.has(card.id));
   const epic = epics.find((card) => card.id === epicId);
   const shown = useMemo(
@@ -99,7 +125,11 @@ export function BoardGraph({
     [state, epic, cardIds],
   );
   const graph = useMemo(() => cardGraph(state, shown, { linkedOnly }), [state, shown, linkedOnly]);
-  const nodes = new Map(graph.nodes.map((node) => [node.card.id, node]));
+  const placed = graph.nodes.map((node) => {
+    const moved = layout[node.card.id];
+    return moved ? { ...node, ...moved } : node;
+  });
+  const nodes = new Map(placed.map((node) => [node.card.id, node]));
   const lists = new Map(state.lists.map((list) => [list.id, list.name]));
   const boards = new Map(state.boards.map((board) => [board.id, board.name]));
   const labels = new Map(state.labels.map((label) => [label.id, label]));
@@ -113,11 +143,108 @@ export function BoardGraph({
   };
   const edgeText = (edge: GraphEdge) => t(kinds[edge.kind].edge, { from: name(edge.from), to: name(edge.to) });
 
-  const point = (event: PointerEvent) => {
-    const box = canvas.current?.getBoundingClientRect();
-    return { x: event.clientX - (box?.left ?? 0), y: event.clientY - (box?.top ?? 0) };
+  /** The pointer on the canvas, in canvas pixels: the screen position without the pan and zoom. */
+  const point = (event: { clientX: number; clientY: number }) => {
+    const box = viewport.current?.getBoundingClientRect();
+    return {
+      x: (event.clientX - (box?.left ?? 0) - camera.x) / camera.zoom,
+      y: (event.clientY - (box?.top ?? 0) - camera.y) / camera.zoom,
+    };
   };
-  const finishDrag = (event: PointerEvent) => {
+  const screen = (event: { clientX: number; clientY: number }) => ({ x: event.clientX, y: event.clientY });
+  const moveLayout = (next: GraphLayout) => {
+    setLayout(next);
+    saveGraphLayout(boardId, next);
+  };
+
+  /** Zooms by `factor` keeping the canvas point under `at` (screen pixels within the canvas) in place. */
+  const zoomAt = (factor: number, at?: Point) => {
+    setCamera((current) => {
+      const box = viewport.current?.getBoundingClientRect();
+      const anchor = at ?? { x: (box?.width ?? 0) / 2, y: (box?.height ?? 0) / 2 };
+      const zoom = clampZoom(current.zoom * factor);
+      const scale = zoom / current.zoom;
+      return { zoom, x: anchor.x - (anchor.x - current.x) * scale, y: anchor.y - (anchor.y - current.y) * scale };
+    });
+  };
+  // The wheel zooms at the pointer. React's wheel handlers are passive, so the page would scroll as well.
+  useEffect(() => {
+    const element = viewport.current;
+    if (!element) return;
+    const wheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const box = element.getBoundingClientRect();
+      zoomAt(Math.exp(-event.deltaY * 0.0015), { x: event.clientX - box.left, y: event.clientY - box.top });
+    };
+    element.addEventListener("wheel", wheel, { passive: false });
+    return () => element.removeEventListener("wheel", wheel);
+  });
+
+  /** Fits every card in view, at most at the normal size. */
+  const fit = () => {
+    const box = viewport.current?.getBoundingClientRect();
+    if (!box || !placed.length) return;
+    const left = Math.min(...placed.map((node) => node.x));
+    const top = Math.min(...placed.map((node) => node.y));
+    const width = Math.max(...placed.map((node) => node.x + nodeSize.width)) - left;
+    const height = Math.max(...placed.map((node) => node.y + nodeSize.height)) - top;
+    const zoom = clampZoom(Math.min(1, (box.width - 48) / width, (box.height - 48) / height));
+    setCamera({
+      zoom,
+      x: (box.width - width * zoom) / 2 - left * zoom,
+      y: (box.height - height * zoom) / 2 - top * zoom,
+    });
+  };
+
+  const startPan = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0 && event.button !== 1) return;
+    if ((event.target as HTMLElement).closest("[data-node], button")) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    gesture.current = { kind: "pan", start: screen(event), camera };
+    setSelected(undefined);
+  };
+  const startCardMove = (event: PointerEvent<HTMLDivElement>, node: GraphNode) => {
+    if (event.button !== 0) return;
+    // The pointer is captured only once the card moves: captured at once, the click that selects it would be lost.
+    gesture.current = {
+      kind: "card",
+      id: node.card.id,
+      start: screen(event),
+      origin: { x: node.x, y: node.y },
+      moved: false,
+    };
+  };
+  const movePointer = (event: PointerEvent) => {
+    if (drag) setDrag({ ...drag, ...point(event) });
+    const current = gesture.current;
+    if (!current) return;
+    const dx = event.clientX - current.start.x;
+    const dy = event.clientY - current.start.y;
+    if (current.kind === "pan") {
+      setCamera({ ...current.camera, x: current.camera.x + dx, y: current.camera.y + dy });
+      return;
+    }
+    if (!current.moved) {
+      if (Math.hypot(dx, dy) < dragThreshold) return;
+      current.moved = true;
+      viewport.current?.setPointerCapture(event.pointerId);
+    }
+    setLayout((now) => ({
+      ...now,
+      [current.id]: { x: current.origin.x + dx / camera.zoom, y: current.origin.y + dy / camera.zoom },
+    }));
+  };
+  const finishPointer = (event: PointerEvent) => {
+    const current = gesture.current;
+    gesture.current = undefined;
+    if (current?.kind === "card" && current.moved) {
+      dragged.current = true;
+      setLayout((now) => {
+        saveGraphLayout(boardId, now);
+        return now;
+      });
+    }
     if (!drag) return;
     const target = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>("[data-node]")
       ?.dataset.node;
@@ -125,7 +252,6 @@ export function BoardGraph({
     if (target && target !== drag.from) link(mode, drag.from, target);
   };
 
-  type Point = { x: number; y: number };
   /** The bezier control points of a curve leaving `from` and reaching `to`; each side's direction is 1 (right) or -1 (left). */
   const curve = (from: Point, fromSide: number, to: Point, toSide: number) => {
     const bend = Math.max(40, Math.abs(to.x - from.x) / 2, fromSide === toSide ? Math.abs(to.y - from.y) / 3 : 0);
@@ -210,20 +336,32 @@ export function BoardGraph({
           ))}
         </span>
       </div>
-      <Hint className="m-0">{t(kinds[mode].hint)}</Hint>
+      <Hint className="m-0">
+        {t(kinds[mode].hint)} {t("graph.canvasHint")}
+      </Hint>
       <div className="grid min-h-0 flex-1 grid-cols-[1fr_auto] gap-3 max-phone:grid-cols-1">
-        <div className="min-h-[240px] overflow-auto rounded-md border border-line bg-surface-soft">
+        <div
+          ref={viewport}
+          className="relative min-h-[360px] cursor-grab touch-none overflow-hidden rounded-md border border-line bg-surface-soft select-none active:cursor-grabbing"
+          style={{
+            backgroundImage: "radial-gradient(circle, var(--color-line) 1.5px, transparent 1.5px)",
+            backgroundSize: `${gridStep * camera.zoom}px ${gridStep * camera.zoom}px`,
+            backgroundPosition: `${camera.x}px ${camera.y}px`,
+          }}
+          onPointerDown={startPan}
+          onPointerMove={movePointer}
+          onPointerUp={finishPointer}
+          onPointerCancel={() => {
+            gesture.current = undefined;
+            setDrag(undefined);
+          }}
+        >
           {graph.nodes.length ? (
             <div
-              ref={canvas}
-              className="relative touch-none"
-              style={{ width: graph.width, height: graph.height }}
-              onPointerMove={(event) => drag && setDrag({ ...drag, ...point(event) })}
-              onPointerUp={finishDrag}
-              onPointerCancel={() => setDrag(undefined)}
-              onClick={(event) => event.target === event.currentTarget && setSelected(undefined)}
+              className="absolute top-0 left-0 origin-top-left"
+              style={{ transform: `translate(${camera.x}px, ${camera.y}px) scale(${camera.zoom})` }}
             >
-              <svg className="absolute inset-0 overflow-visible" width={graph.width} height={graph.height}>
+              <svg className="absolute inset-0 overflow-visible" width={1} height={1}>
                 <title>{t("graph.region")}</title>
                 <defs>
                   <marker
@@ -293,7 +431,7 @@ export function BoardGraph({
                   />
                 );
               })}
-              {graph.nodes.map((node) => {
+              {placed.map((node) => {
                 const card = node.card;
                 const active = selectedCard?.id === card.id;
                 const place = node.external ? boards.get(card.boardId) : lists.get(card.listId);
@@ -301,7 +439,8 @@ export function BoardGraph({
                   <div
                     key={card.id}
                     data-node={card.id}
-                    className={`absolute flex rounded-md border border-l-4 bg-white shadow-sm ${statusLook[node.status].border} ${
+                    onPointerDown={(event) => startCardMove(event, node)}
+                    className={`absolute flex cursor-move rounded-md border border-l-4 bg-white shadow-sm ${statusLook[node.status].border} ${
                       active ? "border-brand ring-2 ring-brand" : "border-line"
                     } ${node.external ? "opacity-70" : ""}`}
                     style={{ left: node.x, top: node.y, width: nodeSize.width, height: nodeSize.height }}
@@ -312,7 +451,10 @@ export function BoardGraph({
                       className="grid min-w-0 flex-1 content-start gap-0.5 px-2 py-1.5"
                       aria-label={`${card.name}, ${t(statusLook[node.status].key)}`}
                       aria-pressed={active}
-                      onClick={() => setSelected({ card: card.id })}
+                      onClick={() => {
+                        if (dragged.current) dragged.current = false;
+                        else setSelected({ card: card.id });
+                      }}
                       onDoubleClick={() => onOpenCard(card)}
                     >
                       <span className="line-clamp-2 text-[13px] leading-tight font-semibold wrap-anywhere">
@@ -347,7 +489,8 @@ export function BoardGraph({
                       title={t("graph.dragToLink")}
                       onPointerDown={(event) => {
                         event.preventDefault();
-                        canvas.current?.setPointerCapture(event.pointerId);
+                        event.stopPropagation();
+                        viewport.current?.setPointerCapture(event.pointerId);
                         setDrag({ from: card.id, ...point(event) });
                       }}
                     />
@@ -358,6 +501,28 @@ export function BoardGraph({
           ) : (
             <p className="m-0 p-4 text-ink-subtle">{t(linkedOnly ? "graph.emptyLinked" : "graph.empty")}</p>
           )}
+          <div className="absolute right-2 bottom-2 flex items-center gap-1 rounded-md bg-white p-1 shadow-tile">
+            <Button
+              variant="icon"
+              aria-label={t("graph.zoomOut")}
+              title={t("graph.zoomOut")}
+              onClick={() => zoomAt(1 / 1.2)}
+            >
+              <Icon name="minus" />
+            </Button>
+            <span className="w-11 text-center text-[12px] text-ink-subtle tabular-nums">
+              {Math.round(camera.zoom * 100)}%
+            </span>
+            <Button variant="icon" aria-label={t("graph.zoomIn")} title={t("graph.zoomIn")} onClick={() => zoomAt(1.2)}>
+              <Icon name="plus" />
+            </Button>
+            <Button variant="secondary" onClick={fit}>
+              {t("graph.fit")}
+            </Button>
+            <Button variant="secondary" disabled={!Object.keys(layout).length} onClick={() => moveLayout({})}>
+              {t("graph.arrange")}
+            </Button>
+          </div>
         </div>
         {(selectedCard || selectedEdge) && (
           <aside className="grid w-[316px] content-start gap-3 pl-9 max-phone:w-auto" aria-label={t("graph.details")}>

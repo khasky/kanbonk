@@ -12,8 +12,7 @@ import { t } from "../i18n";
 const paneClass = "min-w-0 rounded-[10px] bg-white px-5 py-4 shadow-tile";
 
 /** The "Link a card" box. */
-const linkBoxClass =
-  "mt-0 mr-0 mb-[15px] ml-[34px] flex flex-col gap-2 rounded-md border border-line p-3 max-phone:ml-0";
+const linkBoxClass = "mt-0 mr-0 mb-4 ml-8.5 flex flex-col gap-2 rounded-md border border-line p-3 max-phone:ml-0";
 
 /**
  * Board + document twin: the project document next to a live, linked summary of the board, so the "why" and the

@@ -11,7 +11,6 @@ test("board settings turn card aging on: a card unchanged for weeks ages and a c
   await page.getByRole("button", { name: "Board settings" }).click();
   const settings = page.getByRole("dialog", { name: "Board settings" });
   await settings.getByLabel("Age cards that have not changed for a while").check();
-  await expect(settings.getByLabel("Fade")).toBeChecked();
   await settings.getByRole("button", { name: "Close" }).click();
   await expect(tile).not.toHaveAttribute("data-age");
 
@@ -19,12 +18,6 @@ test("board settings turn card aging on: a card unchanged for weeks ages and a c
   await expect(tile).toHaveAttribute("data-age", "2");
   await expect(tile).toHaveAttribute("data-aging", "regular");
   await expect(tile).toHaveAttribute("title", "Not changed for 2 weeks");
-
-  await page.getByLabel("Board menu").click();
-  await page.getByRole("button", { name: "Board settings" }).click();
-  await settings.getByLabel("Pirate: yellow and torn").check();
-  await settings.getByRole("button", { name: "Close" }).click();
-  await expect(tile).toHaveAttribute("data-aging", "pirate");
 
   // Opened, the card says when it last changed; a change makes it new again.
   await tile.click();
@@ -38,5 +31,6 @@ test("board settings turn card aging on: a card unchanged for weeks ages and a c
   await page.getByLabel("Board menu").click();
   await page.getByRole("button", { name: "Board settings" }).click();
   await settings.getByLabel("Age cards that have not changed for a while").uncheck();
-  await expect(settings.getByLabel("Fade")).toHaveCount(0);
+  await settings.getByRole("button", { name: "Close" }).click();
+  await expect(tile).not.toHaveAttribute("data-aging");
 });

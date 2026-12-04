@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
+import { Icon } from "./Icon";
 
 /**
- * A button filled with a color to pick it; `pressed` outlines the chosen one. `children` (e.g. a check mark) show on
- * it in white. `className` may only add layout (its width).
+ * A button filled with a color to pick it; `pressed` outlines the chosen one and marks it with a check, which shows on
+ * an image too. `children` show on it in white. `className` may only add layout (its width).
  */
 export function Swatch({
   color,
@@ -29,7 +30,13 @@ export function Swatch({
       title={label}
       onClick={onClick}
     >
-      {children}
+      {pressed && !children ? (
+        <span className="grid size-5 place-items-center rounded-full bg-brand text-white shadow-tile">
+          <Icon name="check" className="size-3.5" />
+        </span>
+      ) : (
+        children
+      )}
     </button>
   );
 }

@@ -377,3 +377,31 @@ export function trashEntries(state: AppState, kind?: TrashKind): TrashEntry[] {
     add("card", item, [board(item.boardId)?.name, list(item.listId)?.name].filter(Boolean).join(" / "));
   return entries.sort((a, b) => b.deletedAt.localeCompare(a.deletedAt));
 }
+
+/**
+ * About how many bytes the trash takes in storage: its items and their kept versions as stored, and the files attached
+ * to its cards. Emptying the trash frees them.
+ */
+export function trashSize(state: AppState): number {
+  const encoder = new TextEncoder();
+  const bytes = (value: unknown) => encoder.encode(JSON.stringify(value)).length;
+  const trashed = new Set<string>();
+  let total = 0;
+  for (const [kind, items] of [
+    ["workspace", state.workspaces],
+    ["board", state.boards],
+    ["list", state.lists],
+    ["card", state.cards],
+  ] as const)
+    for (const item of items as TrashEntity[])
+      if (item.deletedAt) {
+        trashed.add(`${kind}:${item.id}`);
+        total += bytes(item);
+      }
+  for (const card of state.cards)
+    if (card.deletedAt)
+      for (const attachment of card.attachments) if (attachment.status === "local") total += attachment.size;
+  for (const revision of state.revisions)
+    if (trashed.has(`${revision.entityKind}:${revision.entityId}`)) total += bytes(revision);
+  return total;
+}

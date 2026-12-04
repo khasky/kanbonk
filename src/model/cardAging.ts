@@ -1,8 +1,7 @@
-import type { AppState, Card } from "./types";
+import type { AppState, Board, Card } from "./types";
 
-/** How a board shows cards that have not changed for a while: faded, or yellowed and torn. */
-export const cardAgingModes = ["regular", "pirate"] as const;
-export type CardAgingMode = (typeof cardAgingModes)[number];
+/** A board's card aging setting; see `Board.cardAging`. */
+export type CardAgingMode = NonNullable<Board["cardAging"]>;
 
 /** A card ages a step after 1, 2 and 4 weeks without a change. */
 export const agingWeeks = [1, 2, 4] as const;

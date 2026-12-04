@@ -1,4 +1,5 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
+import { activityChanges } from "../panels/revisionChanges";
 import { cardActivityFeed } from "../model/activity";
 import { type CommentThread, removeComment, replyCount } from "../model/comments";
 import { MarkdownEditor } from "../ui/MarkdownEditor";
@@ -12,7 +13,7 @@ import { useCardActionsContext } from "./CardActionsContext";
 
 const dateClass = "text-[12px] text-ink-muted";
 const avatarClass = "grid size-8 flex-none place-items-center rounded-full font-bold";
-const commentActionClass = "py-[3px] text-[12px]";
+const commentActionClass = "py-1 text-[12px]";
 /** Replies are indented under the comment they answer up to this depth; deeper ones line up with it. */
 const maxIndent = 3;
 
@@ -48,6 +49,7 @@ export function CardActivity({
   const [replyingTo, setReplyingTo] = useState<string | null>(null);
   const [hiddenReplies, setHiddenReplies] = useState<ReadonlySet<string>>(new Set());
   const activityFeed = cardActivityFeed(state, card, showActivityDetails);
+  const revisions = useMemo(() => new Map(state.revisions.map((item) => [item.id, item])), [state.revisions]);
   const { attachFiles } = useCardActionsContext();
   const attach = readOnly ? undefined : (files: File[]) => attachFiles(card, files);
   /** Adds a comment, or a reply to `parentId`. */
@@ -138,7 +140,7 @@ export function CardActivity({
                 onNavigateCard={onNavigateCard}
               />
               {!readOnly && (
-                <div className="mt-[5px] flex gap-2 text-ink-subtle">
+                <div className="mt-1 flex gap-2 text-ink-subtle">
                   <Button
                     variant="text"
                     className={commentActionClass}
@@ -247,7 +249,8 @@ export function CardActivity({
       )}
       <div className="mt-4 grid gap-4">
         {activityFeed.map((item) => {
-          if (item.kind === "change")
+          if (item.kind === "change") {
+            const changes = activityChanges(item.event, revisions);
             return (
               <article className="flex gap-2.5 leading-5 wrap-anywhere" key={item.id}>
                 <span className={`${avatarClass} bg-line text-ink-subtle`} aria-hidden="true">
@@ -255,10 +258,12 @@ export function CardActivity({
                 </span>
                 <div className="min-w-0 pt-1.5">
                   {item.event.summary}
+                  {changes && <span className="block text-[14px] text-ink-subtle">{changes}</span>}
                   <small className={`${dateClass} block`}>{formatDateTime(item.createdAt)}</small>
                 </div>
               </article>
             );
+          }
           return renderThread(item.thread, 0);
         })}
       </div>

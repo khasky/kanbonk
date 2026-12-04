@@ -9,7 +9,6 @@ import { Icon } from "../ui/Icon";
 import type { TileActions } from "./CardTile";
 import { type ListActions, ListColumn } from "./ListColumn";
 import { ListMovePicker } from "./ListMovePicker";
-import { readCollapsedLists, saveCollapsedLists } from "../lib/uiPreferences";
 import { ZoneComposer, ZoneFrame } from "./ZoneFrame";
 import { Button } from "../ui/Button";
 import { Input } from "../ui/Field";
@@ -33,6 +32,8 @@ export function BoardCanvas({
   boardActions,
   cardActions,
   onDeleteList,
+  collapsedLists,
+  onCollapsedLists,
 }: {
   state: AppState;
   board: Board;
@@ -41,12 +42,14 @@ export function BoardCanvas({
   boardActions: BoardActions;
   cardActions: CardActions;
   onDeleteList: (listId: string) => void;
+  /** The ids of the collapsed lists, of every board. */
+  collapsedLists: ReadonlySet<string>;
+  onCollapsedLists: (ids: Set<string>) => void;
 }) {
   const { lists, cardsByList, filteredCardIds } = view;
   const [editingList, setEditingList] = useState(false);
   const [editingCardList, setEditingCardList] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
-  const [collapsedLists, setCollapsedLists] = useState(readCollapsedLists);
 
   function createList() {
     if (!draft.trim()) return;
@@ -129,13 +132,11 @@ export function BoardCanvas({
         .sort((a, b) => a.position - b.position))
         cardActions.moveOrCopyCard(item.id, targetListId, false);
     },
-    toggleCollapsed: (listId) =>
-      setCollapsedLists((current) => {
-        const next = new Set(current);
-        if (!next.delete(listId)) next.add(listId);
-        saveCollapsedLists(next);
-        return next;
-      }),
+    toggleCollapsed: (listId) => {
+      const next = new Set(collapsedLists);
+      if (!next.delete(listId)) next.add(listId);
+      onCollapsedLists(next);
+    },
     createTemplate: (listId, name) => tileActions.open(cardActions.createCard(board.id, listId, name, true)),
     startCard: (listId) => {
       setEditingCardList(listId);

@@ -118,7 +118,7 @@ export function AppHeader({
         }}
       />
       <a
-        className={`rounded-[3px] px-3 py-[7px] whitespace-nowrap no-underline max-[761px]:hidden ${trashActive ? "bg-brand-light text-topbar" : "bg-topbar-button text-surface-sunken hover:bg-brand-light hover:text-topbar"}`}
+        className={`rounded-[3px] px-3 py-2 whitespace-nowrap no-underline max-[761px]:hidden ${trashActive ? "bg-brand-light text-topbar" : "bg-topbar-button text-surface-sunken hover:bg-brand-light hover:text-topbar"}`}
         href={linkHref(trashHref())}
         onClick={(event) => {
           event.preventDefault();
@@ -157,7 +157,7 @@ function AppMenu({ actions, navigate }: { actions: AppMenuActions; navigate: (hr
       <MenuItem onClick={actions.onSync}>{t("layout.sync")}</MenuItem>
       <MenuItem onClick={actions.onAi}>{t("layout.aiAssistant")}</MenuItem>
       <MenuItem onClick={() => navigate(trashHref())}>{t("layout.trash")}</MenuItem>
-      <MenuItem onClick={actions.onAuthor}>{t("layout.myName")}</MenuItem>
+      <MenuItem onClick={actions.onAuthor}>{t("layout.profile")}</MenuItem>
     </Menu>
   );
 }

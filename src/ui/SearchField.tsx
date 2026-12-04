@@ -8,7 +8,7 @@ import { Icon } from "./Icon";
 export function SearchField({ className, ...props }: Omit<InputHTMLAttributes<HTMLInputElement>, "type">) {
   return (
     <label
-      className={`flex h-8 items-center gap-2 rounded-sm border border-[#6b778c] bg-[#22272b] px-[9px]${className ? ` ${className}` : ""}`}
+      className={`flex h-8 items-center gap-2 rounded-sm border border-[#6b778c] bg-[#22272b] px-2${className ? ` ${className}` : ""}`}
     >
       <Icon name="search" />
       <input

@@ -15,10 +15,6 @@ import { Hint } from "../ui/Hint";
 import { SidePanel } from "../ui/Modal";
 
 const optionClass = `${optionLabelClass} font-normal`;
-const modes: Array<[CardAgingMode, MessageKey]> = [
-  ["regular", "cardAging.modeRegular"],
-  ["pirate", "cardAging.modePirate"],
-];
 
 const doneFlags: Array<[keyof CardDoneSettings, MessageKey]> = [
   ["checkItems", "cardDone.checkItems"],
@@ -67,22 +63,6 @@ export function BoardSettingsPanel({
           />
           {t("cardAging.enable")}
         </label>
-        {board.cardAging && (
-          <fieldset className="m-0 grid gap-1.5 border-0 p-0 pl-6">
-            <legend className="mb-1 p-0 text-[13px] font-semibold text-ink-subtle">{t("cardAging.mode")}</legend>
-            {modes.map(([mode, label]) => (
-              <label className={optionClass} key={mode}>
-                <Checkbox
-                  type="radio"
-                  name="card-aging-mode"
-                  checked={board.cardAging === mode}
-                  onChange={() => onCardAging(mode)}
-                />
-                {t(label)}
-              </label>
-            ))}
-          </fieldset>
-        )}
         <Hint>{t("cardAging.hint")}</Hint>
       </section>
       <section className={`${dialogListClass} mt-5`}>

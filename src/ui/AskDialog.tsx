@@ -69,7 +69,7 @@ function TextAsk({ ask, onCancel }: { ask: Extract<Ask, { kind: "text" }>; onCan
       })}
     >
       <h2 className="mx-0 mt-0 mb-4 text-[20px]">{ask.title}</h2>
-      <label className="flex flex-col gap-[7px] font-semibold">
+      <label className="flex flex-col gap-2 font-semibold">
         {ask.label}
         <Input value={text} onChange={(event) => setText(event.target.value)} placeholder={ask.placeholder} autoFocus />
       </label>

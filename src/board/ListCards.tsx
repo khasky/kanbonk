@@ -58,14 +58,14 @@ export function ListCards({
     return (
       <div
         ref={stack}
-        className="flex min-h-0.5 flex-col gap-[7px] overflow-auto px-0.5"
+        className="flex min-h-0.5 flex-col gap-2 overflow-auto px-0.5"
         data-count={cards.length}
         style={{ height: Math.min(cards.length, listPageSize) * 44 }}
         aria-label={t("board.cardsCount", { count: cards.length })}
       />
     );
   return (
-    <div ref={stack} className="flex min-h-0.5 flex-col gap-[7px] overflow-auto px-0.5" data-count={cards.length}>
+    <div ref={stack} className="flex min-h-0.5 flex-col gap-2 overflow-auto px-0.5" data-count={cards.length}>
       {withSlot(cards.slice(0, limit), render, draggedId, slot)}
       {more && (
         <div ref={sentinel} className="py-1.5">

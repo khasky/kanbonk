@@ -1,5 +1,6 @@
 import { SidePanel } from "../ui/Modal";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { activityChanges } from "../panels/revisionChanges";
 import type { ActivityEvent, AppState, Card } from "../model";
 import { kanbonkCardForUrl } from "../model/links";
 import { Button } from "../ui/Button";
@@ -29,15 +30,16 @@ export function BoardActivity({
   onClose: () => void;
   onOpenCard: (card: Card) => void;
 }) {
-  const [filter, setFilter] = useState<"all" | "comment">("all");
+  const [filter, setFilter] = useState<"all" | "comment" | "change">("all");
   const [limit, setLimit] = useState(50);
   const entries = (state.activity ?? [])
     .filter(
       (item) =>
         (item.boardId === boardId || item.previousBoardId === boardId) &&
-        (filter === "all" || item.category === "comment"),
+        (filter === "all" || item.category === filter),
     )
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id));
+  const revisions = useMemo(() => new Map(state.revisions.map((item) => [item.id, item])), [state.revisions]);
   const cardForUrl = (url: string) => kanbonkCardForUrl(url, state);
   const openCard = (card: Card) => {
     onOpenCard(card);
@@ -65,12 +67,22 @@ export function BoardActivity({
           >
             {t("board.comments")}
           </SegmentedTab>
+          <SegmentedTab
+            selected={filter === "change"}
+            onClick={() => {
+              setFilter("change");
+              setLimit(50);
+            }}
+          >
+            {t("board.changes")}
+          </SegmentedTab>
         </Segmented>
       </div>
       {entries.length ? (
         entries.slice(0, limit).map((item) => {
           const card = item.entityKind === "card" ? state.cards.find((entry) => entry.id === item.entityId) : undefined;
           const comment = item.category === "comment" ? splitComment(item) : undefined;
+          const changes = activityChanges(item, revisions);
           return (
             <PanelRow key={item.id}>
               <PanelRowText>
@@ -80,7 +92,10 @@ export function BoardActivity({
                     <MarkdownText text={comment.text} localCardForUrl={cardForUrl} onNavigateCard={openCard} />
                   </>
                 ) : (
-                  <strong className="font-normal wrap-anywhere whitespace-pre-wrap">{item.summary}</strong>
+                  <>
+                    <strong className="font-normal wrap-anywhere whitespace-pre-wrap">{item.summary}</strong>
+                    {changes && <span className="text-[14px] text-ink-subtle wrap-anywhere">{changes}</span>}
+                  </>
                 )}
                 <PanelRowNote>{formatDateTime(item.createdAt)}</PanelRowNote>
               </PanelRowText>

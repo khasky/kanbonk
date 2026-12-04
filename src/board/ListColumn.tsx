@@ -185,7 +185,7 @@ export function ListColumn({
       <div className="flex items-center gap-1 px-1 pt-0.5 pb-2">
         {dragHandle}
         <NameEditor
-          className="min-w-0 flex-1 rounded-sm border-0 bg-transparent px-1.5 py-[5px] text-[16px] leading-5 font-bold text-ink focus:bg-white"
+          className="min-w-0 flex-1 rounded-sm border-0 bg-transparent px-1.5 py-1 text-[16px] leading-5 font-bold text-ink focus:bg-white"
           value={list.name}
           label={t("board.listTitleOf", { name: list.name })}
           onCommit={(name) => actions.rename(list.id, name)}
@@ -283,7 +283,7 @@ export function ListColumn({
           </div>
         </div>
       ) : (
-        <div className="mt-[5px] flex items-center gap-1">
+        <div className="mt-1 flex items-center gap-1">
           <Button variant="add-card" className="flex-1" onClick={() => actions.startCard(list.id)}>
             <Icon name="plus" /> {t("board.addCard")}
           </Button>

@@ -15,6 +15,11 @@ export const graph = {
     "Drag from the dot on a card to the card it repeats to mark it a duplicate. Select a link’s dot and press Delete to remove it; double-click a card to open it.",
   hintParent:
     "Drag from the dot on a card to another card on this board to make the second its sub-card. Select a link’s dot and press Delete to remove it; double-click a card to open it.",
+  canvasHint: "Drag the background to move around, scroll to zoom and drag a card to place it.",
+  zoomIn: "Zoom in",
+  zoomOut: "Zoom out",
+  fit: "Fit to screen",
+  arrange: "Arrange automatically",
   linkedOnly: "Only linked cards",
   legendParent: "Sub-card",
   legendRelates: "Related",

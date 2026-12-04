@@ -4,6 +4,7 @@ import type { BoardViewData } from "../app/useBoardView";
 import type { BoardActions } from "../hooks/useBoardActions";
 import type { CardActions } from "../hooks/useCardActions";
 import { boardHref, type CalendarScale, type Route } from "../lib/router";
+import { readCollapsedLists, saveCollapsedLists } from "../lib/uiPreferences";
 import type { AppState, Board, Card } from "../model";
 import { AiPanel, type ProposedCard } from "./AiPanel";
 import { BoardAttachments } from "./BoardAttachments";
@@ -58,6 +59,21 @@ export function BoardView({
   onError: (message: string) => void;
 }) {
   const [filterOpen, setFilterOpen] = useState(false);
+  const [collapsedLists, setCollapsedLists] = useState<ReadonlySet<string>>(readCollapsedLists);
+  const changeCollapsed = (ids: Set<string>) => {
+    saveCollapsedLists(ids);
+    setCollapsedLists(ids);
+  };
+  const listsView = !["doc", "attachments", "table", "graph", "calendar"].includes(route.view ?? "");
+  const allCollapsed = view.lists.length > 0 && view.lists.every((list) => collapsedLists.has(list.id));
+  /** Collapses every list of the board, or expands them all once they all are. */
+  const toggleAllLists = () => {
+    const next = new Set(collapsedLists);
+    for (const list of view.lists)
+      if (allCollapsed) next.delete(list.id);
+      else next.add(list.id);
+    changeCollapsed(next);
+  };
   const updateBoard = (change: (item: Board) => Board) => boardActions.updateBoard(board.id, change);
   const setDoc = (doc: string) => updateBoard((item) => ({ ...item, doc }));
   return (
@@ -76,6 +92,7 @@ export function BoardView({
         onToggleFilter={() => setFilterOpen((current) => !current)}
         menu={menu}
         visitors={visitors}
+        lists={listsView && view.lists.length > 0 ? { collapsed: allCollapsed, onToggle: toggleAllLists } : undefined}
       />
       {filterOpen && (
         <BoardFilterPanel
@@ -124,7 +141,13 @@ export function BoardView({
           onError={onError}
         />
       ) : route.view === "graph" ? (
-        <BoardGraph state={state} cardIds={view.filteredCardIds} cardActions={cardActions} onOpenCard={onOpenCard} />
+        <BoardGraph
+          state={state}
+          boardId={board.id}
+          cardIds={view.filteredCardIds}
+          cardActions={cardActions}
+          onOpenCard={onOpenCard}
+        />
       ) : route.view === "calendar" ? (
         <BoardCalendar
           state={state}
@@ -157,6 +180,8 @@ export function BoardView({
           boardActions={boardActions}
           cardActions={cardActions}
           onDeleteList={onDeleteList}
+          collapsedLists={collapsedLists}
+          onCollapsedLists={changeCollapsed}
         />
       )}
     </>

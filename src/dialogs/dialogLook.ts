@@ -1,10 +1,10 @@
 /** Class strings shared by the app's dialogs. */
 
 /** A dialog's heading. */
-export const dialogTitleClass = "mx-0 mt-0 mb-[22px] text-[20px]";
+export const dialogTitleClass = "mx-0 mt-0 mb-5.5 text-[20px]";
 
 /** A label with its control (an `Input`, `Select`, `Textarea` or `FileButton`) under the text. */
-export const fieldLabelClass = "flex flex-col gap-[7px] font-semibold";
+export const fieldLabelClass = "flex flex-col gap-2 font-semibold";
 
 /** A label with a `Checkbox` (or radio button) before the text. */
 export const optionLabelClass = "flex flex-row items-center gap-2";

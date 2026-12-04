@@ -7,6 +7,8 @@ import {
   loadAutoBackupSettings,
   skipAutoBackup,
   writeAutoBackup,
+  skipUnchangedAutoBackup,
+  unchangedSinceAutoBackup,
 } from "../backup/autoBackup";
 import type { AppState } from "../model";
 import { defaultBackupMayAsk } from "../lib/platform";
@@ -49,6 +51,11 @@ export function useAutoBackup({
       void (async () => {
         const settings = await loadAutoBackupSettings();
         if (!backupDue(settings, await lastAutoBackupOrSkip())) return;
+        // Nothing changed since the last backup: writing it again would only add a copy, and in a browser a prompt.
+        if (await unchangedSinceAutoBackup(stateRef.current)) {
+          await skipUnchangedAutoBackup();
+          return;
+        }
         if (settings.target === "default" && defaultBackupMayAsk) {
           setBackupAsk(true);
           return;

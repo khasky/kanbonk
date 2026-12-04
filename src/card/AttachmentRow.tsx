@@ -143,7 +143,15 @@ export function AttachmentRow({
         )}
       </span>
       <span className="grid min-w-0 flex-1 gap-0.5">
-        <span className="truncate text-[14px] font-bold text-ink">{attachment.name}</span>
+        <span className="flex min-w-0 items-center gap-2">
+          <span className="truncate text-[14px] font-bold text-ink">{attachment.name}</span>
+          {isCover && (
+            <span className="flex flex-none items-center gap-1 rounded-[3px] bg-brand-soft px-1.5 py-0.5 text-[11px] font-semibold text-brand">
+              <Icon name="image" className="size-3" />
+              {t("card.cover")}
+            </span>
+          )}
+        </span>
         <span className="text-[14px] text-ink-subtle">{note}</span>
       </span>
       {open}

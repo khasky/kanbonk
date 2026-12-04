@@ -5,5 +5,5 @@ import type { ReactNode } from "react";
  * it takes `className="min-w-0 mr-auto"` so the controls stay right-aligned.
  */
 export function SectionTitle({ children }: { children: ReactNode }) {
-  return <div className="flex flex-wrap items-center justify-between gap-2">{children}</div>;
+  return <div className="mb-3 flex flex-wrap items-center justify-between gap-2">{children}</div>;
 }

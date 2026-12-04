@@ -1,5 +1,5 @@
 import { currentLocale, type MessageKey, t } from "../i18n";
-import type { Revision, Zone } from "../model";
+import type { ActivityEvent, Revision, Zone } from "../model";
 
 type Snapshot = Revision["snapshot"];
 
@@ -19,7 +19,7 @@ const ignored = new Set([
 // removed.
 const parts: Array<{ fields: string[]; key: MessageKey; counted?: boolean }> = [
   { fields: ["deletedAt", "deleted"], key: "panels.historyTrashed" },
-  { fields: ["workspaceId", "boardId", "listId", "zoneId", "parentCardId"], key: "panels.historyMoved" },
+  { fields: ["workspaceId", "boardId", "listId", "zoneId"], key: "panels.historyMoved" },
   { fields: ["name"], key: "card.title" },
   { fields: ["description"], key: "card.description" },
   { fields: ["doc"], key: "board.viewDoc" },
@@ -28,7 +28,13 @@ const parts: Array<{ fields: string[]; key: MessageKey; counted?: boolean }> = [
   { fields: ["startAt", "dueAt", "dueReminderMinutes"], key: "card.dates" },
   { fields: ["checklists"], key: "card.checklist", counted: true },
   { fields: ["links"], key: "links.title", counted: true },
+  { fields: ["parentCardId"], key: "links.parent" },
   { fields: ["isEpic"], key: "links.epic" },
+  { fields: ["priority"], key: "priority.title" },
+  { fields: ["doneAt"], key: "cardDone.done" },
+  { fields: ["approvals"], key: "approvals.title" },
+  { fields: ["mirrorId"], key: "mirrors.mirror" },
+  { fields: ["cardLimit"], key: "board.cardLimitTitle" },
   { fields: ["comments"], key: "board.comments", counted: true },
   { fields: ["attachments"], key: "card.attachments", counted: true },
   { fields: ["cover"], key: "card.cover" },
@@ -102,4 +108,19 @@ export function revisionSize(snapshot: Snapshot): string {
   return t("panels.historySize", {
     size: kb.toLocaleString(currentLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
   });
+}
+
+/**
+ * What an activity event changed, e.g. "Links (+1), Parent", from its revision and the version before it; undefined
+ * when either is no longer kept or the event is no change. `revisions` maps revision ids to revisions.
+ */
+export function activityChanges(event: ActivityEvent, revisions: ReadonlyMap<string, Revision>): string | undefined {
+  if (event.category !== "change") return undefined;
+  const revision = revisions.get(event.id);
+  const parentId = revision?.parentIds?.[0] ?? revision?.parentId;
+  const previous = parentId ? revisions.get(parentId) : undefined;
+  if (!revision || !previous) return undefined;
+  const lines = revisionChanges(previous.snapshot, revision.snapshot);
+  // A rename, move or trashing already says what happened unless more changed with it.
+  return event.summary.endsWith(" changed") || lines.length > 1 ? lines.join(", ") : undefined;
 }

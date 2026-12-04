@@ -163,7 +163,7 @@ export function BoardAnalytics({
       </div>
 
       <h3 className={sectionTitleClass}>{t("views.visitsByDay")}</h3>
-      <div className="flex h-[140px] items-end gap-[2px] border-b border-ink-faint" role="list">
+      <div className="flex h-[140px] items-end gap-0.5 border-b border-ink-faint" role="list">
         {days.map((day) => {
           const count = data.visits.byDay.get(day) ?? 0;
           const label = `${formatDate(`${day}T12:00:00`)}: ${t("views.visitCount", { count })}`;

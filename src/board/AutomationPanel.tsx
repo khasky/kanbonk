@@ -7,7 +7,7 @@ import { PanelRow, PanelRowText } from "../ui/PanelRow";
 import { Input, Select } from "../ui/Field";
 import { type MessageKey, t } from "../i18n";
 
-const labelClass = "grid gap-[5px]";
+const labelClass = "grid gap-1";
 
 type Trigger = NonNullable<AutomationRule["trigger"]>;
 const approvalTriggers: Trigger[] = ["approved", "declined"];

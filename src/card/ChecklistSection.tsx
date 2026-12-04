@@ -12,7 +12,7 @@ import { Icon } from "../ui/Icon";
 import { NameEditor } from "../ui/NameEditor";
 
 const itemNameClass =
-  "min-w-0 flex-1 border-0 bg-transparent p-[5px] focus:rounded-sm focus:border focus:border-line focus:bg-white";
+  "min-w-0 flex-1 border-0 bg-transparent p-1 focus:rounded-sm focus:border focus:border-line focus:bg-white";
 
 export function ChecklistSection({
   checklist,
@@ -137,7 +137,7 @@ export function ChecklistSection({
         .filter((item) => !hideChecked || !item.checked)
         .map((item) => (
           <div
-            className="flex items-center gap-2 py-[5px]"
+            className="flex items-center gap-2 py-1"
             key={item.id}
             onDragOver={(event) => {
               event.preventDefault();
@@ -168,6 +168,7 @@ export function ChecklistSection({
             <NameEditor
               className={item.checked ? `${itemNameClass} text-ink-muted line-through` : `${itemNameClass} text-ink`}
               value={item.name}
+              multiline
               onCommit={(name) => renameItem(item.id, name)}
               label={t("card.itemTitle", { name: item.name })}
             />
@@ -193,8 +194,8 @@ export function ChecklistSection({
       <div className={inlineFormClass}>
         <Textarea
           size="sm"
-          className="min-h-[38px] min-w-0 flex-1"
-          rows={2}
+          className="min-w-0 flex-1"
+          autoSize
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={(event) => {

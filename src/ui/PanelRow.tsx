@@ -36,7 +36,7 @@ export function PanelRowText({ className, ...props }: HTMLAttributes<HTMLSpanEle
 
 /** A muted second line (date, details) under a `PanelRow`'s text. */
 export function PanelRowNote(props: HTMLAttributes<HTMLElement>) {
-  return <small className="mt-[3px] block text-ink-muted" {...props} />;
+  return <small className="mt-1 block text-ink-muted" {...props} />;
 }
 
 /** Buttons side by side that wrap onto more lines when there is no room. `className` adds layout only. */

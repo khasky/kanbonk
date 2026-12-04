@@ -1,6 +1,6 @@
 /** Shared looks of the pages in the main area (home, workspace, trash, not found). */
 
-const pagePadding = "px-9 py-7 max-[761px]:px-3.5 max-[761px]:py-[18px]";
+const pagePadding = "px-9 py-7 max-[761px]:px-3.5 max-[761px]:py-4.5";
 
 /** The scrolling white page. */
 export const pageClass = `flex-1 overflow-auto bg-white text-ink ${pagePadding}`;

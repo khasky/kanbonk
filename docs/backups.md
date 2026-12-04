@@ -20,7 +20,7 @@ Snapshots live in the same browser storage as the data. They protect against mis
 
 ## Automatic full backups
 
-**⋯ → Settings → Automatic backups** sets how often a full backup is written (every 6 hours, every day, every week or off), where, and how many backups are kept (1–100, default 7). Backups run while Kanbonk is open: the app checks every 10 minutes whether one is due. In the extension and the web page the default location is a browser download, and the browser opens a save dialog for it when "Ask where to save each file" is on, which a page cannot detect. So there a due backup is not written at once: a prompt in the corner offers **Save backup** or **Skip**. Skip postpones it by one period. A chosen folder and the desktop app write in the background without asking. **Back up now** writes one at once. Each backup is `kanbonk-auto-<platform>-<device>-<UTC time>-<part>of<total>.zip`, for example `kanbonk-auto-desktop-a1B2c3-2026-11-20T07-10-02Z-1of1.zip`: `<platform>` is `desktop`, `extension` or `web`, `<device>` is the first 6 characters of the device ID. After a successful write, this device's complete backups beyond the newest N are deleted. Only this device's `kanbonk-auto-*.zip` files are ever deleted, so several devices can share one folder, such as a synced cloud folder.
+**⋯ → Settings → Automatic backups** sets how often a full backup is written (every 6 hours, every day, every week or off), where, and how many backups are kept (1–100, default 7). Backups run while Kanbonk is open: the app checks every 10 minutes whether one is due. A due backup is skipped when the data has not changed since the last one (the same state hash): the schedule moves on and nothing is written or asked. In the extension and the web page the default location is a browser download, and the browser opens a save dialog for it when "Ask where to save each file" is on, which a page cannot detect. So there a due backup is not written at once: a prompt in the corner offers **Save backup** or **Skip**. Skip postpones it by one period. A chosen folder and the desktop app write in the background without asking. **Back up now** writes one at once. Each backup is `kanbonk-auto-<platform>-<device>-<UTC time>-<part>of<total>.zip`, for example `kanbonk-auto-desktop-a1B2c3-2026-11-20T07-10-02Z-1of1.zip`: `<platform>` is `desktop`, `extension` or `web`, `<device>` is the first 6 characters of the device ID. After a successful write, this device's complete backups beyond the newest N are deleted. Only this device's `kanbonk-auto-*.zip` files are ever deleted, so several devices can share one folder, such as a synced cloud folder.
 
 | Platform | Default location | Default frequency | Old copies deleted |
 |---|---|---|---|
@@ -37,7 +37,7 @@ To restore, choose all parts of one backup in **⋯ → Backup**.
 
 ## Manual backup format
 
-A backup is one or more ZIP parts of up to 80 MB each. The first part contains `kanbonk-backup.json`:
+A backup is one or more ZIP parts of up to 80 MB each; a part holds as many files as fit, so most backups are a single ZIP. The first part contains `kanbonk-backup.json`:
 
 ```json
 {

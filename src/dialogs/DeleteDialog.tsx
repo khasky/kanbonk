@@ -43,7 +43,7 @@ export function DeleteDialog({
       {impact.dependents.length > 0 && (
         <div className="mt-2.5 rounded-md border border-warning bg-[#fff7d6] px-3 py-2.5" role="alert">
           <strong>{t("dialogs.dependentCards", { count: impact.dependents.length })}</strong>
-          <ul className="mx-0 mt-1.5 mb-0 pl-[18px]">
+          <ul className="mx-0 mt-1.5 mb-0 pl-4.5">
             {impact.dependents.slice(0, 8).map(({ dependent, prerequisite }) => (
               <li key={`${dependent.id}-${prerequisite.id}`}>
                 {t("dialogs.dependsOn", { dependent: dependent.name, prerequisite: prerequisite.name })}

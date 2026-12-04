@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { CardPicker } from "../ui/CardPicker";
 import type { relatedCards } from "../model/links";
 import { type AppState, type Card, isCardAvailable } from "../model";
 import {
-  canConnect,
+  connectionChecker,
   cardConnections,
   type Connection,
   type ConnectionGroup,
@@ -58,6 +58,7 @@ export function CardLinks({
   const progress = subCardProgress(state, card.id);
   const epic = epicOf(state, card);
   const boards = new Map(state.boards.map((board) => [board.id, board.name]));
+  const canLink = useMemo(() => connectionChecker(state), [state]);
   const addSubCard = () => {
     onCreateSubCard(subCardName.trim());
     setSubCardName("");
@@ -167,7 +168,8 @@ export function CardLinks({
             </div>
             <CardPicker
               label={t("links.findCard")}
-              candidates={state.cards.filter((item) => canConnect(state, ...groupLink(linking, card.id, item.id)))}
+              candidates={state.cards}
+              accepts={(item) => canLink(...groupLink(linking, card.id, item.id))}
               describe={(item) =>
                 item.boardId === card.boardId ? item.name : `${item.name} · ${boards.get(item.boardId) ?? ""}`
               }

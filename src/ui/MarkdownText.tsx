@@ -5,7 +5,7 @@ import { t } from "../i18n";
 
 const looks = {
   plain: "markdown-text",
-  comment: "markdown-text rounded-[5px] bg-white px-[11px] py-[9px] shadow-tile-soft",
+  comment: "markdown-text rounded-[5px] bg-white px-3 py-2 shadow-tile-soft",
   summary: "markdown-text markdown-summary",
 };
 

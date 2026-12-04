@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes } from "react";
 const looks = {
   // A day number in a board calendar's grid: a small round chip, filled on today.
   label: {
-    base: "m-0.5 inline-block cursor-pointer rounded-[10px] border-0 px-1.5 py-[3px] text-[12px]",
+    base: "m-0.5 inline-block cursor-pointer rounded-[10px] border-0 px-1.5 py-1 text-[12px]",
     today: "bg-brand text-white",
     day: "bg-transparent text-ink hover:bg-line",
     outside: "bg-transparent text-ink-faint hover:bg-line",

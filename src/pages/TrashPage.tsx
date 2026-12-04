@@ -1,9 +1,10 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import type { TrashedCard } from "../card/CardDialog";
 import { formatDateTime, type MessageKey, t } from "../i18n";
 import { useTrashRetention } from "../lib/trashRetention";
 import type { AppState, Card } from "../model";
-import { trashDaysLeft, trashEntries, trashRetentionDays, type TrashKind } from "../model/trash";
+import { trashDaysLeft, trashEntries, trashRetentionDays, trashSize, type TrashKind } from "../model/trash";
+import { formatSize } from "../board/attachmentIndex";
 import { Button } from "../ui/Button";
 import { Hint } from "../ui/Hint";
 import { PanelRow, PanelRowNote, PanelRowText, RowActions } from "../ui/PanelRow";
@@ -40,6 +41,7 @@ export function TrashPage({
   const viewedCard = state.cards.find((item) => item.id === viewedCardId && item.deletedAt);
   const all = trashEntries(state);
   const entries = kind ? all.filter((item) => item.kind === kind) : all;
+  const size = useMemo(() => trashSize(state), [state]);
   return (
     <section className={pageClass} aria-label={t("pages.trash")}>
       <header className={pageHeaderClass}>
@@ -48,6 +50,11 @@ export function TrashPage({
           <Hint tone="subtle" className="mt-1 mb-0">
             {t("pages.trashPeriod", { count: days })}
           </Hint>
+          {all.length > 0 && (
+            <Hint tone="subtle" className="mt-1 mb-0">
+              {t("pages.trashSize", { size: formatSize(size) })}
+            </Hint>
+          )}
         </div>
         {all.length > 0 && (
           <Button variant="danger" onClick={onEmpty}>
@@ -72,7 +79,7 @@ export function TrashPage({
         <div className="mt-4 flex flex-col gap-1.5">
           {entries.map((entry) => (
             <PanelRow look="boxed" key={`${entry.kind}:${entry.id}`}>
-              <PanelRowText className="flex flex-col gap-[3px]">
+              <PanelRowText className="flex flex-col gap-1">
                 {entry.kind === "card" ? (
                   <Button
                     variant="text"

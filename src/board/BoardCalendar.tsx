@@ -374,7 +374,7 @@ export function BoardCalendar({
           {monthNames.map((name, month) => {
             const monthItems = itemsInMonth(items, anchor.getFullYear(), month);
             return (
-              <div className="flex min-h-[120px] flex-col gap-[3px] rounded-lg border border-line p-2" key={name}>
+              <div className="flex min-h-[120px] flex-col gap-1 rounded-lg border border-line p-2" key={name}>
                 <Button
                   variant="text"
                   className="py-0.5 font-bold"
@@ -391,7 +391,7 @@ export function BoardCalendar({
                 {monthItems.length > 8 && (
                   <Button
                     variant="link-quiet"
-                    className="px-1.5 py-[3px]"
+                    className="px-1.5 py-1"
                     onClick={() => onNavigate("month", dayKey(new Date(anchor.getFullYear(), month, 1)))}
                   >
                     <small>{t("board.moreCount", { count: monthItems.length - 8 })}</small>

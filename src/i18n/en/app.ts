@@ -23,7 +23,8 @@ export const app = {
   open: "Open",
   dismissMessage: "Dismiss message",
   automaticBackup: "Automatic backup",
-  backupDue: "An automatic backup is due. Your browser may ask where to save it.",
+  backupDue:
+    "An automatic backup is due. Your browser may ask where to save it; choose a backup folder in ⋯ → Settings to have backups saved there without asking.",
   saveBackup: "Save backup",
   skip: "Skip",
 };

@@ -13,7 +13,7 @@ export function ProgressBar({
 }) {
   const percent = total ? Math.round((100 * done) / total) : 0;
   return (
-    <div className="flex items-center gap-[9px] text-[12px]">
+    <div className="flex items-center gap-2 text-[12px]">
       {caption ?? `${percent}%`}
       <div
         role="progressbar"

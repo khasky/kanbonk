@@ -298,7 +298,7 @@ export function ExportDialog({
                         </span>
                       </div>
                       {open && (
-                        <ul className="m-0 grid list-none gap-0.5 py-0.5 pr-0 pl-[30px]">
+                        <ul className="m-0 grid list-none gap-0.5 py-0.5 pr-0 pl-7.5">
                           {shown.map((card) => (
                             <li key={card.id}>
                               <label className={optionClass}>

@@ -10,7 +10,6 @@ export const views = {
   cardViews: "Views",
   peopleCount: { one: "{count} person", other: "{count} people" },
   lastViewedBy: "last {time} by {name}",
-  activityByDay: "Views per day over the last 12 weeks",
   sortMostViewed: "Most viewed",
   sortLeastViewed: "Least viewed",
   sortRecentlyViewed: "Recently viewed",

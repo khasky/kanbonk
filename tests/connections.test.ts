@@ -6,6 +6,7 @@ import {
   cardConnections,
   connect,
   connectionBadges,
+  connectionChecker,
   disconnect,
   epicOf,
   subCardProgress,
@@ -125,4 +126,22 @@ describe("card connections", () => {
     const purged = emptyTrash(moveToTrash(next, "card", "far", "dev"), "dev");
     expect(purged.cards.find((item) => item.id === "c")?.links).toBeUndefined();
   });
+});
+
+it("checks every pair as canConnect does, with the links gathered once", () => {
+  let current = state([card("a"), card("b"), card("c"), card("d", { boardId: "b2", listId: "l2" })]);
+  current = connect(current, "blocks", "a", "b").state;
+  current = connect(current, "blocks", "b", "c").state;
+  current = connect(current, "relates", "a", "d").state;
+  const check = connectionChecker(current);
+  const ids = ["a", "b", "c", "d", "missing"];
+  for (const kind of ["blocks", "parent", "relates", "duplicates"] as const)
+    for (const from of ids)
+      for (const to of ids)
+        expect(check(kind, from, to), `${kind} ${from}→${to}`).toBe(canConnect(current, kind, from, to));
+  // A loop, a link that exists either way round, and a sub-card on another board are refused.
+  expect(check("blocks", "c", "a")).toBe(false);
+  expect(check("relates", "d", "a")).toBe(false);
+  expect(check("parent", "a", "d")).toBe(false);
+  expect(check("blocks", "a", "c")).toBe(true);
 });

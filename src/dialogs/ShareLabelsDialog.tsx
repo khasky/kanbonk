@@ -9,7 +9,8 @@ import { Checkbox } from "../ui/Field";
 import { optionLabelClass } from "./dialogLook";
 import { Hint } from "../ui/Hint";
 
-const groupClass = "m-0 grid max-h-[32dvh] min-w-0 gap-1.5 overflow-auto border-0 p-0";
+// The padding keeps the checkboxes and their focus rings from being clipped by the scroll box; the margin undoes it.
+const groupClass = "-mx-1 my-0 grid max-h-[32dvh] min-w-0 gap-1.5 overflow-auto border-0 px-1 py-0.5";
 const legendClass = "mb-1 p-0 text-[13px] font-semibold text-ink-subtle";
 
 /** Picks labels of a board and the boards to share them with; shared labels stay in sync from then on. */

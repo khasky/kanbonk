@@ -36,6 +36,14 @@ export function useBoardView(
     }
   }, [boardFilters]);
 
+  // A board opens without the search it was left with, so it shows what it holds.
+  const [openedBoardId, setOpenedBoardId] = useState<string | null>(null);
+  if (openedBoardId !== boardId) {
+    setOpenedBoardId(boardId);
+    if (boardId && boardFilters[boardId]?.keyword)
+      setBoardFilters((current) => ({ ...current, [boardId]: { ...current[boardId], keyword: "" } }));
+  }
+
   const board = state.boards.find((item) => item.id === boardId && !item.deletedAt);
   const lists = state.lists
     .filter((item) => item.boardId === boardId && !item.deletedAt)
@@ -107,6 +115,11 @@ export function useBoardView(
     }));
   }
 
+  /** Empties the search of the open board. */
+  function clearKeyword() {
+    if (boardId && boardFilters[boardId]?.keyword) updateFilter({ keyword: "" });
+  }
+
   /** Clears a deleted label from the filter of its board. */
   function forgetLabel(labelBoardId: string, labelId: string) {
     setBoardFilters((current) =>
@@ -122,6 +135,7 @@ export function useBoardView(
     filter,
     filterCount: activeFilterCount(filter),
     updateFilter,
+    clearKeyword,
     forgetLabel,
     filteredCardIds,
     cardsByList,

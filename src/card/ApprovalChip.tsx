@@ -33,7 +33,7 @@ export function ApprovalChip({ card, mine, className = "" }: { card: Card; mine:
   const color = approvalColors[status === "pending" && mine ? "mine" : status];
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-[3px] font-bold whitespace-nowrap ${className}`}
+      className={`inline-flex items-center gap-1 rounded-[3px] font-semibold whitespace-nowrap ${className}`}
       style={{ background: color, color: readableTextColor(color) }}
       data-approval={status}
     >

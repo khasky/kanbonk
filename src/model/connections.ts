@@ -131,35 +131,67 @@ export function cardConnections(
   return groups;
 }
 
-const connected = (state: AppState, kind: ConnectionKind, from: string, to: string) =>
-  allConnections(state).some(
-    (item) =>
-      item.kind === kind &&
-      ((item.from === from && item.to === to) || (kind === "relates" && item.from === to && item.to === from)),
-  );
+/**
+ * A checker of `canConnect` for many pairs on one state: the connections, the dependency graph and the cards are
+ * gathered once, so testing every card of a board stays linear instead of quadratic.
+ */
+export function connectionChecker(state: AppState): (kind: ConnectionKind, from: string, to: string) => boolean {
+  const boards = new Set(state.boards.filter((board) => !board.deletedAt).map((board) => board.id));
+  const lists = new Set(state.lists.filter((list) => !list.deletedAt).map((list) => list.id));
+  const cards = new Map(state.cards.map((card) => [card.id, card]));
+  const isLive = (card: Card | undefined): card is Card =>
+    Boolean(card && !card.deletedAt && !card.isTemplate && boards.has(card.boardId) && lists.has(card.listId));
+  let connections: Set<string> | undefined;
+  let blocking: Map<string, string[]> | undefined;
+  const parentsOf = new Map<string, Set<string>>();
+  const reachable = new Map<string, Set<string>>();
+  const gather = () => {
+    connections = new Set();
+    blocking = new Map();
+    for (const edge of allConnections(state)) {
+      connections.add(`${edge.kind}:${edge.from}>${edge.to}`);
+      if (edge.kind === "blocks") blocking.set(edge.from, [...(blocking.get(edge.from) ?? []), edge.to]);
+    }
+    return { connections, blocking };
+  };
+  const connected = (kind: ConnectionKind, from: string, to: string) => {
+    const all = connections ?? gather().connections;
+    return all.has(`${kind}:${from}>${to}`) || (kind === "relates" && all.has(`${kind}:${to}>${from}`));
+  };
+  return (kind, from, to) => {
+    if (from === to) return false;
+    const [first, second] = [cards.get(from), cards.get(to)];
+    if (!isLive(first) || !isLive(second) || connected(kind, from, to)) return false;
+    if (kind === "parent") {
+      let parents = parentsOf.get(to);
+      if (!parents) {
+        parents = new Set(parentCandidates(state, to).map((card) => card.id));
+        parentsOf.set(to, parents);
+      }
+      return first.boardId === second.boardId && parents.has(from);
+    }
+    if (kind === "duplicates") return !connected("duplicates", to, from);
+    if (kind === "relates") return true;
+    // A dependency loop: `from` already waits on `to`, directly or through other cards.
+    let reached = reachable.get(to);
+    if (!reached) {
+      const next = blocking ?? gather().blocking;
+      reached = new Set([to]);
+      for (const queue = [to]; queue.length; )
+        for (const id of next.get(queue.shift() as string) ?? [])
+          if (!reached.has(id)) {
+            reached.add(id);
+            queue.push(id);
+          }
+      reachable.set(to, reached);
+    }
+    return !reached.has(from);
+  };
+}
 
 /** Whether `from` → `to` can be connected as `kind` without a duplicate, a loop or a card out of reach. */
 export function canConnect(state: AppState, kind: ConnectionKind, from: string, to: string): boolean {
-  if (from === to) return false;
-  const [first, second] = [state.cards.find((card) => card.id === from), state.cards.find((card) => card.id === to)];
-  if (!live(state, first) || !live(state, second) || connected(state, kind, from, to)) return false;
-  if (kind === "parent")
-    return first.boardId === second.boardId && parentCandidates(state, to).some((card) => card.id === from);
-  if (kind === "duplicates") return !connected(state, "duplicates", to, from);
-  if (kind === "relates") return true;
-  // A dependency loop: `from` already waits on `to`, directly or through other cards.
-  const next = new Map<string, string[]>();
-  for (const edge of allConnections(state))
-    if (edge.kind === "blocks") next.set(edge.from, [...(next.get(edge.from) ?? []), edge.to]);
-  const reached = new Set([to]);
-  for (const queue = [to]; queue.length; )
-    for (const id of next.get(queue.shift() as string) ?? [])
-      if (!reached.has(id)) {
-        if (id === from) return false;
-        reached.add(id);
-        queue.push(id);
-      }
-  return true;
+  return connectionChecker(state)(kind, from, to);
 }
 
 const changeCard = (state: AppState, id: string, change: (card: Card) => Card): AppState => ({

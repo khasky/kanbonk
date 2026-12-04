@@ -153,7 +153,7 @@ export function InboxView({
           />
         ))}
         {!cards.length && (
-          <p className="p-[22px] text-center text-ink-muted">
+          <p className="p-5.5 text-center text-ink-muted">
             {keyword || due !== "any" ? t("panels.nothingFound") : t("panels.inboxEmpty")}
           </p>
         )}

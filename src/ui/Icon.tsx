@@ -1,5 +1,6 @@
 export type IconName =
   | "plus"
+  | "minus"
   | "close"
   | "star"
   | "search"
@@ -46,6 +47,7 @@ export type IconName =
 export function Icon({ name, className }: { name: IconName; className?: string }) {
   const paths = {
     plus: <path d="M12 5v14M5 12h14" />,
+    minus: <path d="M5 12h14" />,
     eye: (
       <>
         <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
@@ -75,7 +77,8 @@ export function Icon({ name, className }: { name: IconName; className?: string }
     trash: <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />,
     history: (
       <>
-        <path d="M3 11a9 9 0 1 1 3 7M3 4v7h7" />
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
         <path d="M12 7v5l4 2" />
       </>
     ),

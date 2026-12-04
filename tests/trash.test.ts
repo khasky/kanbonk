@@ -11,6 +11,7 @@ import {
   trashDaysLeft,
   trashEntries,
   trashImpact,
+  trashSize,
   visibleState,
 } from "../src/model/trash";
 
@@ -142,4 +143,22 @@ it("purges after the period set in Settings instead of 30 days", () => {
   expect(purgeExpired(state, "d", deleted + 6 * day, 7)).toBe(state);
   expect(purgeExpired(state, "d", deleted + 7 * day, 7).cards.map((item) => item.id)).not.toContain("c3");
   expect(purgeExpired(state, "d", deleted + 60 * day, 90)).toBe(state);
+});
+
+it("counts the trashed items, their versions and their files as the trash's size", () => {
+  const file = { id: "f1", name: "a.png", mimeType: "image/png", size: 5000, status: "local" as const };
+  const link = { id: "f2", name: "site", mimeType: "text/uri-list", size: 0, status: "link" as const };
+  let state: AppState = {
+    ...emptyState(),
+    lists: [{ id: "l1", boardId: "b1", name: "List", position: 1 }],
+    cards: [card("kept", "l1"), card("gone", "l1", { attachments: [file, link] })],
+  };
+  expect(trashSize(state)).toBe(0);
+  state = recordRevision(state, "card", "gone", "d1");
+  state = {
+    ...state,
+    cards: state.cards.map((item) => (item.id === "gone" ? { ...item, deletedAt: "2026-01-01" } : item)),
+  };
+  const bytes = (value: unknown) => new TextEncoder().encode(JSON.stringify(value)).length;
+  expect(trashSize(state)).toBe(bytes(state.cards[1]) + 5000 + bytes(state.revisions[0]));
 });

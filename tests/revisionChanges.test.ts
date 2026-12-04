@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import type { Board, Card } from "../src/model";
-import { revisionChanges, revisionSize } from "../src/panels/revisionChanges";
+import { activityChanges, revisionChanges, revisionSize } from "../src/panels/revisionChanges";
+import { emptyState, recordRevision } from "../src/model";
 
 const card: Card = {
   id: "c1",
@@ -56,4 +57,22 @@ it("says which zones of a board were added, removed, renamed or recolored", () =
 
 it("gives the stored size of a version in KB", () => {
   expect(revisionSize({ ...card, description: "x".repeat(2048) })).toMatch(/^2\.\d KB$/);
+});
+
+it("says what a change in the activity changed, unless its summary already does", () => {
+  let state = { ...emptyState(), cards: [card] };
+  state = recordRevision(state, "card", "c1", "d1");
+  state = {
+    ...state,
+    cards: [{ ...card, parentCardId: "c0", links: [{ id: "l", kind: "relates" as const, cardId: "c2" }] }],
+  };
+  state = recordRevision(state, "card", "c1", "d1");
+  state = { ...state, cards: [{ ...state.cards[0], name: "Renamed" }] };
+  state = recordRevision(state, "card", "c1", "d1");
+  const revisions = new Map(state.revisions.map((item) => [item.id, item]));
+  const [created, linked, renamed] = (state.activity ?? []).filter((item) => item.category === "change");
+  expect(linked.summary).toBe("Card “Task” changed");
+  expect(activityChanges(linked, revisions)).toBe("Links (+1), Parent");
+  expect(activityChanges(created, revisions)).toBeUndefined();
+  expect(activityChanges(renamed, revisions)).toBeUndefined();
 });

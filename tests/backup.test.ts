@@ -52,6 +52,23 @@ async function partsFor(state: AppState, source: Map<string, Blob>) {
 }
 
 describe("Kanbonk backup", () => {
+  it("puts as many files in a part as its size allows, however many there are", async () => {
+    const state = example();
+    const files = Array.from({ length: 45 }, (_, index) => ({
+      id: `file-${index}`,
+      name: `${index}.txt`,
+      mimeType: "text/plain",
+      size: 1,
+      status: "local" as const,
+    }));
+    state.cards[0].attachments = files;
+    state.boards[0].backgroundImageId = undefined;
+    const source = new Map(files.map((file) => [file.id, new Blob(["x"], { type: "text/plain" })]));
+    const parts = [];
+    for await (const part of createBackupParts(state, async (id) => source.get(id))) parts.push(part);
+    expect(parts.map((part) => part.total)).toEqual([1]);
+  });
+
   it("preserves comment ownership in a restored backup", async () => {
     const state = example();
     state.cards[0].comments = [

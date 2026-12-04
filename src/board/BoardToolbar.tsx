@@ -8,6 +8,40 @@ import { Button } from "../ui/Button";
 import { Input } from "../ui/Field";
 import { Segmented, SegmentedTab } from "../ui/Segmented";
 import { t } from "../i18n";
+import { useEffect, useState } from "react";
+
+/** How long typing in the board search pauses before the board is filtered. */
+const searchDelay = 500;
+
+/**
+ * The board search: the board is filtered once typing pauses, not on every key. An empty search applies at once, and
+ * a search emptied elsewhere (a new card, another board) empties the field.
+ */
+function KeywordField({ keyword, onKeyword }: { keyword: string; onKeyword: (keyword: string) => void }) {
+  const [draft, setDraft] = useState(keyword);
+  const [shown, setShown] = useState(keyword);
+  if (shown !== keyword) {
+    setShown(keyword);
+    if (!keyword) setDraft("");
+  }
+  useEffect(() => {
+    if (draft === keyword) return;
+    const timer = setTimeout(() => onKeyword(draft), draft ? searchDelay : 0);
+    return () => clearTimeout(timer);
+  }, [draft, keyword, onKeyword]);
+  return (
+    <Input
+      type="search"
+      size="sm"
+      tone="toolbar"
+      className="h-8 w-[200px] max-w-[32vw]"
+      value={draft}
+      onChange={(event) => setDraft(event.target.value)}
+      placeholder={t("board.searchBoard")}
+      aria-label={t("board.searchBoardLabel")}
+    />
+  );
+}
 
 /** A person on another synced device who has this board open, and the card they are looking at, if any. */
 export interface BoardVisitor {
@@ -47,6 +81,7 @@ export function BoardToolbar({
   onToggleFilter,
   menu,
   visitors = [],
+  lists,
 }: {
   board: Board;
   /** The open view, or undefined when the board is not the current page. */
@@ -63,12 +98,14 @@ export function BoardToolbar({
   onToggleFilter: () => void;
   menu: BoardMenuActions;
   visitors?: BoardVisitor[];
+  /** Whether every list is collapsed and how to collapse or expand them all; undefined outside the Lists view. */
+  lists?: { collapsed: boolean; onToggle: () => void };
 }) {
   return (
-    <div className="flex min-h-[58px] items-center gap-[7px] bg-[#0002] px-3.5 py-[9px] text-white max-phone:flex-wrap max-phone:p-1.5 max-phone:not-in-[.panel-open]:whitespace-nowrap *:in-[.panel-open]:shrink-0">
+    <div className="flex min-h-[58px] items-center gap-2 bg-[#0002] px-3.5 py-2 text-white max-phone:flex-wrap max-phone:p-1.5 max-phone:not-in-[.panel-open]:whitespace-nowrap *:in-[.panel-open]:shrink-0">
       <NameEditor
         key={board.id}
-        className="w-[min(360px,32vw)] min-w-[120px] rounded-[3px] border-0 bg-transparent px-[9px] py-1.5 text-[18px] font-bold text-white hover:bg-[#ffffff2b] focus:bg-[#ffffff2b] max-tablet:w-[170px] max-phone:min-h-11 max-phone:w-auto max-phone:min-w-20 max-phone:grow max-phone:basis-[120px]"
+        className="w-[min(360px,32vw)] min-w-[120px] rounded-[3px] border-0 bg-transparent px-2 py-1.5 text-[18px] font-bold text-white hover:bg-[#ffffff2b] focus:bg-[#ffffff2b] max-tablet:w-[170px] max-phone:min-h-11 max-phone:w-auto max-phone:min-w-20 max-phone:grow max-phone:basis-[120px]"
         label={t("board.boardTitle")}
         value={board.name}
         onCommit={(name) => onUpdate((item) => ({ ...item, name }))}
@@ -115,16 +152,17 @@ export function BoardToolbar({
         </SegmentedTab>
       </Segmented>
       <span className="flex-1 in-[.panel-open]:flex-[1_0_4px] max-phone:hidden" />
-      <Input
-        type="search"
-        size="sm"
-        tone="toolbar"
-        className="h-8 w-[200px] max-w-[32vw]"
-        value={keyword}
-        onChange={(event) => onKeyword(event.target.value)}
-        placeholder={t("board.searchBoard")}
-        aria-label={t("board.searchBoardLabel")}
-      />
+      <KeywordField key={`search:${board.id}`} keyword={keyword} onKeyword={onKeyword} />
+      {lists && (
+        <Button
+          variant="toolbar"
+          aria-label={lists.collapsed ? t("board.expandAllLists") : t("board.collapseAllLists")}
+          title={lists.collapsed ? t("board.expandAllLists") : t("board.collapseAllLists")}
+          onClick={lists.onToggle}
+        >
+          <Icon name={lists.collapsed ? "expand" : "collapse"} />
+        </Button>
+      )}
       <Button
         variant="toolbar"
         aria-expanded={filterOpen}

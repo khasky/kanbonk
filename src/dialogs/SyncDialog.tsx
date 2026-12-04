@@ -22,7 +22,7 @@ import {
   reportClass,
 } from "./dialogLook";
 
-const sideButtonClass = "my-[5px]";
+const sideButtonClass = "my-1";
 
 const pairingCode = /^[a-f0-9]{32}$/;
 

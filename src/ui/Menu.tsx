@@ -72,7 +72,7 @@ export function Menu({
 
 /** Look of a menu row. */
 export const menuItemClass =
-  "block w-full cursor-pointer rounded-sm border-0 bg-transparent px-2.5 py-[9px] text-left text-inherit hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent";
+  "block w-full cursor-pointer rounded-sm border-0 bg-transparent px-2.5 py-2 text-left text-inherit hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent";
 
 /** A row of a `Menu`. `danger` marks a destructive action. */
 export function MenuItem({
@@ -83,12 +83,12 @@ export function MenuItem({
 }) {
   const touch = use(TouchRowsContext) ? " max-phone:min-h-11" : "";
   const look = danger
-    ? "block w-full cursor-pointer rounded-sm border-0 bg-transparent px-2.5 py-[9px] text-left text-danger hover:bg-danger-soft disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
+    ? "block w-full cursor-pointer rounded-sm border-0 bg-transparent px-2.5 py-2 text-left text-danger hover:bg-danger-soft disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
     : menuItemClass;
   return <button className={look + touch} {...props} />;
 }
 
 /** A line between groups of menu rows. */
 export function MenuSeparator() {
-  return <hr className="mx-0 my-[3px] w-full border-x-0 border-b-0 border-t border-line" />;
+  return <hr className="mx-0 my-1 w-full border-x-0 border-b-0 border-t border-line" />;
 }

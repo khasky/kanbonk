@@ -107,7 +107,7 @@ const separator = <span className="mx-1 h-6 w-px bg-line" aria-hidden="true" />;
 const looks = {
   default: { root: "" },
   comment: { root: "" },
-  "comment-edit": { root: "mt-[5px]" },
+  "comment-edit": { root: "mt-1" },
 };
 
 /** A toolbar dropdown: a button with a chevron and its list of tools; `insert` is the "+" list with a search field. */

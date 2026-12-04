@@ -16,7 +16,7 @@ export function ConflictChoice({
   return (
     <div className="my-3 rounded-sm border border-warning bg-[#fffae6] p-2.5">
       <strong>{t("dialogs.conflictTitle", { name })}</strong>
-      <small className="my-[5px] block">{t("dialogs.conflictHint")}</small>
+      <small className="my-1 block">{t("dialogs.conflictHint")}</small>
       <div className="flex gap-2">
         <Button variant="secondary" size="lg" onClick={() => onChoose("local")}>
           {localLabel}

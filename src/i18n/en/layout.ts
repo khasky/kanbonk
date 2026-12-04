@@ -21,7 +21,7 @@ export const layout = {
   sync: "Sync",
   aiAssistant: "AI assistant",
   trash: "Trash",
-  myName: "My name",
+  profile: "Profile",
   resizePanel: "Resize panel {name}",
   searchResults: "Search results",
   workspace: "Workspace",

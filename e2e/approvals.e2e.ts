@@ -5,7 +5,7 @@ test("asks for approval on a card, decides, shows the status on the tile, filter
 }) => {
   await importTrelloBoard(page);
   await page.getByLabel("App menu").click();
-  await page.getByRole("button", { name: "My name" }).click();
+  await page.getByRole("button", { name: "Profile" }).click();
   const author = page.getByRole("dialog", { name: "My name" });
   await author.getByLabel("Name").fill("Ann");
   await author.getByRole("button", { name: "Save" }).click();

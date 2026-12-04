@@ -478,7 +478,7 @@ export function CardDialog({
         </div>
       )}
       <div className="grid min-h-0 grid-cols-[minmax(0,1.4fr)_minmax(290px,1fr)] overflow-auto max-tablet:block">
-        <div className="overflow-auto pt-6 pr-8 pb-8 pl-14 max-tablet:overflow-visible max-phone:pr-[18px] max-phone:pl-[54px]">
+        <div className="overflow-auto pt-6 pr-8 pb-8 pl-14 max-tablet:overflow-visible max-phone:pr-4.5 max-phone:pl-13.5">
           <fieldset className={lockClass} disabled={locked}>
             <NameEditor
               // `!`: the dialog's phone rule would make the title 16px like the other fields.
