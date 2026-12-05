@@ -97,7 +97,6 @@ export default {
     boards: "Bacheche",
     inbox: "Posta in arrivo",
     planner: "Pianificatore",
-    create: "Crea",
     reminders: "Promemoria",
     remindersCount: "Promemoria ({count})",
     remindersLabel: "Promemoria: {count}",

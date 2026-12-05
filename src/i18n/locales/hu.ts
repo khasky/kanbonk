@@ -93,7 +93,6 @@ export default {
     boards: "Táblák",
     inbox: "Beérkezett",
     planner: "Tervező",
-    create: "Létrehozás",
     reminders: "Emlékeztetők",
     remindersCount: "Emlékeztetők ({count})",
     remindersLabel: "Emlékeztetők: {count}",

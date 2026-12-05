@@ -88,7 +88,6 @@ export default {
     boards: "看板",
     inbox: "收件箱",
     planner: "计划器",
-    create: "创建",
     reminders: "提醒",
     remindersCount: "提醒（{count}）",
     remindersLabel: "提醒：{count}",

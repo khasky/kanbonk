@@ -91,7 +91,6 @@ export default {
     boards: "บอร์ด",
     inbox: "กล่องรับเข้า",
     planner: "แพลนเนอร์",
-    create: "สร้าง",
     reminders: "การแจ้งเตือน",
     remindersCount: "การแจ้งเตือน ({count})",
     remindersLabel: "การแจ้งเตือน: {count}",

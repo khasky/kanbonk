@@ -97,7 +97,6 @@ export default {
     boards: "Tableros",
     inbox: "Bandeja de entrada",
     planner: "Planificador",
-    create: "Crear",
     reminders: "Recordatorios",
     remindersCount: "Recordatorios ({count})",
     remindersLabel: "Recordatorios: {count}",

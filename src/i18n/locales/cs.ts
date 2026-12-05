@@ -98,7 +98,6 @@ export default {
     boards: "Nástěnky",
     inbox: "Doručená pošta",
     planner: "Plánovač",
-    create: "Vytvořit",
     reminders: "Připomínky",
     remindersCount: "Připomínky ({count})",
     remindersLabel: "Připomínky: {count}",

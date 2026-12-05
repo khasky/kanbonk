@@ -97,7 +97,6 @@ export default {
     boards: "Quadros",
     inbox: "Caixa de entrada",
     planner: "Planejador",
-    create: "Criar",
     reminders: "Lembretes",
     remindersCount: "Lembretes ({count})",
     remindersLabel: "Lembretes: {count}",

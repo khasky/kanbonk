@@ -93,7 +93,6 @@ export default {
     boards: "Panolar",
     inbox: "Gelen Kutusu",
     planner: "Planlayıcı",
-    create: "Oluştur",
     reminders: "Hatırlatıcılar",
     remindersCount: "Hatırlatıcılar ({count})",
     remindersLabel: "Hatırlatıcılar: {count}",

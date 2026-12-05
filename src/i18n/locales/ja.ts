@@ -93,7 +93,6 @@ export default {
     boards: "ボード",
     inbox: "受信トレイ",
     planner: "プランナー",
-    create: "作成",
     reminders: "リマインダー",
     remindersCount: "リマインダー（{count}）",
     remindersLabel: "リマインダー: {count}",

@@ -93,7 +93,6 @@ export default {
     boards: "Tavlor",
     inbox: "Inkorg",
     planner: "Planerare",
-    create: "Skapa",
     reminders: "Påminnelser",
     remindersCount: "Påminnelser ({count})",
     remindersLabel: "Påminnelser: {count}",

@@ -4,7 +4,6 @@ export const layout = {
   boards: "Boards",
   inbox: "Inbox",
   planner: "Planner",
-  create: "Create",
   reminders: "Reminders",
   remindersCount: "Reminders ({count})",
   remindersLabel: "Reminders: {count}",

@@ -98,7 +98,6 @@ export default {
     boards: "Tablice",
     inbox: "Skrzynka odbiorcza",
     planner: "Planer",
-    create: "Utwórz",
     reminders: "Przypomnienia",
     remindersCount: "Przypomnienia ({count})",
     remindersLabel: "Przypomnienia: {count}",

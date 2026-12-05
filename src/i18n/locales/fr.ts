@@ -97,7 +97,6 @@ export default {
     boards: "Tableaux",
     inbox: "Boîte de réception",
     planner: "Planificateur",
-    create: "Créer",
     reminders: "Rappels",
     remindersCount: "Rappels ({count})",
     remindersLabel: "Rappels : {count}",

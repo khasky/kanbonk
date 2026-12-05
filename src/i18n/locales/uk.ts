@@ -98,7 +98,6 @@ export default {
     boards: "Дошки",
     inbox: "Вхідні",
     planner: "Планувальник",
-    create: "Створити",
     reminders: "Нагадування",
     remindersCount: "Нагадування ({count})",
     remindersLabel: "Нагадування: {count}",

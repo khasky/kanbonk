@@ -355,7 +355,6 @@ function App() {
             boardId={boardId}
             shownPanels={panels.shownPanels}
             onPickBoard={pickBoard}
-            onCreate={() => overlays.open({ creation: { kind: "board" } })}
             reminderCount={reminders.length}
             onOpenReminders={() => {
               clock.refresh();

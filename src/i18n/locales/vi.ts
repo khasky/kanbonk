@@ -93,7 +93,6 @@ export default {
     boards: "Bảng",
     inbox: "Hộp thư đến",
     planner: "Trình lập kế hoạch",
-    create: "Tạo mới",
     reminders: "Lời nhắc",
     remindersCount: "Lời nhắc ({count})",
     remindersLabel: "Lời nhắc: {count}",

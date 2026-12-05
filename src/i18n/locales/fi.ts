@@ -93,7 +93,6 @@ export default {
     boards: "Taulut",
     inbox: "Saapuneet",
     planner: "Suunnittelija",
-    create: "Luo",
     reminders: "Muistutukset",
     remindersCount: "Muistutukset ({count})",
     remindersLabel: "Muistutuksia: {count}",

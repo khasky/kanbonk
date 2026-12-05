@@ -93,7 +93,6 @@ export default {
     boards: "Boards",
     inbox: "Eingang",
     planner: "Planer",
-    create: "Erstellen",
     reminders: "Erinnerungen",
     remindersCount: "Erinnerungen ({count})",
     remindersLabel: "Erinnerungen: {count}",

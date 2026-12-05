@@ -93,7 +93,6 @@ export default {
     boards: "Tavler",
     inbox: "Innboks",
     planner: "Planlegger",
-    create: "Opprett",
     reminders: "Påminnelser",
     remindersCount: "Påminnelser ({count})",
     remindersLabel: "Påminnelser: {count}",

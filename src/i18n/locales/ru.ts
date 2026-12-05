@@ -98,7 +98,6 @@ export default {
     boards: "Доски",
     inbox: "Входящие",
     planner: "Планировщик",
-    create: "Создать",
     reminders: "Напоминания",
     remindersCount: "Напоминания ({count})",
     remindersLabel: "Напоминания: {count}",

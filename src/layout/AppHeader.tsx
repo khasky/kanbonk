@@ -26,7 +26,6 @@ export function AppHeader({
   boardId,
   shownPanels,
   onPickBoard,
-  onCreate,
   reminderCount,
   onOpenReminders,
   menu,
@@ -39,7 +38,6 @@ export function AppHeader({
   shownPanels: PanelName[];
   /** Called with a board id, `inboxBoardId`, `plannerViewId` or "" for the home page. */
   onPickBoard: (value: string) => void;
-  onCreate: () => void;
   reminderCount: number;
   onOpenReminders: () => void;
   menu: AppMenuActions;
@@ -95,11 +93,9 @@ export function AppHeader({
           if (event.key === "Escape") onSearch("");
         }}
       />
-      <Button variant="topbar" className="max-phone:ml-auto" onClick={onCreate}>
-        {t("layout.create")}
-      </Button>
       <Button
         variant="topbar"
+        className="max-phone:ml-auto"
         onClick={onOpenReminders}
         aria-label={t("layout.remindersLabel", { count: reminderCount })}
       >
