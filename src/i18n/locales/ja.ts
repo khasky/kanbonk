@@ -787,7 +787,7 @@ export default {
     imported: "インポートしました: {items}。{notes}",
     filesRestored: "復元した添付ファイル: {attachments}。ボードの背景: {backgrounds}。",
     importIntro:
-      "すべてのファイルを含めてボードを移すには、Kanbonk Trello Import 拡張機能をインストールします。chrome://extensions または edge://extensions を開き、デベロッパー モードをオンにして「パッケージ化されていない拡張機能を読み込む」を選び、プロジェクトの trello-import-extension フォルダーを選択します。次に Trello でボードを開き、Kanbonk パネルの {exportBoard} を押します。ボードは約 100 MB ごとの ZIP パートとして届きます。",
+      "すべてのファイルを含めてボードを移すには、Kanbonk Trello Import 拡張機能をインストールします。chrome://extensions または edge://extensions を開き、デベロッパー モードをオンにして「パッケージ化されていない拡張機能を読み込む」を選び、プロジェクトの extensions/trello-import フォルダーを選択します。次に Trello でボードを開き、Kanbonk パネルの {exportBoard} を押します。ボードは約 100 MB ごとの ZIP パートとして届きます。",
     exportBoard: "ボードをエクスポート",
     importIntroParts:
       "ここですべてのパートを一度に選択してください。Trello からエクスポートしたボードの JSON や CSV も使えます。その場合、添付ファイルは Trello のタブが開いている間に拡張機能を通じて取得されます。",

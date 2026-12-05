@@ -11,7 +11,7 @@ vi.mock("../src/lib/storage", () => ({
   loadAttachment: vi.fn(async () => undefined),
 }));
 
-const source = readFileSync(fileURLToPath(new URL("../trello-import-extension/exporter.js", import.meta.url)), "utf8");
+const source = readFileSync(fileURLToPath(new URL("../extensions/trello-import/exporter.js", import.meta.url)), "utf8");
 
 type Reply = { status?: number; body?: unknown; bytes?: string; type?: string };
 type ExportResult = { parts: number; files: number; total: number; failures: string[]; warnings: string[] };

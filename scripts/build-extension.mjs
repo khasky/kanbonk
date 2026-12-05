@@ -1,6 +1,6 @@
 // Builds both browser extensions from one source each, for every browser:
 //   dist/extension/{chromium,firefox}/     Kanbonk itself (the shared app, built with Vite, plus extension/)
-//   dist/trello-import/{chromium,firefox}/ the Trello Import helper (trello-import-extension/, copied as is)
+//   dist/trello-import/{chromium,firefox}/ the Trello Import helper (extensions/trello-import/, copied as is)
 // chromium/ is for Chrome, Edge, Brave, Opera and Vivaldi; firefox/ holds the same files under a Firefox manifest.
 // Load it via chrome://extensions → "Load unpacked", or about:debugging → "Load Temporary Add-on" in Firefox.
 // `--watch` rebuilds Kanbonk on every change (then press reload on the extensions page).
@@ -45,7 +45,7 @@ function browserBuilds(outRoot, id, firefoxChanges = (manifest) => manifest) {
 function buildTrelloImport() {
   const outRoot = "dist/trello-import";
   rmSync(outRoot, { recursive: true, force: true });
-  cpSync("trello-import-extension", `${outRoot}/chromium`, { recursive: true });
+  cpSync("extensions/trello-import", `${outRoot}/chromium`, { recursive: true });
   // relay.js stands in for externally_connectable in Firefox; Chromium browsers message the worker directly.
   rmSync(`${outRoot}/chromium/relay.js`);
   const chromiumManifest = JSON.parse(readFileSync(`${outRoot}/chromium/manifest.json`, "utf8"));
@@ -54,14 +54,14 @@ function buildTrelloImport() {
     ...manifest,
     content_scripts: [...manifest.content_scripts, { matches: pages, js: ["relay.js"] }],
   }));
-  cpSync("trello-import-extension/relay.js", `${outRoot}/firefox/relay.js`);
+  cpSync("extensions/trello-import/relay.js", `${outRoot}/firefox/relay.js`);
 }
 
 const outDir = "dist/extension/chromium";
 const copyExtensionFiles = {
   name: "kanbonk-extension-files",
   closeBundle() {
-    cpSync("extension", outDir, { recursive: true });
+    cpSync("extensions/kanbonk", outDir, { recursive: true });
     mkdirSync(`${outDir}/icons`, { recursive: true });
     copyFileSync("src-tauri/icons/32x32.png", `${outDir}/icons/32.png`);
     copyFileSync("src-tauri/icons/128x128.png", `${outDir}/icons/128.png`);

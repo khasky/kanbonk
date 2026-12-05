@@ -785,7 +785,7 @@ export default {
     imported: "Importado: {items}. {notes}",
     filesRestored: "Anexos restaurados: {attachments}. Planos de fundo de quadros: {backgrounds}.",
     importIntro:
-      "Para transferir um quadro com todos os arquivos, instale a extensão Kanbonk Trello Import: abra chrome://extensions ou edge://extensions, ative o Modo do desenvolvedor, escolha Carregar sem compactação e selecione a pasta trello-import-extension do projeto. Depois abra o quadro no Trello e clique em {exportBoard} no painel do Kanbonk. O quadro chega em partes ZIP de cerca de 100 MB.",
+      "Para transferir um quadro com todos os arquivos, instale a extensão Kanbonk Trello Import: abra chrome://extensions ou edge://extensions, ative o Modo do desenvolvedor, escolha Carregar sem compactação e selecione a pasta extensions/trello-import do projeto. Depois abra o quadro no Trello e clique em {exportBoard} no painel do Kanbonk. O quadro chega em partes ZIP de cerca de 100 MB.",
     exportBoard: "Exportar quadro",
     importIntroParts:
       "Escolha aqui todas as partes de uma vez. Um JSON ou CSV de quadro exportado do Trello também funciona; nesse caso, os anexos são baixados pela extensão enquanto uma aba do Trello estiver aberta.",

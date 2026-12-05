@@ -802,7 +802,7 @@ export default {
     imported: "Importerat: {items}. {notes}",
     filesRestored: "Återställda bilagor: {attachments}. Tavelbakgrunder: {backgrounds}.",
     importIntro:
-      "För att flytta en tavla med alla dess filer installerar du tillägget Kanbonk Trello Import: öppna chrome://extensions eller edge://extensions, aktivera Utvecklarläge, välj Läs in okomprimerat tillägg och välj projektets mapp trello-import-extension. Öppna sedan tavlan i Trello och tryck på {exportBoard} i Kanbonk-panelen. Tavlan kommer som ZIP-delar på cirka 100 MB.",
+      "För att flytta en tavla med alla dess filer installerar du tillägget Kanbonk Trello Import: öppna chrome://extensions eller edge://extensions, aktivera Utvecklarläge, välj Läs in okomprimerat tillägg och välj projektets mapp extensions/trello-import. Öppna sedan tavlan i Trello och tryck på {exportBoard} i Kanbonk-panelen. Tavlan kommer som ZIP-delar på cirka 100 MB.",
     exportBoard: "Exportera tavla",
     importIntroParts:
       "Välj alla delar här på en gång. En tavlas JSON eller CSV som exporterats från Trello fungerar också; bilagor hämtas då via tillägget medan en Trello-flik är öppen.",

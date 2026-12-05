@@ -853,7 +853,7 @@ export default {
     imported: "Импортировано: {items}. {notes}",
     filesRestored: "Восстановлено вложений: {attachments}. Фонов досок: {backgrounds}.",
     importIntro:
-      "Чтобы перенести доску со всеми файлами, установите расширение Kanbonk Trello Import: откройте chrome://extensions или edge://extensions, включите режим разработчика, выберите «Загрузить распакованное расширение» и укажите папку trello-import-extension проекта. Затем откройте доску в Trello и нажмите {exportBoard} на панели Kanbonk. Доска придёт ZIP-частями примерно по 100 МБ.",
+      "Чтобы перенести доску со всеми файлами, установите расширение Kanbonk Trello Import: откройте chrome://extensions или edge://extensions, включите режим разработчика, выберите «Загрузить распакованное расширение» и укажите папку extensions/trello-import проекта. Затем откройте доску в Trello и нажмите {exportBoard} на панели Kanbonk. Доска придёт ZIP-частями примерно по 100 МБ.",
     exportBoard: "Экспортировать доску",
     importIntroParts:
       "Выберите здесь сразу все части. Подойдёт и JSON или CSV доски, экспортированный из Trello; тогда вложения загружаются через расширение, пока открыта вкладка Trello.",

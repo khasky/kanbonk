@@ -2,7 +2,7 @@
 
 Kanbonk reads Trello's JSON export, ZIP archives with attachments and Trello's CSV, and writes boards back as Trello-shaped JSON or CSV.
 
-Code: [`src/trello/import/`](../src/trello/import/) (JSON and ZIP import), [`src/trello/formats.ts`](../src/trello/formats.ts) (JSON/CSV export, CSV import), [`src/trello/bridge.ts`](../src/trello/bridge.ts) and [`trello-import-extension/`](../trello-import-extension) (board export and attachment download).
+Code: [`src/trello/import/`](../src/trello/import/) (JSON and ZIP import), [`src/trello/formats.ts`](../src/trello/formats.ts) (JSON/CSV export, CSV import), [`src/trello/bridge.ts`](../src/trello/bridge.ts) and [`extensions/trello-import/`](../extensions/trello-import) (board export and attachment download).
 
 ## Import
 
@@ -28,7 +28,7 @@ Boards from one Trello workspace land in one Kanbonk workspace, matched by the T
 
 ### Getting attachments
 
-**Kanbonk Trello Import extension (Chromium browsers, Firefox).** `pnpm build:extension` builds it into `dist/trello-import/chromium/` and `dist/trello-import/firefox/`; releases carry both as `Kanbonk-<version>-trello-import-<browser>.zip`. In Chrome, Edge, Brave, Opera or Vivaldi open the extensions page, turn on **Developer mode**, choose **Load unpacked** and select `dist/trello-import/chromium/` (or [`trello-import-extension/`](../trello-import-extension) itself). In Firefox open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, select `dist/trello-import/firefox/manifest.json` and allow its access to trello.com and localhost. Sign in to Trello in the same browser profile. Firefox has no `externally_connectable`, so there the Kanbonk page reaches the extension through `relay.js`, a content script on the same localhost pages.
+**Kanbonk Trello Import extension (Chromium browsers, Firefox).** `pnpm build:extension` builds it into `dist/trello-import/chromium/` and `dist/trello-import/firefox/`; releases carry both as `Kanbonk-<version>-trello-import-<browser>.zip`. In Chrome, Edge, Brave, Opera or Vivaldi open the extensions page, turn on **Developer mode**, choose **Load unpacked** and select `dist/trello-import/chromium/` (or [`extensions/trello-import/`](../extensions/trello-import) itself). In Firefox open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, select `dist/trello-import/firefox/manifest.json` and allow its access to trello.com and localhost. Sign in to Trello in the same browser profile. Firefox has no `externally_connectable`, so there the Kanbonk page reaches the extension through `relay.js`, a content script on the same localhost pages.
 
 1. Open the board in Trello. A **Kanbonk export** panel appears in the lower right corner.
 2. Press **Export board**. The panel shows the progress: board data, comments, then files with their count and size. **Cancel** stops the export.

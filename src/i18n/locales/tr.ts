@@ -799,7 +799,7 @@ export default {
     imported: "İçe aktarıldı: {items}. {notes}",
     filesRestored: "Geri yüklenen ekler: {attachments}. Pano arka planları: {backgrounds}.",
     importIntro:
-      "Bir panoyu tüm dosyalarıyla taşımak için Kanbonk Trello İçe Aktarma uzantısını yükleyin: chrome://extensions veya edge://extensions sayfasını açın, Geliştirici modunu açın, Paketlenmemiş öğe yükle'yi seçin ve projenin trello-import-extension klasörünü seçin. Ardından panoyu Trello'da açın ve Kanbonk panelinde {exportBoard} düğmesine basın. Pano yaklaşık 100 MB'lık ZIP parçaları olarak gelir.",
+      "Bir panoyu tüm dosyalarıyla taşımak için Kanbonk Trello İçe Aktarma uzantısını yükleyin: chrome://extensions veya edge://extensions sayfasını açın, Geliştirici modunu açın, Paketlenmemiş öğe yükle'yi seçin ve projenin extensions/trello-import klasörünü seçin. Ardından panoyu Trello'da açın ve Kanbonk panelinde {exportBoard} düğmesine basın. Pano yaklaşık 100 MB'lık ZIP parçaları olarak gelir.",
     exportBoard: "Panoyu dışa aktar",
     importIntroParts:
       "Tüm parçaları burada aynı anda seçin. Trello'dan dışa aktarılan bir pano JSON veya CSV dosyası da kullanılabilir; bu durumda ekler, bir Trello sekmesi açıkken uzantı aracılığıyla alınır.",

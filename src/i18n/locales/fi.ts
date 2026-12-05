@@ -816,7 +816,7 @@ export default {
     imported: "Tuotu: {items}. {notes}",
     filesRestored: "Palautettuja liitteitä: {attachments}. Taulujen taustoja: {backgrounds}.",
     importIntro:
-      "Jos haluat siirtää taulun kaikkine tiedostoineen, asenna Kanbonk Trello Import -laajennus: avaa chrome://extensions tai edge://extensions, ota Kehittäjätila käyttöön, valitse Lataa pakkaamaton ja valitse projektin trello-import-extension-kansio. Avaa sitten taulu Trellossa ja paina Kanbonk-paneelissa {exportBoard}. Taulu saapuu noin 100 Mt:n ZIP-osina.",
+      "Jos haluat siirtää taulun kaikkine tiedostoineen, asenna Kanbonk Trello Import -laajennus: avaa chrome://extensions tai edge://extensions, ota Kehittäjätila käyttöön, valitse Lataa pakkaamaton ja valitse projektin extensions/trello-import-kansio. Avaa sitten taulu Trellossa ja paina Kanbonk-paneelissa {exportBoard}. Taulu saapuu noin 100 Mt:n ZIP-osina.",
     exportBoard: "Vie taulu",
     importIntroParts:
       "Valitse tässä kaikki osat kerralla. Myös Trellosta viety taulun JSON- tai CSV-tiedosto käy; liitteet haetaan silloin laajennuksen kautta, kun Trello-välilehti on auki.",

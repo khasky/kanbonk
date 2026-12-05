@@ -792,7 +792,7 @@ export default {
     imported: "Importado: {items}. {notes}",
     filesRestored: "Adjuntos restaurados: {attachments}. Fondos de tablero: {backgrounds}.",
     importIntro:
-      "Para trasladar un tablero con todos sus archivos, instala la extensión Kanbonk Trello Import: abre chrome://extensions o edge://extensions, activa el Modo de desarrollador, elige Cargar descomprimida y selecciona la carpeta trello-import-extension del proyecto. Después abre el tablero en Trello y pulsa {exportBoard} en el panel de Kanbonk. El tablero llega en partes ZIP de unos 100 MB.",
+      "Para trasladar un tablero con todos sus archivos, instala la extensión Kanbonk Trello Import: abre chrome://extensions o edge://extensions, activa el Modo de desarrollador, elige Cargar descomprimida y selecciona la carpeta extensions/trello-import del proyecto. Después abre el tablero en Trello y pulsa {exportBoard} en el panel de Kanbonk. El tablero llega en partes ZIP de unos 100 MB.",
     exportBoard: "Exportar tablero",
     importIntroParts:
       "Elige aquí todas las partes a la vez. También sirve un JSON o CSV de tablero exportado desde Trello; en ese caso los adjuntos se descargan a través de la extensión mientras haya una pestaña de Trello abierta.",

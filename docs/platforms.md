@@ -44,7 +44,7 @@ Load it: open `chrome://extensions` (or `edge://extensions`), enable **Developer
 How it is put together ([`scripts/build-extension.mjs`](../scripts/build-extension.mjs)):
 
 - Vite builds the regular app with a relative base (`./`).
-- [`extension/manifest.json`](../extension/manifest.json) (Manifest V3; `unlimitedStorage` keeps the browser from capping or evicting the extension's data, `downloads` lets automatic backups save to and prune `Downloads/kanbonk/backups`, and `key` pins the extension ID to `mocdkcnklkbfedhhpcbhljmiemaohemh`) and [`extension/background.js`](../extension/background.js) are copied next to it, plus icons from `src-tauri/icons/`.
+- [`extensions/kanbonk/manifest.json`](../extensions/kanbonk/manifest.json) (Manifest V3; `unlimitedStorage` keeps the browser from capping or evicting the extension's data, `downloads` lets automatic backups save to and prune `Downloads/kanbonk/backups`, and `key` pins the extension ID to `mocdkcnklkbfedhhpcbhljmiemaohemh`) and [`extensions/kanbonk/background.js`](../extensions/kanbonk/background.js) are copied next to it, plus icons from `src-tauri/icons/`.
 - The toolbar button opens `index.html` in a tab or focuses the open one.
 - Routes use the URL hash (`index.html#/b/<id>`) because extension pages have no server fallback.
 

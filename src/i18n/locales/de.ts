@@ -811,7 +811,7 @@ export default {
     imported: "Importiert: {items}. {notes}",
     filesRestored: "Anhänge wiederhergestellt: {attachments}. Board-Hintergründe: {backgrounds}.",
     importIntro:
-      "Um ein Board mit allen Dateien zu übertragen, die Erweiterung Kanbonk Trello Import installieren: chrome://extensions oder edge://extensions öffnen, den Entwicklermodus aktivieren, „Entpackte Erweiterung laden“ wählen und den Ordner trello-import-extension des Projekts auswählen. Dann das Board in Trello öffnen und im Kanbonk-Bereich auf {exportBoard} klicken. Das Board kommt als ZIP-Teile von etwa 100 MB an.",
+      "Um ein Board mit allen Dateien zu übertragen, die Erweiterung Kanbonk Trello Import installieren: chrome://extensions oder edge://extensions öffnen, den Entwicklermodus aktivieren, „Entpackte Erweiterung laden“ wählen und den Ordner extensions/trello-import des Projekts auswählen. Dann das Board in Trello öffnen und im Kanbonk-Bereich auf {exportBoard} klicken. Das Board kommt als ZIP-Teile von etwa 100 MB an.",
     exportBoard: "Board exportieren",
     importIntroParts:
       "Hier alle Teile auf einmal auswählen. Ein aus Trello exportiertes Board-JSON oder CSV funktioniert ebenfalls; Anhänge werden dann über die Erweiterung abgerufen, solange ein Trello-Tab geöffnet ist.",

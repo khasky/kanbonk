@@ -30,7 +30,7 @@ pnpm release
 git push --follow-tags origin main
 ```
 
-`pnpm release` ([`commit-and-tag-version`](https://github.com/absolute-version/commit-and-tag-version)) derives the next version from the Conventional Commits since the last `v*` tag (a breaking change bumps major, `feat` minor, anything else patch) and writes it to every version file in lockstep: `package.json`, `src-tauri/tauri.conf.json`, `extension/manifest.json`, `src-tauri/Cargo.toml` and `src-tauri/Cargo.lock`. Android takes its version code and name from `tauri.conf.json`. It then writes the `CHANGELOG.md` section, commits `chore(release): <version>` and tags it. `--release-as minor` or `--release-as 1.0.0` overrides the derived version.
+`pnpm release` ([`commit-and-tag-version`](https://github.com/absolute-version/commit-and-tag-version)) derives the next version from the Conventional Commits since the last `v*` tag (a breaking change bumps major, `feat` minor, anything else patch) and writes it to every version file in lockstep: `package.json`, `src-tauri/tauri.conf.json`, `extensions/kanbonk/manifest.json`, `src-tauri/Cargo.toml` and `src-tauri/Cargo.lock`. Android takes its version code and name from `tauri.conf.json`. It then writes the `CHANGELOG.md` section, commits `chore(release): <version>` and tags it. `--release-as minor` or `--release-as 1.0.0` overrides the derived version.
 
 ## What the tag triggers
 

@@ -7,7 +7,7 @@ it("relays only Trello attachment requests from Kanbonk localhost", async () => 
   let handle: (message: unknown, sender: { url: string }, reply: (value: unknown) => void) => boolean;
   const query = vi.fn(async () => [{ id: 1 }]);
   const sendMessage = vi.fn(async () => ({ ok: true, data: "bWVkaWE=", mimeType: "text/plain", offset: 0, total: 5 }));
-  const source = readFileSync(fileURLToPath(new URL("../trello-import-extension/worker.js", import.meta.url)), "utf8");
+  const source = readFileSync(fileURLToPath(new URL("../extensions/trello-import/worker.js", import.meta.url)), "utf8");
   runInNewContext(source, {
     URL,
     chrome: {
@@ -52,7 +52,10 @@ it("requests a page of comments from the authorized Trello tab", async () => {
   const fetch = vi.fn(
     async () => new Response(JSON.stringify(actions), { status: 200, headers: { "content-type": "application/json" } }),
   );
-  const source = readFileSync(fileURLToPath(new URL("../trello-import-extension/content.js", import.meta.url)), "utf8");
+  const source = readFileSync(
+    fileURLToPath(new URL("../extensions/trello-import/content.js", import.meta.url)),
+    "utf8",
+  );
   runInNewContext(source, {
     chrome: {
       runtime: {
@@ -89,7 +92,10 @@ it("requests a bounded attachment range and validates the returned bytes", async
         headers: { "content-type": "text/plain", "content-range": "bytes 5-10/11" },
       }),
   );
-  const source = readFileSync(fileURLToPath(new URL("../trello-import-extension/content.js", import.meta.url)), "utf8");
+  const source = readFileSync(
+    fileURLToPath(new URL("../extensions/trello-import/content.js", import.meta.url)),
+    "utf8",
+  );
   runInNewContext(source, {
     chrome: {
       runtime: {
@@ -120,7 +126,10 @@ it("requests a bounded attachment range and validates the returned bytes", async
 it("rejects an incomplete Trello range response", async () => {
   let handle: (message: unknown, sender: unknown, reply: (value: unknown) => void) => boolean;
   const fetch = vi.fn(async () => new Response("short", { status: 206, headers: { "content-range": "bytes 0-9/10" } }));
-  const source = readFileSync(fileURLToPath(new URL("../trello-import-extension/content.js", import.meta.url)), "utf8");
+  const source = readFileSync(
+    fileURLToPath(new URL("../extensions/trello-import/content.js", import.meta.url)),
+    "utf8",
+  );
   runInNewContext(source, {
     chrome: {
       runtime: {
@@ -150,7 +159,10 @@ it("accepts a small attachment when Trello ignores the range request", async () 
     async () =>
       new Response("small file", { status: 200, headers: { "content-type": "text/plain", "content-length": "10" } }),
   );
-  const source = readFileSync(fileURLToPath(new URL("../trello-import-extension/content.js", import.meta.url)), "utf8");
+  const source = readFileSync(
+    fileURLToPath(new URL("../extensions/trello-import/content.js", import.meta.url)),
+    "utf8",
+  );
   runInNewContext(source, {
     chrome: {
       runtime: {
@@ -179,7 +191,10 @@ it("directs large attachments without range support to ZIP", async () => {
   const fetch = vi.fn(
     async () => new Response("", { status: 200, headers: { "content-length": String(13 * 1024 * 1024) } }),
   );
-  const source = readFileSync(fileURLToPath(new URL("../trello-import-extension/content.js", import.meta.url)), "utf8");
+  const source = readFileSync(
+    fileURLToPath(new URL("../extensions/trello-import/content.js", import.meta.url)),
+    "utf8",
+  );
   runInNewContext(source, {
     chrome: {
       runtime: {

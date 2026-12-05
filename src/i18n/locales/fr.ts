@@ -839,7 +839,7 @@ export default {
     imported: "Importé : {items}. {notes}",
     filesRestored: "Pièces jointes restaurées : {attachments}. Arrière-plans de tableau : {backgrounds}.",
     importIntro:
-      "Pour transférer un tableau avec tous ses fichiers, installez l’extension Kanbonk Trello Import : ouvrez chrome://extensions ou edge://extensions, activez le mode développeur, choisissez « Charger l’extension non empaquetée » et sélectionnez le dossier trello-import-extension du projet. Ouvrez ensuite le tableau dans Trello et appuyez sur {exportBoard} dans le panneau Kanbonk. Le tableau arrive sous forme de parties ZIP d’environ 100 Mo.",
+      "Pour transférer un tableau avec tous ses fichiers, installez l’extension Kanbonk Trello Import : ouvrez chrome://extensions ou edge://extensions, activez le mode développeur, choisissez « Charger l’extension non empaquetée » et sélectionnez le dossier extensions/trello-import du projet. Ouvrez ensuite le tableau dans Trello et appuyez sur {exportBoard} dans le panneau Kanbonk. Le tableau arrive sous forme de parties ZIP d’environ 100 Mo.",
     exportBoard: "Exporter le tableau",
     importIntroParts:
       "Choisissez toutes les parties ici en une fois. Un JSON ou un CSV de tableau exporté depuis Trello fonctionne aussi ; les pièces jointes sont alors récupérées via l’extension tant qu’un onglet Trello est ouvert.",

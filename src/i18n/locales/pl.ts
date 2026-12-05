@@ -865,7 +865,7 @@ export default {
     imported: "Zaimportowano: {items}. {notes}",
     filesRestored: "Przywrócone załączniki: {attachments}. Tła tablic: {backgrounds}.",
     importIntro:
-      "Aby przenieść tablicę ze wszystkimi plikami, zainstaluj rozszerzenie Kanbonk Trello Import: otwórz chrome://extensions lub edge://extensions, włącz tryb dewelopera, wybierz „Załaduj rozpakowane” i wskaż folder trello-import-extension projektu. Następnie otwórz tablicę w Trello i naciśnij {exportBoard} w panelu Kanbonk. Tablica przychodzi jako części ZIP o rozmiarze około 100 MB.",
+      "Aby przenieść tablicę ze wszystkimi plikami, zainstaluj rozszerzenie Kanbonk Trello Import: otwórz chrome://extensions lub edge://extensions, włącz tryb dewelopera, wybierz „Załaduj rozpakowane” i wskaż folder extensions/trello-import projektu. Następnie otwórz tablicę w Trello i naciśnij {exportBoard} w panelu Kanbonk. Tablica przychodzi jako części ZIP o rozmiarze około 100 MB.",
     exportBoard: "Eksportuj tablicę",
     importIntroParts:
       "Wybierz tutaj naraz wszystkie części. Działa też plik JSON lub CSV tablicy wyeksportowany z Trello; załączniki są wtedy pobierane przez rozszerzenie, gdy otwarta jest karta Trello.",
