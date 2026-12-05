@@ -20,6 +20,7 @@ export function Menu({
   summaryClassName,
   placement = "default",
   touchRows = false,
+  icon = "⋯",
   children,
   ref,
 }: {
@@ -28,6 +29,8 @@ export function Menu({
   summaryClassName?: string;
   placement?: MenuPlacement;
   touchRows?: boolean;
+  /** What the button shows; "⋯" by default. */
+  icon?: ReactNode;
   children: ReactNode;
   ref?: Ref<HTMLDetailsElement>;
 }) {
@@ -55,7 +58,7 @@ export function Menu({
         aria-label={label}
         title={label}
       >
-        ⋯
+        {icon}
       </summary>
       <div
         className={`absolute right-0 z-40 grid max-h-[calc(100dvh-120px)] w-[min(240px,calc(100vw-24px))] gap-0.5 overflow-y-auto rounded-lg border border-line bg-white p-1.5 text-[14px] font-normal text-ink shadow-[0_8px_24px_#091e4240] ${popoverTop[placement]}`}

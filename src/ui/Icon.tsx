@@ -42,12 +42,14 @@ export type IconName =
   | "alert"
   | "mirror"
   | "flag"
-  | "download";
+  | "download"
+  | "menu";
 
 export function Icon({ name, className }: { name: IconName; className?: string }) {
   const paths = {
     plus: <path d="M12 5v14M5 12h14" />,
     minus: <path d="M5 12h14" />,
+    menu: <path d="M4 6h16M4 12h16M4 18h16" />,
     eye: (
       <>
         <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />

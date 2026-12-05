@@ -3,6 +3,7 @@ import { inboxBoardId } from "../model/inbox";
 import type { AppState } from "../model";
 import { linkHref, trashHref } from "../lib/router";
 import { Button } from "../ui/Button";
+import { Icon } from "../ui/Icon";
 import { Select } from "../ui/Field";
 import { SearchField } from "../ui/SearchField";
 import { Menu, MenuItem } from "../ui/Menu";
@@ -109,7 +110,7 @@ export function AppHeader({
   );
 }
 
-/** The app's "⋯" menu. */
+/** The app's menu, under a "☰" button so it is not taken for the board's "⋯" menu. */
 function AppMenu({ actions, navigate }: { actions: AppMenuActions; navigate: (href: string) => void }) {
   return (
     <Menu
@@ -118,6 +119,7 @@ function AppMenu({ actions, navigate }: { actions: AppMenuActions; navigate: (hr
       summaryClassName="grid h-8 w-[34px] place-items-center rounded-sm bg-topbar-button text-[22px] leading-none text-white hover:bg-ink-muted group-open/menu:bg-ink-muted max-phone:h-11 max-phone:w-11"
       placement="topbar"
       touchRows
+      icon={<Icon name="menu" className="size-[18px]" />}
     >
       <MenuItem onClick={actions.onImport}>{t("layout.importTrello")}</MenuItem>
       <MenuItem onClick={actions.onBackup}>{t("layout.backup")}</MenuItem>
