@@ -169,14 +169,6 @@ function App() {
   const backgroundUrl = useBoardBackground(view.board?.backgroundImageId, fileVersion, setError);
   const card = state.cards.find((item) => item.id === cardId && !item.deletedAt);
   const defaultWorkspaceId = state.workspaces.find((item) => item.id !== inboxWorkspaceId && !item.deletedAt)?.id;
-  const trashCount = useMemo(
-    () =>
-      [fullState.workspaces, fullState.boards, fullState.lists, fullState.cards].reduce(
-        (sum, items) => sum + items.filter((item) => item.deletedAt).length,
-        0,
-      ),
-    [fullState],
-  );
   useEffect(() => {
     document.title = t("app.documentTitle");
   }, []);
@@ -371,8 +363,6 @@ function App() {
             menu={appMenu}
             search={search}
             onSearch={setSearch}
-            trashActive={page.page === "trash"}
-            trashCount={trashCount}
             sync={sync}
             navigate={navigate}
           />

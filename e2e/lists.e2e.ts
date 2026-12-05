@@ -61,7 +61,8 @@ test("counts, sorts, colors, collapses and empties a list from its header", asyn
   await page.getByRole("button", { name: "Move all cards in this list to trash" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Move to trash" }).click();
   await expect(doing.getByRole("link")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Trash: 2" })).toBeVisible();
+  await page.getByRole("link", { name: "Trash", exact: true }).click();
+  await expect(page.getByRole("main").getByRole("button", { name: "Restore" })).toHaveCount(2);
 });
 
 test("creates a template in a list and a card from it", async ({ page }) => {

@@ -7,12 +7,13 @@ test("moves a list to the trash and restores it", async ({ page }) => {
   await page.getByRole("button", { name: "Move list to trash" }).click();
   await page.getByRole("alertdialog", { name: "Move to trash" }).getByRole("button", { name: "Delete" }).click();
   await expect(page.getByLabel("List title Plans")).toBeHidden();
-  await expect(page.getByRole("link", { name: "Trash: 2" })).toBeVisible();
 
-  await page.getByRole("link", { name: "Trash: 2" }).click();
+  await page.getByRole("link", { name: "Trash", exact: true }).click();
+  const restore = page.getByRole("main").getByRole("button", { name: "Restore" });
+  await expect(restore).toHaveCount(2);
   await expect(page.getByRole("main")).toContainText("Plans");
-  await page.getByRole("main").getByRole("button", { name: "Restore" }).first().click();
-  await expect(page.getByRole("link", { name: "Trash: 0" })).toBeVisible();
+  await restore.first().click();
+  await expect(restore).toHaveCount(0);
 
   await page.goto(boardUrl);
   await expect(page.getByLabel("List title Plans")).toBeVisible();
@@ -34,7 +35,7 @@ test("shows a trashed card read-only, follows the trash period from Settings and
   await settings.getByLabel("Delete items in the trash forever after").selectOption("14");
   await settings.getByRole("button", { name: "Close" }).click();
 
-  await page.getByRole("link", { name: /Trash:/ }).click();
+  await page.getByRole("link", { name: "Trash", exact: true }).click();
   const main = page.getByRole("main");
   await expect(main).toContainText("Items are deleted forever 14 days after they were moved here.");
   await expect(main).toContainText("deleted in 14 days");

@@ -3,7 +3,7 @@ import { t } from "../i18n";
 import { inboxBoardId } from "../model/inbox";
 import type { AppState } from "../model";
 import { linkHref, trashHref } from "../lib/router";
-import { Button } from "../ui/Button";
+import { Button, buttonClass } from "../ui/Button";
 import { Select } from "../ui/Field";
 import { SearchField } from "../ui/SearchField";
 import { Menu, MenuItem } from "../ui/Menu";
@@ -12,7 +12,7 @@ import type { PanelName } from "../lib/uiPreferences";
 /** The value the mobile board picker uses for the Planner panel, which is not a board. */
 export const plannerViewId = "kanbonk-planner";
 
-/** The state of the sync badge; it stays visible on phones only while changes wait or the device is offline. */
+/** The state of the sync badge, which picks its colors. */
 function badgeState(sync: DeviceSync): "offline" | "pending" | "synced" {
   return !sync.online ? "offline" : sync.pendingChanges ? "pending" : "synced";
 }
@@ -37,8 +37,6 @@ export function AppHeader({
   menu,
   search,
   onSearch,
-  trashActive,
-  trashCount,
   sync,
   navigate,
 }: {
@@ -53,8 +51,6 @@ export function AppHeader({
   menu: AppMenuActions;
   search: string;
   onSearch: (search: string) => void;
-  trashActive: boolean;
-  trashCount: number;
   sync: DeviceSync;
   navigate: (href: string) => void;
 }) {
@@ -96,17 +92,6 @@ export function AppHeader({
             </option>
           ))}
       </Select>
-      <Button variant="topbar" className="ml-6 max-phone:ml-0" onClick={onCreate}>
-        {t("layout.create")}
-      </Button>
-      <Button
-        variant="topbar"
-        onClick={onOpenReminders}
-        aria-label={t("layout.remindersLabel", { count: reminderCount })}
-      >
-        {reminderCount ? t("layout.remindersCount", { count: reminderCount }) : t("layout.reminders")}
-      </Button>
-      <AppMenu actions={menu} navigate={navigate} />
       <SearchField
         className="mx-auto w-[min(480px,40vw)] max-tablet:w-[30vw] max-phone:order-2 max-phone:mx-0 max-phone:h-11 max-phone:w-auto max-phone:min-w-[120px] max-phone:flex-[1_1_calc(50%_-_12px)]"
         value={search}
@@ -117,32 +102,31 @@ export function AppHeader({
           if (event.key === "Escape") onSearch("");
         }}
       />
-      <a
-        className={`rounded-[3px] px-3 py-2 whitespace-nowrap no-underline max-[761px]:hidden ${trashActive ? "bg-brand-light text-topbar" : "bg-topbar-button text-surface-sunken hover:bg-brand-light hover:text-topbar"}`}
-        href={linkHref(trashHref())}
-        onClick={(event) => {
-          event.preventDefault();
-          navigate(trashHref());
-        }}
-        aria-label={t("layout.trashLabel", { count: trashCount })}
-      >
-        {trashCount ? t("layout.trashLinkCount", { count: trashCount }) : t("layout.trashLink")}
-      </a>
-      <Button
-        variant="badge"
-        data-state={badgeState(sync)}
-        className={badgeState(sync) === "synced" ? "max-phone:hidden" : undefined}
-        onClick={menu.onSync}
-        title={t("layout.syncTitle")}
-      >
-        {sync.badge}
+      <Button variant="topbar" className="max-phone:ml-auto" onClick={onCreate}>
+        {t("layout.create")}
       </Button>
+      <Button
+        variant="topbar"
+        onClick={onOpenReminders}
+        aria-label={t("layout.remindersLabel", { count: reminderCount })}
+      >
+        {reminderCount ? t("layout.remindersCount", { count: reminderCount }) : t("layout.reminders")}
+      </Button>
+      <AppMenu actions={menu} sync={sync} navigate={navigate} />
     </header>
   );
 }
 
 /** The app's "⋯" menu. */
-function AppMenu({ actions, navigate }: { actions: AppMenuActions; navigate: (href: string) => void }) {
+function AppMenu({
+  actions,
+  sync,
+  navigate,
+}: {
+  actions: AppMenuActions;
+  sync: DeviceSync;
+  navigate: (href: string) => void;
+}) {
   return (
     <Menu
       label={t("layout.appMenu")}
@@ -151,6 +135,11 @@ function AppMenu({ actions, navigate }: { actions: AppMenuActions; navigate: (hr
       placement="topbar"
       touchRows
     >
+      <MenuItem onClick={actions.onSync} title={t("layout.syncTitle")}>
+        <span className={buttonClass("badge")} data-state={badgeState(sync)}>
+          {sync.badge}
+        </span>
+      </MenuItem>
       <MenuItem onClick={actions.onImport}>{t("layout.importTrello")}</MenuItem>
       <MenuItem onClick={actions.onBackup}>{t("layout.backup")}</MenuItem>
       <MenuItem onClick={actions.onSettings}>{t("layout.settings")}</MenuItem>
