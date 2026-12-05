@@ -6,9 +6,9 @@
 
 Local-first Kanban boards for desktop, browser and mobile. No account, no cloud, no server.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Version](https://img.shields.io/github/package-json/v/khasky/kanbonk?color=blue)](./package.json) [![GitHub issues](https://img.shields.io/github/issues/khasky/kanbonk)](https://github.com/khasky/kanbonk/issues) ![Platforms](https://img.shields.io/badge/platform-web%20%7C%20Windows%20%7C%20Android%20%7C%20Chrome%2FEdge-blue.svg) ![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg) [![Sponsor](https://img.shields.io/badge/sponsor-%E2%9D%A4-ea4aaa.svg?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/khasky) [![Emojery](https://api.emojery.app/badge/github/khasky/kanbonk.svg)](https://emojery.app/react?t=github/khasky/kanbonk)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Version](https://img.shields.io/github/package-json/v/khasky/kanbonk?color=blue)](./package.json) [![GitHub issues](https://img.shields.io/github/issues/khasky/kanbonk)](https://github.com/khasky/kanbonk/issues) ![Platforms](https://img.shields.io/badge/platform-web%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android%20%7C%20extension-blue.svg) [![Downloads](https://img.shields.io/github/downloads/khasky/kanbonk/total)](https://github.com/khasky/kanbonk/releases) [![CI](https://github.com/khasky/kanbonk/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/khasky/kanbonk/actions/workflows/ci.yml) [![Sponsor](https://img.shields.io/badge/sponsor-%E2%9D%A4-ea4aaa.svg?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/khasky) [![Emojery](https://api.emojery.app/badge/github/khasky/kanbonk.svg)](https://emojery.app/react?t=github/khasky/kanbonk)
 
-[Features](#features) · [Quick start](#quick-start) · [Platforms](#platforms) · [Privacy](#privacy-and-security) · [Documentation](#documentation) · [Project status](#project-status) · [Contributing](#contributing) · [Security](#security) · [Support](#support) · [License](#license)
+[Features](#features) · [Install](#install) · [Build from source](#build-from-source-and-development) · [Privacy](#privacy-and-security) · [Documentation](#documentation) · [Project status](#project-status) · [Contributing](#contributing) · [Security](#security) · [Support](#support) · [License](#license)
 
 <img src="docs/images/board.png" width="100%" alt="A Kanbonk board with a Development zone grouping four lists">
 
@@ -20,49 +20,47 @@ Kanbonk keeps every workspace, board, list, card and attachment on your own devi
 
 ## Features
 
-**Boards**
+Everything a Kanban board needs, kept on your own devices.
 
-- **Lists and cards** — drag lists left and right, drag cards within a list and between lists. A card opens over the board, or as its own page by link (`/c/<id>`).
-- **Rich cards** — title, visual Markdown description and comments, start and due dates, checklists, labels in any color, members, attachments, covers and full-card colors.
-- **Sub-cards, clone and share** — a clone lands right below the original as `<name> - Clone`; share a card as print, PNG, JSON, link or QR code.
-- **Zones** — group adjacent lists into one zone, e.g. *Development* = Todo + In progress + Testing + Deployment. A list belongs to at most one zone.
-- **Calendar** — week, month and year views. A card sits on its start date (or creation date) and stretches to its due date like an event; drag it between days, drag its edges to change dates, delete it with ×.
-- **Graph and links** — Jira-style links between cards (epics, sub-cards, blocks, relates, duplicates) with sub-card progress and tile badges; the board as a graph, filtered by epic: see what blocks what and the biggest blockers, draw a link by dragging from card to card, remove it with Delete.
-- **Dependencies** — a card can depend on another card on any board. Deleting a card warns about the cards that depend on it.
-- **Instant search** — on the board and across all workspaces, with filters such as `board:`, `label:`, `due:overdue` and `has:attachments`.
-- **Fast on big boards** — stays responsive with thousands of cards, on phones too. See the [load test results](docs/testing.md#performance).
-
-**Your data stays yours**
-
-- **Trash** — deleted workspaces, boards, lists and cards are kept for 30 days (adjustable in Settings). Restoring an item also restores the parents and dependencies it needs.
-- **Automatic backups** — version snapshots every 10 minutes and a full ZIP with all files every 6 hours, day or week, written to Downloads, Documents or a folder you choose; the newest N are kept.
-- **Duplicate finder** — finds cards on a board that say the same thing (typos, word order, extra words) entirely on the device and merges them, moving their content over.
-- **History** — full revision history for every workspace, board, list and card.
-
-**Board + document, AI and agents**
-
-- **Project document** — every board has a document with links to cards, backlinks and a live project summary, so the context lives next to the work.
-- **AI assistant with your own key** — Claude, ChatGPT, Gemini or any OpenAI-compatible server. It turns emails and meeting notes into cards that quote their source and writes the project document citing cards. Nothing is sent without a click.
-- **MCP server** — AI agents read and change boards through a headless Kanbonk device that syncs with your devices after you trust it.
-
-**Sync without a cloud**
-
-- **Instant and offline** — every change is saved locally at once; offline changes queue up and are sent when the connection returns. Tabs of the same browser stay in sync automatically.
-- **Wi-Fi** — devices meet in a room on a small local relay (`pnpm serve:lan`) that only sees encrypted packets.
-- **Peer-to-peer over the internet** — a direct, DTLS-encrypted WebRTC link set up by exchanging an invitation, e.g. through a messenger.
-- **Bluetooth, USB or messenger** — an encrypted `.kanbonk-sync` file with data and attachments.
-- **Trusted devices** — a new device must be approved before any data is accepted. Concurrent edits are detected and you choose which version to keep.
-
-**Import and export**
-
-- **Import** — Trello JSON exports, ZIP archives with attachments and Trello CSV.
-- **Export** — any board as Trello-shaped JSON or as CSV with the same columns.
+- 🗂️ **Lists, cards and zones** — drag lists and cards, group adjacent lists into zones (e.g. *Development* = Todo + In progress + Testing), open a card over the board or as its own page.
+- 📝 **Rich cards** — Markdown description and comments, start and due dates, checklists, labels in any color, members, attachments, covers and full-card colors, sub-cards, clones, share as print, PNG, JSON, link or QR code.
+- 📅 **Calendar, graph and links** — week, month and year views where cards stretch like events; Jira-style links (epics, blocks, relates, duplicates) and a graph that shows what blocks what.
+- 🔎 **Instant search** — on the board and across all workspaces, with filters such as `board:`, `label:`, `due:overdue` and `has:attachments`.
+- ⚡ **Fast on big boards** — stays responsive with thousands of cards, on phones too ([load test results](docs/testing.md#performance)).
+- 🛟 **Your data stays yours** — a 30-day trash that restores what an item needs, full revision history, version snapshots every 10 minutes and scheduled full ZIP backups with all files.
+- 🔄 **Sync without a cloud** — over Wi-Fi through a relay that only sees encrypted packets, peer-to-peer over the internet, or an encrypted file by Bluetooth, USB or messenger. A new device must be trusted first, and concurrent edits ask which version to keep.
+- 🤖 **AI with your own key, and agents** — Claude, ChatGPT, Gemini or any OpenAI-compatible server turns emails and notes into cards and writes the board's project document; nothing is sent without a click. An MCP server lets AI agents work on boards.
+- 📦 **Trello in and out** — import Trello JSON, CSV and ZIP archives with every attachment (the Kanbonk Trello Import extension exports a board in one click); export any board as Trello-shaped JSON or CSV.
+- 🧹 **Duplicate finder** — finds cards that say the same thing, entirely on the device, and merges them.
 
 The [feature guide](docs/features.md) covers every page and setting.
 
-## Quick start
+## Install
 
-Requires [Node.js](https://nodejs.org/) 22.12 or newer and [pnpm](https://pnpm.io/).
+Download the file for your platform from the [latest release](https://github.com/khasky/kanbonk/releases/latest):
+
+| Platform | File |
+| --- | --- |
+| Windows | `Kanbonk-<version>-win-x64-setup.exe`, `-win-x64.msi`, `-win-arm64-setup.exe` |
+| macOS | `Kanbonk-<version>-mac-arm64.dmg` (Apple Silicon), `-mac-x64.dmg` (Intel) |
+| Linux | `.AppImage`, `.deb` or `.rpm` for x64 and arm64 |
+| Android | `Kanbonk-<version>-android-universal.apk` |
+| Chrome, Edge, Brave, Opera, Vivaldi | `Kanbonk-<version>-extension-chromium.zip`: unzip, then **Load unpacked** on the extensions page in Developer mode |
+| Firefox | `Kanbonk-<version>-extension-firefox.zip`: **Load Temporary Add-on** on `about:debugging#/runtime/this-firefox` |
+| Web | `Kanbonk-<version>-web.zip`: a static site for any web server |
+| Trello Import helper | `Kanbonk-<version>-trello-import-<browser>.zip`, see [docs/trello.md](docs/trello.md#getting-attachments) |
+
+Installers are not signed yet, so Windows SmartScreen and macOS Gatekeeper warn on first launch.
+
+## Build from source and development
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) 22.12 or newer
+- [pnpm](https://pnpm.io/)
+- For native builds, the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/): Rust, plus JDK 17 and the Android SDK and NDK for Android
+
+### Clone and run
 
 ```sh
 git clone https://github.com/khasky/kanbonk.git
@@ -73,13 +71,6 @@ pnpm dev
 
 Open the address Vite prints (by default `http://localhost:1420`). Data is stored in the browser's IndexedDB on this device.
 
-Run the tests and a production build:
-
-```sh
-pnpm test
-pnpm build
-```
-
 To use Kanbonk from a phone on the same Wi-Fi, build and start the LAN server with your computer's local IP, then open `http://<ip>:4174` on the phone:
 
 ```sh
@@ -87,20 +78,29 @@ pnpm build
 pnpm serve:lan 192.168.1.10 4174
 ```
 
-## Platforms
+### Platforms
 
 One React app in `src/` runs everywhere; the platform-specific code lives in a single module, [`src/lib/platform.ts`](src/lib/platform.ts).
 
 | Platform | Develop | Build | Output |
 | --- | --- | --- | --- |
 | Web | `pnpm dev` | `pnpm build` | `dist/web/` |
-| Chrome / Edge extension | `pnpm dev:extension` | `pnpm build:extension` | `dist/extension/chromium/` (load unpacked) |
-| Firefox extension | `pnpm dev:extension` | `pnpm build:extension` | `dist/extension/firefox/` (load temporary add-on) |
-| Windows (Tauri) | `pnpm tauri dev` | `pnpm tauri build` | NSIS `.exe` and `.msi` in `src-tauri/target/release/bundle/` |
+| Chromium and Firefox extension | `pnpm dev:extension` | `pnpm build:extension` | `dist/extension/chromium/`, `dist/extension/firefox/` |
+| Trello Import helper | | `pnpm build:extension` | `dist/trello-import/chromium/`, `dist/trello-import/firefox/` |
+| Windows, macOS, Linux (Tauri) | `pnpm tauri dev` | `pnpm tauri build` | installers in `src-tauri/target/release/bundle/` |
 | Android (Tauri) | `pnpm tauri android dev` | `pnpm tauri android build -- --apk` | APK in `src-tauri/gen/android/app/build/outputs/apk/` |
-| macOS, Linux, iOS (Tauri) | `pnpm tauri dev` / `pnpm tauri ios dev` | `pnpm tauri build` / `pnpm tauri ios build` | not built or tested yet |
 
-Native builds need the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/): Rust for desktop, plus JDK 17, the Android SDK and NDK for Android. Step-by-step setup is in [docs/platforms.md](docs/platforms.md).
+Step-by-step setup is in [docs/platforms.md](docs/platforms.md), and how a release is cut in [docs/releasing.md](docs/releasing.md).
+
+### Testing
+
+```sh
+pnpm test       # unit tests (Vitest)
+pnpm test:e2e   # browser tests (Playwright)
+pnpm build      # type check and production build
+```
+
+What each suite covers and what has been verified by hand is in [docs/testing.md](docs/testing.md).
 
 ## Privacy and security
 
@@ -131,7 +131,7 @@ The design and its limits are described in [docs/sync.md](docs/sync.md).
 
 ## Project status
 
-Kanbonk is **alpha** software. The web app, the Windows build, the Chrome/Edge extension and the Android build in an emulator have been tested. Sync between physical phones, Bluetooth transfer, peer-to-peer across different networks and iOS builds have not been verified yet. The full list is in [docs/testing.md](docs/testing.md).
+The web app, the Windows build, the Chrome/Edge extension and the Android build in an emulator have been tested. Sync between physical phones, Bluetooth transfer, peer-to-peer across different networks and iOS builds have not been verified yet. The full list is in [docs/testing.md](docs/testing.md).
 
 ## Contributing
 
