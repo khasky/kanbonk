@@ -73,6 +73,18 @@
 }
 
 /*
+ * A focused text field is ringed inside its own border, as in Trello, so no scrolling box or dialog edge can clip the
+ * ring. Outside every layer, so a field's own border color does not cover it.
+ */
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]):focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #388bff;
+  box-shadow: inset 0 0 0 1px #388bff;
+}
+
+/*
  * Rendered Markdown (ui/MarkdownText.tsx, ui/MarkdownEditor.tsx): its elements come from the Markdown renderer or the
  * browser's editing commands, not from JSX, so they are styled through the wrapper's class.
  */
