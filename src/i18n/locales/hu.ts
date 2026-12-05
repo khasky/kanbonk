@@ -310,7 +310,6 @@ export default {
     sortOldest: "Létrehozás dátuma (legrégebbi elöl)",
     sortName: "Kártya neve (ábécé szerint)",
     sortDue: "Határidő",
-    listColor: "Lista színének módosítása",
     setCardLimit: "Kártyakorlát beállítása…",
     cardLimitTitle: "Kártyakorlát",
     cardLimitLabel: "Legfeljebb ennyi kártya ebben a listában",

@@ -79,7 +79,6 @@ export const board = {
   sortOldest: "Date created (oldest first)",
   sortName: "Card name (alphabetically)",
   sortDue: "Due date",
-  listColor: "Change list color",
   setCardLimit: "Set card limit…",
   cardLimitTitle: "Card limit",
   cardLimitLabel: "Most cards in this list",

@@ -310,7 +310,6 @@ export default {
     sortOldest: "Erstelldatum (älteste zuerst)",
     sortName: "Kartenname (alphabetisch)",
     sortDue: "Fälligkeitsdatum",
-    listColor: "Listenfarbe ändern",
     setCardLimit: "Kartenlimit festlegen…",
     cardLimitTitle: "Kartenlimit",
     cardLimitLabel: "Höchstens so viele Karten in dieser Liste",

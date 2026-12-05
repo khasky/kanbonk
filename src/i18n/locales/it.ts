@@ -319,7 +319,6 @@ export default {
     sortOldest: "Data di creazione (meno recenti prima)",
     sortName: "Nome della scheda (alfabetico)",
     sortDue: "Scadenza",
-    listColor: "Cambia colore della lista",
     setCardLimit: "Imposta limite di schede…",
     cardLimitTitle: "Limite di schede",
     cardLimitLabel: "Numero massimo di schede in questa lista",

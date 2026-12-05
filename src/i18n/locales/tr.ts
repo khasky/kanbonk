@@ -307,7 +307,6 @@ export default {
     sortOldest: "Oluşturma tarihi (en eski önce)",
     sortName: "Kart adı (alfabetik)",
     sortDue: "Bitiş tarihi",
-    listColor: "Liste rengini değiştir",
     setCardLimit: "Kart sınırı belirle…",
     cardLimitTitle: "Kart sınırı",
     cardLimitLabel: "Bu listedeki en fazla kart sayısı",

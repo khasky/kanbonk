@@ -308,7 +308,6 @@ export default {
     sortOldest: "Aanmaakdatum (oudste eerst)",
     sortName: "Kaartnaam (alfabetisch)",
     sortDue: "Vervaldatum",
-    listColor: "Lijstkleur wijzigen",
     setCardLimit: "Kaartlimiet instellen…",
     cardLimitTitle: "Kaartlimiet",
     cardLimitLabel: "Maximaal aantal kaarten in deze lijst",

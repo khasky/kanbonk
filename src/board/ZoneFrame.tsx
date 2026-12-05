@@ -1,4 +1,3 @@
-import { ColorInput } from "../ui/ColorInput";
 import type { Zone } from "../model";
 import { useState, type ReactNode } from "react";
 import { Icon } from "../ui/Icon";
@@ -8,6 +7,8 @@ import { t } from "../i18n";
 import { composeActionsClass, composeClass, dragHandleClass } from "./boardLook";
 import { endDrag, startDrag } from "./dragState";
 import { NameEditor } from "../ui/NameEditor";
+import { FillPicker } from "../ui/FillPicker";
+import { Popover } from "../ui/Popover";
 
 /**
  * A frame drawn around adjacent lists of one zone; its header drags the whole zone. A zone without lists is shown at
@@ -35,6 +36,7 @@ export function ZoneFrame({
   /** The zone's lists; without them the zone shows a place to drop lists into. */
   children?: ReactNode;
 }) {
+  const [colorAnchor, setColorAnchor] = useState<HTMLElement | null>(null);
   // A grid, not a flex column: its cards row then gets a definite height within the board, so the lists in it can
   // keep to that height and scroll their cards, as lists outside zones do.
   return (
@@ -71,12 +73,27 @@ export function ZoneFrame({
           onCommit={onRename}
         />
         <small title={t("board.cardsInZone")}>{cardCount}</small>
-        <ColorInput
-          className="h-[22px] w-[22px] rounded-sm border-2 border-solid border-white bg-transparent p-0"
-          label={t("board.zoneColorOf", { name: zone.name })}
-          value={zone.color}
-          onCommit={onColor}
+        <button
+          type="button"
+          className="size-[22px] flex-none cursor-pointer rounded-sm border-2 border-solid border-white p-0"
+          style={{ background: zone.color }}
+          aria-label={t("board.zoneColorOf", { name: zone.name })}
+          title={t("board.zoneColorOf", { name: zone.name })}
+          onClick={(event) => setColorAnchor(colorAnchor ? null : event.currentTarget)}
         />
+        {colorAnchor && (
+          <Popover
+            title={t("board.zoneColorOf", { name: zone.name })}
+            anchor={colorAnchor}
+            onClose={() => setColorAnchor(null)}
+          >
+            <FillPicker
+              value={{ color: zone.color }}
+              gradients={false}
+              onChange={(fill) => fill.color && onColor(fill.color)}
+            />
+          </Popover>
+        )}
         <Button
           variant="icon-inverse"
           onClick={onDelete}

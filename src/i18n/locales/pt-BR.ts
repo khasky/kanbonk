@@ -303,7 +303,6 @@ export default {
     sortOldest: "Data de criação (mais antigos primeiro)",
     sortName: "Nome do cartão (alfabético)",
     sortDue: "Data de entrega",
-    listColor: "Alterar cor da lista",
     setCardLimit: "Definir limite de cartões…",
     cardLimitTitle: "Limite de cartões",
     cardLimitLabel: "Máximo de cartões nesta lista",

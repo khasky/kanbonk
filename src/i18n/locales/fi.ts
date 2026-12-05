@@ -311,7 +311,6 @@ export default {
     sortOldest: "Luontipäivä (vanhin ensin)",
     sortName: "Kortin nimi (aakkosjärjestys)",
     sortDue: "Eräpäivä",
-    listColor: "Vaihda listan väri",
     setCardLimit: "Aseta korttiraja…",
     cardLimitTitle: "Korttiraja",
     cardLimitLabel: "Korttien enimmäismäärä tässä listassa",

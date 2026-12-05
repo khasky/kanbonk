@@ -47,6 +47,20 @@ const names: Record<string, string> = {
   black: "black",
 };
 
+/** The light shades lists take, as #rrggbb, in the order of `listColors`. */
+export const listShades = listColors.map((name) => trelloLabelColors[`${name}_light`]);
+
+/** A list's background: a Trello color name shows its light shade, anything else is a #rrggbb color of its own. */
+export function listShade(color: string | undefined): string | undefined {
+  return color && (trelloLabelColors[`${color}_light`] ?? color);
+}
+
+/** What a list stores for a picked color: the Trello name of a standard shade, so Trello exports keep it. */
+export function listColorOf(hex: string): string {
+  const index = listShades.indexOf(hex.toLowerCase());
+  return index >= 0 ? listColors[index] : hex;
+}
+
 export const labelColorOptions = [
   { color: "", name: "No color" },
   ...Object.entries(trelloLabelColors).map(([key, color]) => {

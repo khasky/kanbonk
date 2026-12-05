@@ -307,7 +307,6 @@ export default {
     sortOldest: "Skapad (äldst först)",
     sortName: "Kortnamn (alfabetiskt)",
     sortDue: "Förfallodatum",
-    listColor: "Ändra listfärg",
     setCardLimit: "Ange kortgräns…",
     cardLimitTitle: "Kortgräns",
     cardLimitLabel: "Flest kort i den här listan",

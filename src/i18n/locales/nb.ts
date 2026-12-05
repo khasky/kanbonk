@@ -307,7 +307,6 @@ export default {
     sortOldest: "Opprettet (eldste først)",
     sortName: "Kortnavn (alfabetisk)",
     sortDue: "Forfallsdato",
-    listColor: "Endre listefarge",
     setCardLimit: "Angi kortgrense…",
     cardLimitTitle: "Kortgrense",
     cardLimitLabel: "Flest kort i denne listen",

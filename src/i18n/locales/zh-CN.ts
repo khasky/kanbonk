@@ -299,7 +299,6 @@ export default {
     sortOldest: "创建日期（最早优先）",
     sortName: "卡片名称（按字母）",
     sortDue: "截止日期",
-    listColor: "更改列表颜色",
     setCardLimit: "设置卡片上限…",
     cardLimitTitle: "卡片上限",
     cardLimitLabel: "此列表最多的卡片数",

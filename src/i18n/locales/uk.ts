@@ -321,7 +321,6 @@ export default {
     sortOldest: "Дата створення (спочатку старі)",
     sortName: "Назва картки (за абеткою)",
     sortDue: "Термін",
-    listColor: "Змінити колір списку",
     setCardLimit: "Задати ліміт карток…",
     cardLimitTitle: "Ліміт карток",
     cardLimitLabel: "Найбільша кількість карток у списку",

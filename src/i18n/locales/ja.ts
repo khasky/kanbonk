@@ -304,7 +304,6 @@ export default {
     sortOldest: "作成日（古い順）",
     sortName: "カード名（アルファベット順）",
     sortDue: "期限",
-    listColor: "リストの色を変更",
     setCardLimit: "カードの上限を設定…",
     cardLimitTitle: "カードの上限",
     cardLimitLabel: "このリストのカードの最大数",

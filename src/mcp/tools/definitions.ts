@@ -114,7 +114,9 @@ export const tools: ToolDefinition[] = [
       {
         listId: str("List ID"),
         name: str("Name"),
-        color: str("green, yellow, orange, red, purple, blue, sky, lime, pink, black, or empty to remove"),
+        color: str(
+          "green, yellow, orange, red, purple, blue, sky, lime, pink, black, a #rrggbb color, or empty to remove",
+        ),
         cardLimit: { type: "number", description: "Most cards in the list; 0 removes the limit" },
       },
       ["listId"],

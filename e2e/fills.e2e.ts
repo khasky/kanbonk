@@ -25,7 +25,7 @@ test("fills a card, a board and a workspace with a color, a gradient or an image
   await cover.getByRole("button", { name: "Gradient 2" }).click();
   await expect(tile).toHaveCSS("background-image", /linear-gradient/);
   await expect(tile).toHaveCSS("color", white);
-  await cover.getByLabel("Custom color").fill("#123456");
+  await cover.getByLabel("Custom color", { exact: true }).fill("#123456");
   await expect(tile).toHaveCSS("background-color", "rgb(18, 52, 86)");
   await expect(cover.getByRole("button", { name: "Gradient 2" })).toHaveAttribute("aria-pressed", "false");
 

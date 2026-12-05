@@ -319,7 +319,6 @@ export default {
     sortOldest: "Date de création (plus anciennes d'abord)",
     sortName: "Nom de la carte (alphabétique)",
     sortDue: "Date d'échéance",
-    listColor: "Changer la couleur de la liste",
     setCardLimit: "Définir une limite de cartes…",
     cardLimitTitle: "Limite de cartes",
     cardLimitLabel: "Nombre maximal de cartes dans cette liste",

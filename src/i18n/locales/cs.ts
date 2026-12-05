@@ -320,7 +320,6 @@ export default {
     sortOldest: "Datum vytvoření (nejstarší)",
     sortName: "Název karty (abecedně)",
     sortDue: "Termín",
-    listColor: "Změnit barvu seznamu",
     setCardLimit: "Nastavit limit karet…",
     cardLimitTitle: "Limit karet",
     cardLimitLabel: "Nejvíce karet v tomto seznamu",

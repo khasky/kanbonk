@@ -114,7 +114,7 @@ export interface BoardList extends Trashable {
   position: number;
   /** A list belongs to at most one zone of its board. */
   zoneId?: string;
-  /** A Trello color name from `listColors`; the list shows its light shade. */
+  /** A Trello color name from `listColors`, shown as its light shade, or a #rrggbb color. */
   color?: string;
   /** The most cards the list should hold; above it the list turns red. */
   cardLimit?: number;

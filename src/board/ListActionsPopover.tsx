@@ -2,12 +2,11 @@ import { type ReactNode, useState } from "react";
 import { t } from "../i18n";
 import type { BoardList, ListSort, Priority } from "../model";
 import { PriorityPicker } from "../card/PriorityPicker";
-import { listColors, trelloLabelColors } from "../model/labelColors";
+import { listColorOf, listColors, listShade, listShades } from "../model/labelColors";
 import { Input } from "../ui/Field";
-import { Icon } from "../ui/Icon";
 import { MenuItem, MenuSeparator } from "../ui/Menu";
 import { Popover } from "../ui/Popover";
-import { Swatch } from "../ui/Swatch";
+import { FillPicker } from "../ui/FillPicker";
 import { Button } from "../ui/Button";
 
 type View = "main" | "move" | "move-cards" | "sort" | "priority" | "limit";
@@ -164,33 +163,17 @@ export function ListActionsPopover({
         <MenuItem onClick={run(onMoveLeft)}>{t("board.moveLeft")}</MenuItem>
         <MenuItem onClick={run(onMoveRight)}>{t("board.moveRight")}</MenuItem>
         <MenuSeparator />
-        <h5 className="m-0 px-2.5 pt-2 pb-1.5 text-[12px] font-semibold text-ink-subtle">{t("board.listColor")}</h5>
-        <div className="grid grid-cols-5 gap-1.5 px-1 pb-2">
-          {listColors.map((name) => {
-            const color = trelloLabelColors[name];
-            const label = name[0].toUpperCase() + name.slice(1);
-            return (
-              <Swatch
-                key={name}
-                color={color}
-                label={label}
-                pressed={list.color === name}
-                onClick={() => onColor(name)}
-              >
-                {list.color === name && <Icon name="check" className="size-4" />}
-              </Swatch>
-            );
-          })}
+        <div className="px-2.5 pt-2 pb-1">
+          <FillPicker
+            value={list.color ? { color: listShade(list.color) } : undefined}
+            colors={listShades}
+            colorLabel={(_, index) => listColors[index][0].toUpperCase() + listColors[index].slice(1)}
+            gradients={false}
+            onChange={(fill) => fill.color && onColor(listColorOf(fill.color))}
+            removeLabel={t("board.removeColor")}
+            onRemove={() => onColor(undefined)}
+          />
         </div>
-        <Button
-          variant="secondary"
-          className="mx-1 mb-1 flex h-8 items-center justify-center gap-1.5"
-          disabled={!list.color}
-          onClick={() => onColor(undefined)}
-        >
-          <Icon name="close" className="size-4" />
-          {t("board.removeColor")}
-        </Button>
         <MenuSeparator />
         <MenuItem danger onClick={run(onTrash)}>
           {t("board.moveListToTrash")}

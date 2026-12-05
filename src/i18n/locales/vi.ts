@@ -304,7 +304,6 @@ export default {
     sortOldest: "Ngày tạo (cũ nhất trước)",
     sortName: "Tên thẻ (theo bảng chữ cái)",
     sortDue: "Ngày hết hạn",
-    listColor: "Đổi màu danh sách",
     setCardLimit: "Đặt giới hạn thẻ…",
     cardLimitTitle: "Giới hạn thẻ",
     cardLimitLabel: "Số thẻ tối đa trong danh sách này",

@@ -320,7 +320,6 @@ export default {
     sortOldest: "Data utworzenia (od najstarszych)",
     sortName: "Nazwa karty (alfabetycznie)",
     sortDue: "Termin",
-    listColor: "Zmień kolor listy",
     setCardLimit: "Ustaw limit kart…",
     cardLimitTitle: "Limit kart",
     cardLimitLabel: "Najwięcej kart na tej liście",

@@ -302,7 +302,6 @@ export default {
     sortOldest: "วันที่สร้าง (เก่าสุดก่อน)",
     sortName: "ชื่อการ์ด (ตามตัวอักษร)",
     sortDue: "วันครบกำหนด",
-    listColor: "เปลี่ยนสีรายการ",
     setCardLimit: "ตั้งขีดจำกัดการ์ด…",
     cardLimitTitle: "ขีดจำกัดการ์ด",
     cardLimitLabel: "จำนวนการ์ดสูงสุดในรายการนี้",

@@ -333,7 +333,8 @@ export function runTool(
     case "update_list": {
       const target = list(args.listId);
       const color = text(args, "color");
-      if (color && !listColors.includes(color)) throw new ToolError(`"color" must be one of ${listColors.join(", ")}`);
+      if (color && !listColors.includes(color) && !/^#[\da-f]{6}$/i.test(color))
+        throw new ToolError(`"color" must be one of ${listColors.join(", ")} or a #rrggbb color`);
       const limit = args.cardLimit;
       if (limit !== undefined && (typeof limit !== "number" || !Number.isInteger(limit) || limit < 0))
         throw new ToolError(`"cardLimit" must be a whole number, 0 to remove the limit`);

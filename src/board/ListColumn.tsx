@@ -13,7 +13,7 @@ import type {
   Priority,
   ViewStats,
 } from "../model";
-import { trelloLabelColors } from "../model/labelColors";
+import { listShade } from "../model/labelColors";
 import { Button } from "../ui/Button";
 import { Textarea } from "../ui/Field";
 import { Icon } from "../ui/Icon";
@@ -47,9 +47,9 @@ export interface ListActions {
 
 /** The light shade a colored list takes, as in Trello; a list over its card limit is red instead. */
 function listBackground(list: BoardList, hidden: boolean, overLimit: boolean) {
-  const color = overLimit ? "red" : list.color;
+  const background = listShade(overLimit ? "red" : list.color);
   return {
-    ...(color ? { background: trelloLabelColors[`${color}_light`] } : undefined),
+    ...(background ? { background } : undefined),
     ...(hidden ? { display: "none" } : undefined),
   };
 }

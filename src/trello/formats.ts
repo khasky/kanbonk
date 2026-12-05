@@ -1,7 +1,7 @@
 import { t } from "../i18n";
 import { liveComments } from "../model/comments";
 import { newId, type AppState, type Board, type BoardList, type Card, type Label } from "../model/index";
-import { trelloLabelColors } from "../model/labelColors";
+import { listColors, trelloLabelColors } from "../model/labelColors";
 import { cardCreatedAt } from "../model/calendar";
 import type { ImportResult } from "./import";
 import { closedInTrello } from "./import/records";
@@ -90,7 +90,7 @@ export function exportTrelloJson(state: AppState, boardId: string): Record<strin
       name: list.name,
       closed: Boolean(list.deletedAt),
       pos: list.position,
-      color: list.color ?? null,
+      color: list.color && listColors.includes(list.color) ? list.color : null,
     })),
     members: (board.members ?? []).map((member) => ({
       id: member.id,

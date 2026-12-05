@@ -321,7 +321,6 @@ export default {
     sortOldest: "Дата создания (сначала старые)",
     sortName: "Название карточки (по алфавиту)",
     sortDue: "Срок",
-    listColor: "Изменить цвет списка",
     setCardLimit: "Задать лимит карточек…",
     cardLimitTitle: "Лимит карточек",
     cardLimitLabel: "Наибольшее число карточек в списке",
