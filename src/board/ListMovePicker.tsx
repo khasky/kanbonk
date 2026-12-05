@@ -6,7 +6,7 @@ import { inboxBoardId } from "../model/inbox";
 import { Button } from "../ui/Button";
 import { Select } from "../ui/Field";
 
-/** Trello's "Move list": a board, this one or another, and the very start or end of it. */
+/** "Move list": a board, this one or another, and the very start or end of it. */
 export function ListMovePicker({
   list,
   state,

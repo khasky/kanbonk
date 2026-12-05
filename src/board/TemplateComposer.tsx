@@ -8,7 +8,7 @@ import { MenuItem } from "../ui/Menu";
 import { Popover } from "../ui/Popover";
 
 /**
- * Trello's "Card templates" popover of a list: the board's templates, one of which becomes a new card under the title
+ * The "Card templates" popover of a list: the board's templates, one of which becomes a new card under the title
  * given, and a new template made in the list.
  */
 export function TemplateComposer({

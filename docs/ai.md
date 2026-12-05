@@ -4,7 +4,7 @@ Implementation: [`src/ai/ai.ts`](../src/ai/ai.ts), [`src/board/AiPanel.tsx`](../
 
 ## The board document (board + doc twin)
 
-Every board has a project document next to it: the **Doc** tab of the board toolbar (`/b/<id>?view=doc`). It replaces the separate Google Doc, Confluence or Notion page teams keep beside a Trello board.
+Every board has a project document next to it: the **Doc** tab of the board toolbar (`/b/<id>?view=doc`). It replaces the separate Google Doc, Confluence or Notion page teams keep beside a board.
 
 - **Project doc** is Markdown, edited with the same visual editor as card descriptions (**Write** / **Edit**). It is stored in `Board.doc`, has revisions and syncs like the rest of the board.
 - **Link a card** inserts `[card name](/c/<cardId>)`. Links open the card modal, and the card shows **📄 Mentioned in the board doc** with a link back to the document.

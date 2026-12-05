@@ -213,7 +213,7 @@ function ToolMenu({
 
 /**
  * WYSIWYG editor that stores Markdown: edits rendered HTML, converts back on save; a source mode edits Markdown
- * directly. Its toolbar is Trello's: text styles, bold, italic and more formatting, lists and an "Insert" menu, then a
+ * directly. Its toolbar: text styles, bold, italic and more formatting, lists and an "Insert" menu, then a
  * button to attach files when `onAttach` is given.
  */
 export function MarkdownEditor({

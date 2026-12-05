@@ -127,7 +127,7 @@ export function buttonClass(variant: ButtonVariant, size?: ButtonSize, className
  * `size` sets the padding of `primary`, `primary-danger`, `secondary`, `outline`, `done` and `danger`: `sm` 6×9px (rows, section titles,
  * small forms; default of `secondary`), `md` 7×11px (the card's actions; default of `outline` and `danger`), `lg` 8×12px (dialog
  * footers and forms; default of the primaries).
- * Their text is 14px; `outline` (only in the open card) has 15px text and is always 32px high, as the card's buttons in Trello.
+ * Their text is 14px; `outline` (only in the open card) has 15px text and is always 32px high.
  * The other variants have one size. `className` may only add layout (margins, flex, width, display).
  */
 export function Button({

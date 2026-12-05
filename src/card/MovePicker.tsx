@@ -96,7 +96,7 @@ function currentIndex(state: AppState, card: Card) {
 }
 
 /**
- * Moves the card to a place in the Inbox or in a list of any open board, as Trello's "Move card": a tab for each, a
+ * Moves the card to a place in the Inbox or in a list of any open board: a tab for each, a
  * board grouped by workspace, a list and a position, the card's current ones marked.
  */
 export function MovePicker({

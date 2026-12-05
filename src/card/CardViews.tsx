@@ -5,7 +5,7 @@ import { detailSectionClass } from "./cardLook";
 import { DetailTitle } from "./DetailTitle";
 
 /**
- * Who opened the card and when, like the "Card Views" panel of Trello's view-counting Power-Ups: totals and each
+ * Who opened the card and when: totals and each
  * person's views. Views of every synced device count.
  */
 export function CardViews({ stats }: { stats: ViewStats }) {

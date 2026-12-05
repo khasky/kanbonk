@@ -22,7 +22,7 @@ interface AppState {
 | Entity | Key fields | Parent |
 |---|---|---|
 | `Workspace` | `name`, `background`, `backgroundGradient`, `backgroundImageId` (all optional; the default green when unset) | — |
-| `Board` | `name`, `description`, `background` (a color, also under a gradient or image), `backgroundGradient` (a Trello gradient name), `backgroundImageId`, `expiresAt` (a temporary board moves to the trash then), `starred`, `members`, `automationRules`, `zones`, `doc` (Markdown project document) | workspace (`workspaceId`) |
+| `Board` | `name`, `description`, `background` (a color, also under a gradient or image), `backgroundGradient` (a key of `fillGradients`), `backgroundImageId`, `expiresAt` (a temporary board moves to the trash then), `starred`, `members`, `automationRules`, `zones`, `doc` (Markdown project document) | workspace (`workspaceId`) |
 | `BoardList` | `name`, `position`, `zoneId` | board (`boardId`) |
 | `Card` | `name`, `description` (Markdown), `position`, `createdAt`, `startAt`, `dueAt`, `labelIds`, `memberIds`, `checklists`, `comments` (a reply names the comment it answers in `parentId`; a deleted comment with replies stays with `deleted`), `attachments`, `cover` (a color, a gradient or an image attachment; it fills the whole tile), `isTemplate`, `parentCardId` (sub-card of another card) | list (`listId`) and board (`boardId`) |
 | `Label` | `name`, `color` | board |
@@ -46,7 +46,7 @@ A dependency is a pair of links:
 - the **dependent** card gets an item in its `Dependencies` checklist (created when missing) with `linkedCardId` = the prerequisite card;
 - the **prerequisite** card gets an attachment of status `link` with `linkedCardId` = the dependent card.
 
-`linkDependency` and `unlinkDependency` in `model/dependencies.ts` keep both sides consistent. This mirrors [how Trello represents dependencies](https://support.atlassian.com/trello/docs/creating-and-managing-task-dependencies/), so dependencies survive a Trello round trip.
+`linkDependency` and `unlinkDependency` in `model/dependencies.ts` keep both sides consistent. Trello stores dependencies [the same way](https://support.atlassian.com/trello/docs/creating-and-managing-task-dependencies/), so they survive a Trello import and export.
 
 ### Attachments and media
 
@@ -54,7 +54,7 @@ Attachment metadata lives on the card; file bytes live in the `attachments` Inde
 
 ## IDs
 
-New IDs are 8 characters of base62 (`[0-9A-Za-z]`), for example `DMZD8gZ6`, like Trello's short links:
+New IDs are 8 characters of base62 (`[0-9A-Za-z]`), for example `DMZD8gZ6`:
 
 - URL-safe without escaping.
 - Unbiased: random bytes ≥ 248 are rejected, so each character is uniform over 62 symbols.

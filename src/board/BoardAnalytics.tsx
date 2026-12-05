@@ -33,7 +33,7 @@ interface CardRow {
 
 /**
  * How a board is used: visits per day, the most and least viewed cards and who visits, over the last 7, 30 or 90
- * days, like Trello's board-analytics Power-Ups. Counts come from every synced device; CSV holds the card table.
+ * days. Counts come from every synced device; CSV holds the card table.
  */
 export function BoardAnalytics({
   state,

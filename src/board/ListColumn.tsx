@@ -45,7 +45,7 @@ export interface ListActions {
   movePicker: (list: BoardList, close: () => void) => ReactNode;
 }
 
-/** The light shade a colored list takes, as in Trello; a list over its card limit is red instead. */
+/** The light shade a colored list takes; a list over its card limit is red instead. */
 function listBackground(list: BoardList, hidden: boolean, overLimit: boolean) {
   const background = listShade(overLimit ? "red" : list.color);
   return {
@@ -139,7 +139,7 @@ export function ListColumn({
       title={t("board.dragList")}
       onDragStart={(event) => {
         event.dataTransfer.setData("text/kanbonk-list", list.id);
-        // The whole list is the picture under the pointer, as in Trello, not just the handle.
+        // The whole list is the picture under the pointer, not just the handle.
         const column = event.currentTarget.closest("section")!;
         event.dataTransfer.setDragImage(column, event.nativeEvent.offsetX + 8, event.nativeEvent.offsetY + 8);
         startDrag(column, { kind: "list", id: list.id });

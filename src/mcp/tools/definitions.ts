@@ -48,8 +48,7 @@ export const tools: ToolDefinition[] = [
   },
   {
     name: "search_cards",
-    description:
-      "Search cards on all boards. Supports Trello-like operators: board:, list:, label:, due:, is:, has:, -negation.",
+    description: "Search cards on all boards. Supports operators: board:, list:, label:, due:, is:, has:, -negation.",
     inputSchema: obj(
       { query: str("Search query"), limit: { type: "number", description: "Max results, default 50" } },
       ["query"],

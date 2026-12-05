@@ -162,7 +162,7 @@ export function BoardCanvas({
   };
 
   // While something is dragged over the board, its own element is hidden and a dark slot of its size stands where it
-  // would land, so the lists and cards around it make room as in Trello.
+  // would land, so the lists and cards around it make room.
   const { drag, target } = useDragState();
   const cardTarget = drag?.kind === "card" && target?.kind === "card" ? target : undefined;
   const listTarget = drag?.kind === "list" && target?.kind === "list" ? target : undefined;

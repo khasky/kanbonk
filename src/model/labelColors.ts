@@ -1,4 +1,4 @@
-/** The colors a list can take, as in Trello. */
+/** The colors a list can take, named as Trello names them so Trello exports keep them. */
 export const listColors = ["green", "yellow", "orange", "red", "purple", "blue", "sky", "lime", "pink", "black"];
 
 export const trelloLabelColors: Record<string, string> = {

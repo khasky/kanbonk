@@ -1,4 +1,4 @@
-/** The interface languages, the same set as Trello's; `name` is the language's own name, shown in Settings. */
+/** The interface languages; `name` is the language's own name, shown in Settings. */
 export const locales = [
   { code: "en", name: "English" },
   { code: "cs", name: "Čeština" },
@@ -36,7 +36,7 @@ function supported(tag: string): LocaleCode | undefined {
   return codes.has(language) ? (language as LocaleCode) : undefined;
 }
 
-/** The first supported language in the user's order of preference, like Trello's mobile app; English otherwise. */
+/** The first supported language in the user's order of preference; English otherwise. */
 export function matchLocale(preferred: readonly string[]): LocaleCode {
   for (const tag of preferred) {
     const match = supported(tag);

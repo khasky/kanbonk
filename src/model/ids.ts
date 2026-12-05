@@ -14,7 +14,7 @@ export function rememberStateIds(state: AppState): void {
     rememberIds(collection.map((item) => item.id));
 }
 
-/** Trello-like short id: URL-safe base62, unbiased (rejection sampling), unique among ids known to this device. */
+/** Short id: URL-safe base62, unbiased (rejection sampling), unique among ids known to this device. */
 export function newId(length = 8): string {
   for (;;) {
     let id = "";

@@ -60,7 +60,7 @@ const sorts: { by: ListSort; label: () => string }[] = [
   { by: "priority-low", label: () => t("priority.sortLow") },
 ];
 
-/** Trello's "List actions": the list's actions, with the steps that need a choice as submenus behind a back button. */
+/** "List actions": the list's actions, with the steps that need a choice as submenus behind a back button. */
 export function ListActionsPopover({
   list,
   lists,

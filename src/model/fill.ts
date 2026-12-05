@@ -9,7 +9,7 @@ export interface Fill {
   imageId?: string;
 }
 
-/** The standard colors offered for every fill, as in Trello. */
+/** The standard colors offered for every fill. */
 export const fillColors = [
   "#0c66e4",
   "#1f845a",
