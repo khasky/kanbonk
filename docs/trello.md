@@ -6,13 +6,13 @@ Code: [`src/trello/import/`](../src/trello/import/) (JSON and ZIP import), [`src
 
 ## Import
 
-Open **⋯ → Import from Trello** and choose the files; several ZIP parts and a JSON can be chosen at once.
+Open **⋯ → Import from Trello** and choose the files; a ZIP archive (or all parts of an older export) and a JSON can be chosen at once.
 
 | Input | How to get it in Trello | What Kanbonk imports |
 |---|---|---|
 | JSON | Board menu → Print, export and share → Export as JSON | Everything in the JSON (see below); attachments as "missing" until their files arrive |
-| ZIP parts with JSON and files | **Export board** in the Kanbonk Trello Import extension (below), or by hand | JSON plus attachment, sticker and background bytes |
-| More ZIP parts later | **Add files to imported board** | Missing files of a board imported earlier |
+| ZIP with JSON and files | **Export board** in the Kanbonk Trello Import extension (below), or by hand | JSON plus attachment, sticker and background bytes |
+| More ZIPs later | **Add files to imported board** | Missing files of a board imported earlier |
 | CSV | Board menu → Print, export and share → Export as CSV (Trello Premium) | Lists and cards with names, descriptions, labels, members, start and due dates |
 
 From JSON Kanbonk restores boards, lists, cards, descriptions, labels with all 30 Trello colors, members, start and due dates, checklists, comments and the `actions` log, card templates, covers and attachment links; Trello stickers are left out. Boards, lists and cards closed in Trello are imported into the trash, where they can be restored for 30 days. Card creation times come from the timestamp inside the 24-hex Trello ID or from the `createCard` action and drive the calendar view.
@@ -28,16 +28,15 @@ Boards from one Trello workspace land in one Kanbonk workspace, matched by the T
 
 ### Getting attachments
 
-**Kanbonk Trello Import extension (Chromium browsers, Firefox).** `pnpm build:extension` builds it into `dist/trello-import/chromium/` and `dist/trello-import/firefox/`; releases carry both as `Kanbonk-<version>-trello-import-<browser>.zip`. In Chrome, Edge, Brave, Opera or Vivaldi open the extensions page, turn on **Developer mode**, choose **Load unpacked** and select `dist/trello-import/chromium/` (or [`extensions/trello-import/`](../extensions/trello-import) itself). In Firefox open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, select `dist/trello-import/firefox/manifest.json` and allow its access to trello.com and localhost. Sign in to Trello in the same browser profile. Firefox has no `externally_connectable`, so there the Kanbonk page reaches the extension through `relay.js`, a content script on the same localhost pages.
+**Kanbonk Trello Import extension (Chromium browsers, Firefox).** `pnpm build:extension` builds it into `dist/trello-import/chromium/` and `dist/trello-import/firefox/`; releases carry both as `Kanbonk-<version>-trello-import-<browser>.zip`. In Chrome, Edge, Brave, Opera or Vivaldi open the extensions page, turn on **Developer mode**, choose **Load unpacked** and select `dist/trello-import/chromium/`. The source folder itself cannot be loaded: its `exporter.js` is bundled with Kanbonk's ZIP writer (`src/backup/zipStream.ts`) at build time. In Firefox open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, select `dist/trello-import/firefox/manifest.json` and allow its access to trello.com and localhost. Sign in to Trello in the same browser profile. Firefox has no `externally_connectable`, so there the Kanbonk page reaches the extension through `relay.js`, a content script on the same localhost pages.
 
 1. Open the board in Trello. A **Kanbonk export** panel appears in the lower right corner.
-2. Press **Export board**. The panel shows the progress: board data, comments, then files with their count and size. **Cancel** stops the export.
-3. The board is saved to the downloads folder as `<board> - Kanbonk export - part N.zip`, the last one marked `(last)`. Allow the site to download multiple files if the browser asks.
-4. In Kanbonk choose all the parts at once in **⋯ → Import from Trello** and press **Import**.
+2. Press **Export board**. Chromium browsers first ask where to save `<board> - Kanbonk export.zip`; Firefox puts it in the downloads folder. The panel shows the progress: board data, comments, files with their count and size, then the bytes written to the archive. **Cancel** stops the export, and the tab asks before it is closed while the export runs.
+3. In Kanbonk choose the archive in **⋯ → Import from Trello** and press **Import**.
 
-Each part holds files up to about 100 MB in total; a larger file gets a part of its own. Part 1 contains `board.json` with the full comment history, the workspace name and stickers. Every part contains `kanbonk-export.json` with the export ID and the part number, and the last part also states the number of parts, so Kanbonk refuses an incomplete or mixed selection and names the missing parts. Files that could not be downloaded are listed in the panel and in `failed-files.txt` of the last part. Kanbonk reads the parts one at a time, so a large export does not have to fit in memory at once.
+The archive contains `board.json` with the full comment history, the workspace name and stickers, the files, and `kanbonk-export.json` with the export ID. Files that could not be downloaded are listed in the panel and in `failed-files.txt`. Neither side holds the archive in memory: the exporter keeps each downloaded file as a Blob, which the browser may keep on disk, and writes the archive as references to them (Zip64 past 4 GB); Kanbonk reads only the ZIP directory and then each file as a slice when it is saved. Exports of earlier versions came in parts of about 100 MB; choose all parts of such an export at once, and Kanbonk refuses an incomplete or mixed selection and names the missing parts.
 
-The same extension also lets Kanbonk opened from `http://localhost:1420` or `http://127.0.0.1:4173` fetch attachments and the full comment history while a Trello tab is open, when you import a plain board JSON. It can only read `trello.com` and only accepts these requests from local Kanbonk pages, so this path does not work from the Kanbonk extension or the native apps; use the ZIP parts there.
+The same extension also lets Kanbonk opened from `http://localhost:1420` or `http://127.0.0.1:4173` fetch attachments and the full comment history while a Trello tab is open, when you import a plain board JSON. It can only read `trello.com` and only accepts these requests from local Kanbonk pages, so this path does not work from the Kanbonk extension or the native apps; use the ZIP there.
 
 **Your own ZIP.** Put files under paths that contain the Trello attachment ID. A board background can go to `background/<Trello board ID>/<file>`.
 

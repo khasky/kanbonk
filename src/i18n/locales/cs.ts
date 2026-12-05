@@ -861,10 +861,10 @@ export default {
     imported: "Importováno: {items}. {notes}",
     filesRestored: "Obnovené přílohy: {attachments}. Pozadí nástěnek: {backgrounds}.",
     importIntro:
-      "Chcete-li přenést nástěnku se všemi soubory, nainstalujte rozšíření Kanbonk Trello Import: otevřete chrome://extensions nebo edge://extensions, zapněte režim pro vývojáře, zvolte „Načíst rozbalené“ a vyberte složku extensions/trello-import z projektu. Pak otevřete nástěnku v Trellu a v panelu Kanbonk stiskněte {exportBoard}. Nástěnka dorazí jako části ZIP o velikosti asi 100 MB.",
+      "Chcete-li přenést nástěnku se všemi soubory, nainstalujte rozšíření Kanbonk Trello Import: otevřete chrome://extensions nebo edge://extensions, zapněte režim pro vývojáře, zvolte „Načíst rozbalené“ a vyberte složku dist/trello-import/chromium z projektu. Pak otevřete nástěnku v Trellu a v panelu Kanbonk stiskněte {exportBoard}. Nástěnka dorazí jako jeden archiv ZIP.",
     exportBoard: "Exportovat nástěnku",
     importIntroParts:
-      "Vyberte zde najednou všechny části. Funguje i JSON nebo CSV nástěnky exportovaný z Trella; přílohy se pak stahují přes rozšíření, dokud je otevřená karta s Trellem.",
+      "Vyberte zde archiv ZIP; u staršího exportu po částech vyberte najednou všechny části. Funguje i JSON nebo CSV nástěnky exportovaný z Trella; přílohy se pak stahují přes rozšíření, dokud je otevřená karta s Trellem.",
     filesFromTrello: "Soubory z Trella",
     filesChosen: {
       one: "Vybrán {count} soubor.",

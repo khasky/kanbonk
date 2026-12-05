@@ -18,7 +18,7 @@
     "message": "Exportera den här tavlan med alla filer till Kanbonk."
   },
   "panelHint": {
-    "message": "ZIP-delar på cirka 100 MB hamnar i din mapp för hämtade filer. Om webbläsaren frågar tillåter du den här webbplatsen att ladda ned flera filer."
+    "message": "Tavlan sparas med alla sina filer som ett ZIP-arkiv."
   },
   "exportBoard": {
     "message": "Exportera tavla"
@@ -45,11 +45,11 @@
     "message": "Läser klistermärken…"
   },
   "progressSaving": {
-    "message": "Sparar del $PART$…",
+    "message": "Sparar arkivet… $SIZE$",
     "placeholders": {
-      "part": {
+      "size": {
         "content": "$1",
-        "example": "2"
+        "example": "120 MB of 530 MB"
       }
     }
   },
@@ -76,7 +76,7 @@
     }
   },
   "progressFiles": {
-    "message": "Filer $DONE$ av $TOTAL$ · $SIZE$\nDel $PART$",
+    "message": "Filer $DONE$ av $TOTAL$ · $SIZE$",
     "placeholders": {
       "done": {
         "content": "$1",
@@ -89,44 +89,23 @@
       "size": {
         "content": "$3",
         "example": "12 MB of 80 MB"
-      },
-      "part": {
-        "content": "$4",
-        "example": "1"
       }
     }
   },
-  "doneOnePart": {
-    "message": "Klart: $PARTS$ del, $FILES$ av $TOTAL$ filer.\nÖppna ⋯ → Importera från Trello i Kanbonk och välj alla delar på en gång.",
+  "done": {
+    "message": "Klart: $FILES$ av $TOTAL$ filer finns i $NAME$.\nÖppna ⋯ → Importera från Trello i Kanbonk och välj den här filen.",
     "placeholders": {
-      "parts": {
-        "content": "$1",
-        "example": "1"
-      },
       "files": {
-        "content": "$2",
+        "content": "$1",
         "example": "9"
       },
       "total": {
-        "content": "$3",
-        "example": "10"
-      }
-    }
-  },
-  "doneManyParts": {
-    "message": "Klart: $PARTS$ delar, $FILES$ av $TOTAL$ filer.\nÖppna ⋯ → Importera från Trello i Kanbonk och välj alla delar på en gång.",
-    "placeholders": {
-      "parts": {
-        "content": "$1",
-        "example": "3"
-      },
-      "files": {
         "content": "$2",
-        "example": "9"
-      },
-      "total": {
-        "content": "$3",
         "example": "10"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Roadmap - Kanbonk export.zip"
       }
     }
   },

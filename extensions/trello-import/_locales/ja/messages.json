@@ -18,7 +18,7 @@
     "message": "このボードをすべてのファイルとともに Kanbonk 用にエクスポートします。"
   },
   "panelHint": {
-    "message": "約 100 MB ごとの ZIP パートがダウンロード フォルダに保存されます。ブラウザに確認された場合は、このサイトに複数ファイルのダウンロードを許可してください。"
+    "message": "ボードとすべてのファイルを 1 つの ZIP アーカイブに保存します。"
   },
   "exportBoard": {
     "message": "ボードをエクスポート"
@@ -45,11 +45,11 @@
     "message": "ステッカーを読み込み中…"
   },
   "progressSaving": {
-    "message": "パート $PART$ を保存中…",
+    "message": "アーカイブを保存中… $SIZE$",
     "placeholders": {
-      "part": {
+      "size": {
         "content": "$1",
-        "example": "2"
+        "example": "120 MB of 530 MB"
       }
     }
   },
@@ -76,7 +76,7 @@
     }
   },
   "progressFiles": {
-    "message": "ファイル $DONE$ / $TOTAL$ · $SIZE$\nパート $PART$",
+    "message": "ファイル $DONE$ / $TOTAL$ · $SIZE$",
     "placeholders": {
       "done": {
         "content": "$1",
@@ -89,44 +89,23 @@
       "size": {
         "content": "$3",
         "example": "12 MB of 80 MB"
-      },
-      "part": {
-        "content": "$4",
-        "example": "1"
       }
     }
   },
-  "doneOnePart": {
-    "message": "完了: $PARTS$ パート、ファイル $FILES$ / $TOTAL$ 件。\nKanbonk で ⋯ → Trello からインポート を開き、すべてのパートをまとめて選択してください。",
+  "done": {
+    "message": "完了: $TOTAL$ 件中 $FILES$ 件のファイルが $NAME$ に入っています。\nKanbonk で ⋯ → Trello からインポート を開き、このファイルを選んでください。",
     "placeholders": {
-      "parts": {
-        "content": "$1",
-        "example": "1"
-      },
       "files": {
-        "content": "$2",
+        "content": "$1",
         "example": "9"
       },
       "total": {
-        "content": "$3",
-        "example": "10"
-      }
-    }
-  },
-  "doneManyParts": {
-    "message": "完了: $PARTS$ パート、ファイル $FILES$ / $TOTAL$ 件。\nKanbonk で ⋯ → Trello からインポート を開き、すべてのパートをまとめて選択してください。",
-    "placeholders": {
-      "parts": {
-        "content": "$1",
-        "example": "3"
-      },
-      "files": {
         "content": "$2",
-        "example": "9"
-      },
-      "total": {
-        "content": "$3",
         "example": "10"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Roadmap - Kanbonk export.zip"
       }
     }
   },

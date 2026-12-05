@@ -153,9 +153,10 @@ async function bytesAt(blob: Blob, start: number, end: number): Promise<DataView
 
 /**
  * Lists a ZIP's entries as Blobs, reading only its directory: a stored entry is a slice of the archive and a deflated
- * one is inflated as a stream. Throws on anything that is not a readable ZIP.
+ * one is inflated as a stream. `filter` skips entries by name before anything of them is read. Throws on anything
+ * that is not a readable ZIP.
  */
-export async function unzipBlob(archive: Blob): Promise<Map<string, Blob>> {
+export async function unzipBlob(archive: Blob, filter?: (name: string) => boolean): Promise<Map<string, Blob>> {
   const tailStart = Math.max(0, archive.size - (22 + MAX16));
   const tail = await bytesAt(archive, tailStart, archive.size);
   let end = -1;
@@ -217,6 +218,7 @@ export async function unzipBlob(archive: Blob): Promise<Map<string, Blob>> {
       extra += 4 + length;
     }
     at += 46 + nameLength + extraLength + commentLength;
+    if (filter && !filter(name)) continue;
     const head = await localHeader(local);
     if (head.getUint32(0, true) !== 0x04034b50) throw new Error("Broken ZIP entry");
     const start = local + 30 + head.getUint16(26, true) + head.getUint16(28, true);

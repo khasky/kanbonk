@@ -812,10 +812,10 @@ export default {
     imported: "Importálva: {items}. {notes}",
     filesRestored: "Visszaállított mellékletek: {attachments}. Táblahátterek: {backgrounds}.",
     importIntro:
-      "Ha egy táblát az összes fájljával együtt szeretne áthozni, telepítse a Kanbonk Trello Import bővítményt: nyissa meg a chrome://extensions vagy az edge://extensions oldalt, kapcsolja be a Fejlesztői módot, válassza a Kicsomagolt bővítmény betöltése lehetőséget, és jelölje ki a projekt extensions/trello-import mappáját. Ezután nyissa meg a táblát a Trellóban, és a Kanbonk panelen nyomja meg ezt: {exportBoard}. A tábla kb. 100 MB-os ZIP-részekben érkezik.",
+      "Ha egy táblát az összes fájljával együtt szeretne áthozni, telepítse a Kanbonk Trello Import bővítményt: nyissa meg a chrome://extensions vagy az edge://extensions oldalt, kapcsolja be a Fejlesztői módot, válassza a Kicsomagolt bővítmény betöltése lehetőséget, és jelölje ki a projekt dist/trello-import/chromium mappáját. Ezután nyissa meg a táblát a Trellóban, és a Kanbonk panelen nyomja meg ezt: {exportBoard}. A tábla egyetlen ZIP-archívumban érkezik.",
     exportBoard: "Tábla exportálása",
     importIntroParts:
-      "Itt válassza ki egyszerre az összes részt. A Trellóból exportált tábla-JSON vagy CSV is működik; ilyenkor a mellékleteket a bővítmény tölti le, amíg egy Trello-lap nyitva van.",
+      "Itt válassza ki a ZIP-archívumot; egy régebbi, részekre bontott exportnál egyszerre az összes részt. A Trellóból exportált tábla-JSON vagy CSV is működik; ilyenkor a mellékleteket a bővítmény tölti le, amíg egy Trello-lap nyitva van.",
     filesFromTrello: "Fájlok a Trellóból",
     filesChosen: { one: "{count} fájl kiválasztva.", other: "{count} fájl kiválasztva." },
     addFilesTitle: "Egy korábban importált tábla hiányzó fájljainak pótlása",

@@ -773,10 +773,10 @@ export default {
     imported: "已导入：{items}。{notes}",
     filesRestored: "已恢复附件：{attachments}。看板背景：{backgrounds}。",
     importIntro:
-      "要迁移看板及其所有文件，请安装 Kanbonk Trello 导入扩展：打开 chrome://extensions 或 edge://extensions，开启开发者模式，选择“加载已解压的扩展程序”，然后选择项目中的 extensions/trello-import 文件夹。接着在 Trello 中打开看板，并在 Kanbonk 面板中点击 {exportBoard}。看板会以约 100 MB 的 ZIP 分卷形式导出。",
+      "要迁移看板及其所有文件，请安装 Kanbonk Trello 导入扩展：打开 chrome://extensions 或 edge://extensions，开启开发者模式，选择“加载已解压的扩展程序”，然后选择项目中的 dist/trello-import/chromium 文件夹。接着在 Trello 中打开看板，并在 Kanbonk 面板中点击 {exportBoard}。看板会导出为一个 ZIP 压缩包。",
     exportBoard: "导出看板",
     importIntroParts:
-      "请在这里一次选择所有分卷。从 Trello 导出的看板 JSON 或 CSV 同样可用；之后在打开 Trello 标签页时，会通过扩展获取附件。",
+      "请在这里选择 ZIP 压缩包；如果是分卷的旧导出，请一次选择所有分卷。从 Trello 导出的看板 JSON 或 CSV 同样可用；之后在打开 Trello 标签页时，会通过扩展获取附件。",
     filesFromTrello: "来自 Trello 的文件",
     filesChosen: { other: "已选择 {count} 个文件。" },
     addFilesTitle: "补充之前导入的看板缺失的文件",

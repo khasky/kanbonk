@@ -825,10 +825,10 @@ export default {
     imported: "Importati: {items}. {notes}",
     filesRestored: "Allegati ripristinati: {attachments}. Sfondi delle bacheche: {backgrounds}.",
     importIntro:
-      "Per trasferire una bacheca con tutti i suoi file, installa l'estensione Kanbonk Trello Import: apri chrome://extensions o edge://extensions, attiva la Modalità sviluppatore, scegli Carica estensione non pacchettizzata e seleziona la cartella extensions/trello-import del progetto. Poi apri la bacheca in Trello e premi {exportBoard} nel pannello Kanbonk. La bacheca arriva in parti ZIP di circa 100 MB.",
+      "Per trasferire una bacheca con tutti i suoi file, installa l'estensione Kanbonk Trello Import: apri chrome://extensions o edge://extensions, attiva la Modalità sviluppatore, scegli Carica estensione non pacchettizzata e seleziona la cartella dist/trello-import/chromium del progetto. Poi apri la bacheca in Trello e premi {exportBoard} nel pannello Kanbonk. La bacheca arriva in un unico archivio ZIP.",
     exportBoard: "Esporta bacheca",
     importIntroParts:
-      "Scegli qui tutte le parti contemporaneamente. Funziona anche un JSON o CSV di una bacheca esportato da Trello; in tal caso gli allegati vengono recuperati tramite l'estensione mentre è aperta una scheda di Trello.",
+      "Scegli qui l'archivio ZIP; per una vecchia esportazione in parti, scegli tutte le parti insieme. Funziona anche un JSON o CSV di una bacheca esportato da Trello; in tal caso gli allegati vengono recuperati tramite l'estensione mentre è aperta una scheda di Trello.",
     filesFromTrello: "File da Trello",
     filesChosen: { one: "{count} file scelto.", many: "{count} di file scelti.", other: "{count} file scelti." },
     addFilesTitle: "Completa i file mancanti di una bacheca importata in precedenza",

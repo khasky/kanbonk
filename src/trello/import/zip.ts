@@ -1,8 +1,8 @@
-import { strFromU8, unzipSync } from "fflate";
+import { unzipBlob } from "../../backup/zipStream";
 import { t } from "../../i18n";
 import { object, string } from "./records";
 
-export function backgroundEntry(files: Record<string, Uint8Array>, trelloId: string): [string, Uint8Array] | undefined {
+export function backgroundEntry(files: Record<string, Blob>, trelloId: string): [string, Blob] | undefined {
   const entries = Object.entries(files).filter(
     ([path]) => path.startsWith(`background/${trelloId}/`) && !path.endsWith("/"),
   );
@@ -38,9 +38,9 @@ interface ExportManifest {
   parts?: number;
 }
 
-export function exportManifest(files: Record<string, Uint8Array>): ExportManifest | undefined {
+export async function exportManifest(files: Record<string, Blob>): Promise<ExportManifest | undefined> {
   if (!files[exportManifestName]) return undefined;
-  const value = object(JSON.parse(strFromU8(files[exportManifestName])));
+  const value = object(JSON.parse(await files[exportManifestName].text()));
   if (
     value.format !== "kanbonk-trello-export" ||
     !string(value.exportId) ||
@@ -57,63 +57,65 @@ export function exportManifest(files: Record<string, Uint8Array>): ExportManifes
   };
 }
 
-export function attachmentEntries(files: Record<string, Uint8Array>): Array<[string, Uint8Array]> {
-  return Object.entries(files).filter(([path, data]) => {
+/** Whether a ZIP entry is a Trello board JSON: an object with an id, a name, lists and cards. */
+async function isBoardJson(data: Blob): Promise<boolean> {
+  try {
+    const value = object(JSON.parse(await data.text()));
+    return Boolean(string(value.id) && string(value.name) && Array.isArray(value.lists) && Array.isArray(value.cards));
+  } catch {
+    return false;
+  }
+}
+
+export async function attachmentEntries(files: Record<string, Blob>): Promise<Array<[string, Blob]>> {
+  const entries: Array<[string, Blob]> = [];
+  for (const [path, data] of Object.entries(files)) {
     if (
       path.endsWith("/") ||
       path.startsWith("background/") ||
       path.startsWith("stickers/") ||
       exportReportNames.has(path)
     )
-      return false;
-    if (path.startsWith("attachments/")) return true;
-    if (!path.toLowerCase().endsWith(".json")) return true;
-    try {
-      const value = object(JSON.parse(strFromU8(data)));
-      return !string(value.id) || !string(value.name) || !Array.isArray(value.lists) || !Array.isArray(value.cards);
-    } catch {
-      return true;
-    }
-  });
+      continue;
+    if (path.startsWith("attachments/") || !path.toLowerCase().endsWith(".json") || !(await isBoardJson(data)))
+      entries.push([path, data]);
+  }
+  return entries;
 }
 
-function boardJsonEntries(files: Record<string, Uint8Array>): Array<[string, Uint8Array]> {
-  return Object.entries(files).filter(([path, data]) => {
-    if (!path.toLowerCase().endsWith(".json") || path.startsWith("attachments/") || path.startsWith("background/"))
-      return false;
-    try {
-      const value = object(JSON.parse(strFromU8(data)));
-      return Boolean(
-        string(value.id) && string(value.name) && Array.isArray(value.lists) && Array.isArray(value.cards),
-      );
-    } catch {
-      return false;
-    }
-  });
+async function boardJsonEntries(files: Record<string, Blob>): Promise<Array<[string, Blob]>> {
+  const entries: Array<[string, Blob]> = [];
+  for (const [path, data] of Object.entries(files))
+    if (
+      path.toLowerCase().endsWith(".json") &&
+      !path.startsWith("attachments/") &&
+      !path.startsWith("background/") &&
+      (await isBoardJson(data))
+    )
+      entries.push([path, data]);
+  return entries;
 }
 
 export function matchingZipEntries(
-  entries: Array<[string, Uint8Array]>,
+  entries: Array<[string, Blob]>,
   trelloId: string,
   name: string,
   uniqueName: boolean,
   expectedSize: number,
-): Array<[string, Uint8Array]> {
+): Array<[string, Blob]> {
   const byId = trelloId ? entries.filter(([path]) => path.split("/").includes(trelloId)) : [];
   const candidates = byId.length
     ? byId
     : uniqueName
       ? entries.filter(([path]) => !/^attachments\/[^/]+\//.test(path) && path.split("/").slice(-1)[0] === name)
       : [];
-  return candidates.filter(([, data]) => !expectedSize || data.length === expectedSize);
+  return candidates.filter(([, data]) => !expectedSize || data.size === expectedSize);
 }
 
-export async function readZip(zipFile: File, filter?: (path: string) => boolean): Promise<Record<string, Uint8Array>> {
+/** Lists the ZIP's files without reading them into memory, so an export of any size can be imported. */
+export async function readZip(zipFile: File, filter?: (path: string) => boolean): Promise<Record<string, Blob>> {
   try {
-    return unzipSync(
-      new Uint8Array(await zipFile.arrayBuffer()),
-      filter ? { filter: (file) => filter(file.name) } : undefined,
-    );
+    return Object.fromEntries(await unzipBlob(zipFile, filter));
   } catch {
     throw new Error(t("trello.zipUnreadable", { name: zipFile.name }));
   }
@@ -134,9 +136,9 @@ export async function readTrelloExport(zipFiles: File[]): Promise<{ json?: unkno
       zipFile,
       (path) => path.toLowerCase().endsWith(".json") && !/^(attachments|background|stickers)\//.test(path),
     );
-    const manifest = exportManifest(files);
+    const manifest = await exportManifest(files);
     if (manifest) manifests.push(manifest);
-    for (const [, data] of boardJsonEntries(files)) boards.push(JSON.parse(strFromU8(data)));
+    for (const [, data] of await boardJsonEntries(files)) boards.push(JSON.parse(await data.text()));
   }
   if (boards.length > 1) throw new Error(t("trello.severalBoardsInParts"));
   if (manifests.length) {
@@ -153,8 +155,9 @@ export async function readTrelloExport(zipFiles: File[]): Promise<{ json?: unkno
   return { json: boards[0], boardId: string(object(boards[0]).id) || manifests[0]?.boardId || "" };
 }
 
-export function trelloBoardIdInZip(files: Record<string, Uint8Array>): string {
-  const boardIds = boardJsonEntries(files).map(([, data]) => string(object(JSON.parse(strFromU8(data))).id));
+export async function trelloBoardIdInZip(files: Record<string, Blob>): Promise<string> {
+  const boardIds: string[] = [];
+  for (const [, data] of await boardJsonEntries(files)) boardIds.push(string(object(JSON.parse(await data.text())).id));
   if (boardIds.length > 1) throw new Error(t("trello.severalBoardsInZip"));
   return boardIds[0] ?? "";
 }

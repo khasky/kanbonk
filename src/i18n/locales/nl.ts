@@ -801,10 +801,10 @@ export default {
     imported: "Geïmporteerd: {items}. {notes}",
     filesRestored: "Bijlagen hersteld: {attachments}. Bordachtergronden: {backgrounds}.",
     importIntro:
-      "Installeer de extensie Kanbonk Trello Import om een bord met al zijn bestanden over te zetten: open chrome://extensions of edge://extensions, zet de ontwikkelaarsmodus aan, kies Uitgepakte extensie laden en selecteer de map extensions/trello-import van het project. Open daarna het bord in Trello en druk op {exportBoard} in het Kanbonk-paneel. Het bord komt binnen als ZIP-delen van ongeveer 100 MB.",
+      "Installeer de extensie Kanbonk Trello Import om een bord met al zijn bestanden over te zetten: open chrome://extensions of edge://extensions, zet de ontwikkelaarsmodus aan, kies Uitgepakte extensie laden en selecteer de map dist/trello-import/chromium van het project. Open daarna het bord in Trello en druk op {exportBoard} in het Kanbonk-paneel. Het bord komt binnen als één ZIP-archief.",
     exportBoard: "Bord exporteren",
     importIntroParts:
-      "Kies hier alle delen tegelijk. Een bord-JSON of CSV die uit Trello is geëxporteerd werkt ook; bijlagen worden dan via de extensie opgehaald zolang er een Trello-tabblad open is.",
+      "Kies hier het ZIP-archief; kies bij een oudere export in delen alle delen tegelijk. Een bord-JSON of CSV die uit Trello is geëxporteerd werkt ook; bijlagen worden dan via de extensie opgehaald zolang er een Trello-tabblad open is.",
     filesFromTrello: "Bestanden uit Trello",
     filesChosen: { one: "{count} bestand gekozen.", other: "{count} bestanden gekozen." },
     addFilesTitle: "Ontbrekende bestanden aanvullen van een eerder geïmporteerd bord",

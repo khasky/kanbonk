@@ -1,59 +1,42 @@
 import { readFileSync } from "node:fs";
-import { runInNewContext } from "node:vm";
 import { fileURLToPath } from "node:url";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { strFromU8, unzipSync } from "fflate";
 import { parseTrelloBoard, readTrelloExport, restoreTrelloAttachments } from "../src/trello/import";
+import { zipBlob } from "../src/backup/zipStream";
 import { saveAttachment } from "../src/lib/storage";
+import { exportBoard } from "../extensions/trello-import/exporter.js";
 
 vi.mock("../src/lib/storage", () => ({
   saveAttachment: vi.fn(async () => {}),
   loadAttachment: vi.fn(async () => undefined),
 }));
 
-const source = readFileSync(fileURLToPath(new URL("../extensions/trello-import/exporter.js", import.meta.url)), "utf8");
-
 type Reply = { status?: number; body?: unknown; bytes?: string; type?: string };
-type ExportResult = { parts: number; files: number; total: number; failures: string[]; warnings: string[] };
+type ExportResult = { name: string; files: number; total: number; failures: string[]; warnings: string[] };
 
-/** Runs the extension exporter against a fake Trello that answers by URL, collecting the saved ZIP parts. */
-async function runExport(routes: (url: string) => Reply, partLimit?: number) {
-  const context: Record<string, unknown> = {
-    Blob,
-    TextEncoder,
-    Uint8Array,
-    URL,
-    Map,
-    JSON,
-    String,
-    Number,
-    Array,
-    Date,
-    Promise,
-  };
-  runInNewContext(source, context);
+/** Runs the extension exporter against a fake Trello that answers by URL, collecting the saved archive. */
+async function runExport(routes: (url: string) => Reply) {
   const saved: Array<{ name: string; blob: Blob; files: Record<string, Uint8Array> }> = [];
+  const savedBytes: number[] = [];
   const fetch = async (url: string | URL) => {
     const reply = routes(String(url));
-    const status = reply.status ?? 200;
-    return {
-      ok: status < 400,
-      status,
-      headers: { get: (name: string) => (name === "content-type" ? (reply.type ?? "") : null) },
-      json: async () => reply.body,
-      arrayBuffer: async () => new TextEncoder().encode(reply.bytes ?? "").buffer,
-    };
+    const body = reply.body === undefined ? (reply.bytes ?? "") : JSON.stringify(reply.body);
+    return new Response(body, { status: reply.status ?? 200, headers: { "content-type": reply.type ?? "" } });
   };
-  const result = await (context.kanbonkExportBoard as (options: unknown) => Promise<ExportResult>)({
+  const result: ExportResult = await exportBoard({
     fetch,
     shortLink: "abc123",
-    partLimit,
     now: () => new Date("2026-11-20T10:00:00Z"),
-    save: async (blob: Blob, name: string) => {
+    progress: (state: { step: string; savedBytes?: number }) => {
+      if (state.step === "saving") savedBytes.push(state.savedBytes ?? -1);
+    },
+    save: async (blob: Blob, name: string, onProgress: (bytes: number) => void) => {
       saved.push({ name, blob, files: unzipSync(new Uint8Array(await blob.arrayBuffer())) });
+      onProgress(blob.size);
     },
   });
-  return { result, saved };
+  return { result, saved, savedBytes };
 }
 
 const attachment = (id: string, name: string, size: number) => ({
@@ -88,48 +71,27 @@ describe("Trello export extension", () => {
       .mockImplementation(async () => {});
   });
 
-  it("packs files into parts up to the limit and gives a larger file a part of its own", async () => {
-    const files = [
-      attachment("a1", "a.bin", 600),
-      attachment("a2", "b.bin", 300),
-      attachment("a3", "big.bin", 1500),
-      attachment("a4", "c.bin", 200),
-    ];
+  it("saves the board and every file in one archive and reports the saving", async () => {
+    const files = [attachment("a1", "a.bin", 600), attachment("a2", "big.bin", 1500)];
     const board = {
       id: "board-1",
       name: "Servers: Killing Floor",
       lists: [],
       cards: [{ id: "card-1", attachments: files }],
     };
-    const { result, saved } = await runExport(
+    const { result, saved, savedBytes } = await runExport(
       trello(board, Object.fromEntries(files.map((file) => [file.id, { bytes: "x".repeat(file.bytes) }]))),
-      1000,
     );
-    const manifests = saved.map((part) => JSON.parse(strFromU8(part.files["kanbonk-export.json"])));
-    expect(result).toMatchObject({ parts: saved.length, files: 4, total: 4, failures: [] });
-    expect(saved.map((part) => part.name)).toEqual(
-      saved.map(
-        (_, index) =>
-          `Servers_ Killing Floor - Kanbonk export - part ${index + 1}${index === saved.length - 1 ? " (last)" : ""}.zip`,
-      ),
-    );
-    expect(manifests.map((item) => item.part)).toEqual(saved.map((_, index) => index + 1));
-    expect(manifests.filter((item) => item.parts).map((item) => item.parts)).toEqual([saved.length]);
-    expect(new Set(manifests.map((item) => item.exportId)).size).toBe(1);
-    for (const part of saved) {
-      const sizes = Object.entries(part.files)
-        .filter(([path]) => path !== "kanbonk-export.json")
-        .map(([, data]) => data.length);
-      expect(sizes.length === 1 || sizes.reduce((sum, size) => sum + size, 0) <= 1000).toBe(true);
-    }
-    const all = Object.assign({}, ...saved.map((part) => part.files));
-    expect(files.map((file) => all[`attachments/${file.id}/${file.name}`]?.length)).toEqual(
-      files.map((file) => file.bytes),
-    );
-    expect(Object.keys(saved.find((part) => part.files["attachments/a3/big.bin"])!.files)).toEqual([
-      "kanbonk-export.json",
-      "attachments/a3/big.bin",
-    ]);
+    expect(result).toMatchObject({
+      name: "Servers_ Killing Floor - Kanbonk export.zip",
+      files: 2,
+      total: 2,
+      failures: [],
+    });
+    expect(saved.map((item) => item.name)).toEqual(["Servers_ Killing Floor - Kanbonk export.zip"]);
+    expect(JSON.parse(strFromU8(saved[0].files["kanbonk-export.json"]))).toMatchObject({ part: 1, parts: 1 });
+    expect(files.map((file) => saved[0].files[`attachments/${file.id}/${file.name}`]?.length)).toEqual([600, 1500]);
+    expect(savedBytes).toEqual([saved[0].blob.size]);
   });
 
   it("keeps the full comment history, the workspace name, stickers and the background in the board", async () => {
@@ -170,7 +132,7 @@ describe("Trello export extension", () => {
     expect(strFromU8(saved[0].files["background/board-1/background.png"])).toBe("background bytes");
   });
 
-  it("lists files that could not be downloaded in the last part", async () => {
+  it("lists files that could not be downloaded in the archive", async () => {
     const board = {
       id: "board-1",
       name: "Board",
@@ -182,7 +144,7 @@ describe("Trello export extension", () => {
     expect(strFromU8(saved.at(-1)!.files["failed-files.txt"])).toBe("gone.txt: Error: HTTP 404");
   });
 
-  it("produces parts that Kanbonk imports together, with non-Latin file names", async () => {
+  it("produces an archive that Kanbonk imports, with non-Latin file names", async () => {
     const fixture = JSON.parse(readFileSync(fileURLToPath(new URL("./trello-board.json", import.meta.url)), "utf8"));
     fixture.cards[0].attachments = [
       { ...fixture.cards[0].attachments[0], name: "Отчёт.txt", bytes: 600 },
@@ -193,18 +155,35 @@ describe("Trello export extension", () => {
         "trello-attachment-1": { bytes: "1".repeat(600) },
         "trello-attachment-2": { bytes: "2".repeat(700) },
       }),
-      1000,
     );
-    expect(saved.length).toBeGreaterThan(1);
-    expect(saved.flatMap((part) => Object.keys(part.files))).toContain("attachments/trello-attachment-1/Отчёт.txt");
-    const parts = saved.map((part) => new File([part.blob], part.name));
-    const exported = await readTrelloExport(parts);
+    expect(Object.keys(saved[0].files)).toContain("attachments/trello-attachment-1/Отчёт.txt");
+    const archive = [new File([saved[0].blob], saved[0].name)];
+    const exported = await readTrelloExport(archive);
     const imported = parseTrelloBoard(exported.json, "workspace-1");
-    expect(await restoreTrelloAttachments(imported, parts)).toEqual([]);
+    expect(await restoreTrelloAttachments(imported, archive)).toEqual([]);
     expect(imported.cards[0].attachments.map((item) => [item.name, item.status])).toEqual([
       ["Отчёт.txt", "local"],
       ["второй.txt", "local"],
     ]);
+  });
+
+  it("still imports an older export in parts and names the parts that are missing", async () => {
+    const manifest = (part: number, parts?: number) =>
+      new Blob([JSON.stringify({ format: "kanbonk-trello-export", exportId: "e1", boardId: "b1", part, parts })]);
+    const board = new Blob([JSON.stringify({ id: "b1", name: "Board", lists: [], cards: [] })]);
+    const parts = [
+      new File(
+        [
+          await zipBlob([
+            { name: "kanbonk-export.json", data: manifest(1) },
+            { name: "board.json", data: board },
+          ]),
+        ],
+        "part 1.zip",
+      ),
+      new File([await zipBlob([{ name: "kanbonk-export.json", data: manifest(2, 2) }])], "part 2 (last).zip"),
+    ];
+    expect((await readTrelloExport(parts)).boardId).toBe("b1");
     await expect(readTrelloExport(parts.slice(0, -1))).rejects.toThrow("last part");
     await expect(readTrelloExport(parts.slice(1))).rejects.toThrow("missing: 1");
   });

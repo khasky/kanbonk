@@ -13,7 +13,7 @@ import {
   zipList,
 } from "./zip";
 
-/** Saves attachments and the background from the ZIP parts, one part in memory at a time; what is not in them is downloaded when possible. */
+/** Saves attachments and the background from the ZIP parts, reading each file from the ZIP only when it is saved; what is not in them is downloaded when possible. */
 export async function restoreTrelloAttachments(
   result: ImportResult,
   zipFiles?: File | File[],
@@ -38,13 +38,13 @@ export async function restoreTrelloAttachments(
   }
   for (const zipFile of zipList(zipFiles)) {
     const files = await readZip(zipFile);
-    const entries = attachmentEntries(files);
+    const entries = await attachmentEntries(files);
     const background = result.board.backgroundImageId
       ? undefined
       : backgroundEntry(files, result.board.sourceTrelloId ?? "");
     if (background) {
       const id = newId();
-      await saveAttachment(id, new Blob([new Uint8Array(background[1])], { type: backgroundMimeType(background[0]) }));
+      await saveAttachment(id, new Blob([background[1]], { type: backgroundMimeType(background[0]) }));
       result.board.backgroundImageId = id;
       result.warnings = result.warnings.filter((warning) => warning !== t("trello.backgroundNotTransferred"));
     }
@@ -58,7 +58,7 @@ export async function restoreTrelloAttachments(
         savedAttachment(attachment)?.size ?? 0,
       );
       if (candidates.length === 1)
-        await keepAttachment(attachment, new Blob([new Uint8Array(candidates[0][1])], { type: attachment.mimeType }));
+        await keepAttachment(attachment, new Blob([candidates[0][1]], { type: attachment.mimeType }));
     }
   }
   for (const attachment of [...pendingAttachments]) {
@@ -83,7 +83,7 @@ type RestoredAttachments = {
   changedBoards: string[];
 };
 
-/** Fills missing attachments and backgrounds of imported boards from ZIP parts, one part in memory at a time. */
+/** Fills missing attachments and backgrounds of imported boards from ZIP parts, reading each file from the ZIP only when it is saved. */
 export async function restoreExistingAttachments(
   state: AppState,
   zipFiles: File | File[],
@@ -108,14 +108,14 @@ export async function restoreExistingAttachments(
   return total;
 }
 
-async function restoreFromZip(state: AppState, files: Record<string, Uint8Array>): Promise<RestoredAttachments> {
-  const zipBoardId = trelloBoardIdInZip(files) || exportManifest(files)?.boardId || "";
+async function restoreFromZip(state: AppState, files: Record<string, Blob>): Promise<RestoredAttachments> {
+  const zipBoardId = (await trelloBoardIdInZip(files)) || (await exportManifest(files))?.boardId || "";
   if (zipBoardId && !state.boards.some((board) => board.sourceTrelloId === zipBoardId))
     throw new Error(t("trello.zipBoardNotImported"));
   const allowedBoardIds = new Set(
     state.boards.filter((board) => !zipBoardId || board.sourceTrelloId === zipBoardId).map((board) => board.id),
   );
-  const entries = attachmentEntries(files);
+  const entries = await attachmentEntries(files);
   let restored = 0;
   const changedCards: string[] = [];
   const changedBoards: string[] = [];
@@ -132,7 +132,7 @@ async function restoreFromZip(state: AppState, files: Record<string, Uint8Array>
       continue;
     }
     const id = newId();
-    await saveAttachment(id, new Blob([new Uint8Array(background[1])], { type: backgroundMimeType(background[0]) }));
+    await saveAttachment(id, new Blob([background[1]], { type: backgroundMimeType(background[0]) }));
     boards.push({ ...board, backgroundImageId: id });
     changedBoards.push(board.id);
   }
@@ -157,7 +157,7 @@ async function restoreFromZip(state: AppState, files: Record<string, Uint8Array>
         attachments.push(attachment);
         continue;
       }
-      const blob = new Blob([new Uint8Array(matches[0][1])], { type: attachment.mimeType });
+      const blob = new Blob([matches[0][1]], { type: attachment.mimeType });
       await saveAttachment(attachment.id, blob);
       attachments.push({ ...attachment, size: blob.size, status: "local" as const });
       if (attachment.status === "missing") restored++;

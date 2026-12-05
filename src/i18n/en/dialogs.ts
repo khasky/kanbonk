@@ -100,10 +100,10 @@ export const dialogs = {
   imported: "Imported: {items}. {notes}",
   filesRestored: "Attachments restored: {attachments}. Board backgrounds: {backgrounds}.",
   importIntro:
-    "To move a board with all its files, install the Kanbonk Trello Import extension: open chrome://extensions or edge://extensions, turn on Developer mode, choose Load unpacked and select the extensions/trello-import folder of the project. Then open the board in Trello and press {exportBoard} in the Kanbonk panel. The board arrives as ZIP parts of about 100 MB.",
+    "To move a board with all its files, install the Kanbonk Trello Import extension: open chrome://extensions or edge://extensions, turn on Developer mode, choose Load unpacked and select the dist/trello-import/chromium folder of the project. Then open the board in Trello and press {exportBoard} in the Kanbonk panel. The board arrives as one ZIP archive.",
   exportBoard: "Export board",
   importIntroParts:
-    "Choose all the parts here at once. A board JSON or CSV exported from Trello also works; attachments are then fetched through the extension while a Trello tab is open.",
+    "Choose the ZIP archive here; for an older export in parts, choose all of them at once. A board JSON or CSV exported from Trello also works; attachments are then fetched through the extension while a Trello tab is open.",
   filesFromTrello: "Files from Trello",
   filesChosen: { one: "{count} file chosen.", other: "{count} files chosen." },
   addFilesTitle: "Fill missing files of a board imported earlier",

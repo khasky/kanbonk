@@ -1,6 +1,6 @@
 // Builds both browser extensions from one source each, for every browser:
 //   dist/extension/{chromium,firefox}/     Kanbonk itself (the shared app, built with Vite, plus extension/)
-//   dist/trello-import/{chromium,firefox}/ the Trello Import helper (extensions/trello-import/, copied as is)
+//   dist/trello-import/{chromium,firefox}/ the Trello Import helper (extensions/trello-import/, its exporter bundled)
 // chromium/ is for Chrome, Edge, Brave, Opera and Vivaldi; firefox/ holds the same files under a Firefox manifest.
 // Load it via chrome://extensions → "Load unpacked", or about:debugging → "Load Temporary Add-on" in Firefox.
 // `--watch` rebuilds Kanbonk on every change (then press reload on the extensions page).
@@ -42,12 +42,28 @@ function browserBuilds(outRoot, id, firefoxChanges = (manifest) => manifest) {
   console.log(`Ready in ${chromium}/ (Chromium) and ${firefox}/ (Firefox)`);
 }
 
-function buildTrelloImport() {
+async function buildTrelloImport() {
   const outRoot = "dist/trello-import";
   rmSync(outRoot, { recursive: true, force: true });
   cpSync("extensions/trello-import", `${outRoot}/chromium`, { recursive: true });
   // relay.js stands in for externally_connectable in Firefox; Chromium browsers message the worker directly.
   rmSync(`${outRoot}/chromium/relay.js`);
+  // A content script cannot import modules: exporter.js is bundled with the ZIP writer it shares with the app.
+  await build({
+    configFile: false,
+    logLevel: "warn",
+    build: {
+      outDir: `${outRoot}/chromium`,
+      emptyOutDir: false,
+      minify: false,
+      lib: {
+        entry: "extensions/trello-import/exporter.js",
+        formats: ["iife"],
+        name: "kanbonkExporter",
+        fileName: () => "exporter.js",
+      },
+    },
+  });
   const chromiumManifest = JSON.parse(readFileSync(`${outRoot}/chromium/manifest.json`, "utf8"));
   const pages = chromiumManifest.externally_connectable.matches;
   browserBuilds(outRoot, "kanbonk-trello-import@khasky", (manifest) => ({
@@ -69,7 +85,7 @@ const copyExtensionFiles = {
   },
 };
 
-buildTrelloImport();
+await buildTrelloImport();
 await build({
   base: "./",
   plugins: [copyExtensionFiles],

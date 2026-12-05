@@ -782,10 +782,10 @@ export default {
     imported: "Đã nhập: {items}. {notes}",
     filesRestored: "Đã khôi phục tệp đính kèm: {attachments}. Hình nền bảng: {backgrounds}.",
     importIntro:
-      "Để chuyển một bảng kèm mọi tệp, hãy cài tiện ích Kanbonk – Nhập từ Trello: mở chrome://extensions hoặc edge://extensions, bật Chế độ dành cho nhà phát triển, chọn Tải tiện ích đã giải nén và chọn thư mục extensions/trello-import của dự án. Sau đó mở bảng trong Trello và nhấn {exportBoard} trong bảng điều khiển Kanbonk. Bảng sẽ được tải về thành các phần ZIP khoảng 100 MB.",
+      "Để chuyển một bảng kèm mọi tệp, hãy cài tiện ích Kanbonk – Nhập từ Trello: mở chrome://extensions hoặc edge://extensions, bật Chế độ dành cho nhà phát triển, chọn Tải tiện ích đã giải nén và chọn thư mục dist/trello-import/chromium của dự án. Sau đó mở bảng trong Trello và nhấn {exportBoard} trong bảng điều khiển Kanbonk. Bảng sẽ được tải về thành một tệp ZIP duy nhất.",
     exportBoard: "Xuất bảng",
     importIntroParts:
-      "Chọn tất cả các phần tại đây cùng lúc. Tệp JSON hoặc CSV của bảng được xuất từ Trello cũng dùng được; khi đó tệp đính kèm được tải qua tiện ích trong lúc một thẻ Trello đang mở.",
+      "Chọn tệp ZIP tại đây; với bản xuất cũ chia thành nhiều phần, hãy chọn tất cả các phần cùng lúc. Tệp JSON hoặc CSV của bảng được xuất từ Trello cũng dùng được; khi đó tệp đính kèm được tải qua tiện ích trong lúc một thẻ Trello đang mở.",
     filesFromTrello: "Tệp từ Trello",
     filesChosen: { other: "Đã chọn {count} tệp." },
     addFilesTitle: "Bổ sung các tệp còn thiếu của một bảng đã nhập trước đó",

@@ -798,10 +798,10 @@ export default {
     imported: "Importert: {items}. {notes}",
     filesRestored: "Gjenopprettede vedlegg: {attachments}. Tavlebakgrunner: {backgrounds}.",
     importIntro:
-      "For å flytte en tavle med alle filene installerer du utvidelsen Kanbonk Trello Import: åpne chrome://extensions eller edge://extensions, slå på Utviklermodus, velg Last inn upakket og velg prosjektets mappe extensions/trello-import. Åpne deretter tavlen i Trello og trykk på {exportBoard} i Kanbonk-panelet. Tavlen kommer som ZIP-deler på omtrent 100 MB.",
+      "For å flytte en tavle med alle filene installerer du utvidelsen Kanbonk Trello Import: åpne chrome://extensions eller edge://extensions, slå på Utviklermodus, velg Last inn upakket og velg prosjektets mappe dist/trello-import/chromium. Åpne deretter tavlen i Trello og trykk på {exportBoard} i Kanbonk-panelet. Tavlen kommer som ett ZIP-arkiv.",
     exportBoard: "Eksporter tavle",
     importIntroParts:
-      "Velg alle delene her samtidig. En tavle-JSON eller CSV eksportert fra Trello fungerer også; vedlegg hentes da gjennom utvidelsen mens en Trello-fane er åpen.",
+      "Velg ZIP-arkivet her; for en eldre eksport i deler velger du alle delene samtidig. En tavle-JSON eller CSV eksportert fra Trello fungerer også; vedlegg hentes da gjennom utvidelsen mens en Trello-fane er åpen.",
     filesFromTrello: "Filer fra Trello",
     filesChosen: { one: "{count} fil valgt.", other: "{count} filer valgt." },
     addFilesTitle: "Fyll inn manglende filer for en tavle som er importert tidligere",

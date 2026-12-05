@@ -50,7 +50,7 @@
         <div class="body">
           <div class="status">${escapeHtml(t("panelIntro", "Export this board with all its files for Kanbonk."))}</div>
           <progress hidden max="1" value="0"></progress>
-          <div class="hint">${escapeHtml(t("panelHint", "ZIP parts of about 100 MB go to your downloads folder. If the browser asks, allow this site to download multiple files."))}</div>
+          <div class="hint">${escapeHtml(t("panelHint", "The board and all its files are saved as one ZIP archive."))}</div>
           <details hidden><summary></summary><ul></ul></details>
           <div><button class="primary start">${escapeHtml(t("exportBoard", "Export board"))}</button> <button class="cancel" hidden>${escapeHtml(t("exportCancel", "Cancel"))}</button></div>
         </div>
@@ -79,8 +79,16 @@
     else if (state.step === "comments")
       parts.status.textContent = t("progressComments", "Reading comments… $1", state.count);
     else if (state.step === "stickers") parts.status.textContent = t("progressStickers", "Reading stickers…");
-    else if (state.step === "saving") parts.status.textContent = t("progressSaving", "Saving part $1…", state.part);
-    else if (state.step === "files") {
+    else if (state.step === "saving") {
+      parts.progress.hidden = false;
+      parts.progress.max = Math.max(1, state.totalBytes);
+      parts.progress.value = state.savedBytes;
+      parts.status.textContent = t(
+        "progressSaving",
+        "Saving the archive… $1",
+        t("sizeOfTotal", "$1 of $2", megabytes(state.savedBytes), megabytes(state.totalBytes)),
+      );
+    } else if (state.step === "files") {
       parts.progress.hidden = false;
       parts.progress.max = Math.max(1, state.total);
       parts.progress.value = state.done;
@@ -88,22 +96,59 @@
         ? t("sizeOfTotal", "$1 of $2", megabytes(state.downloadedBytes), megabytes(state.totalBytes))
         : megabytes(state.downloadedBytes);
       parts.status.textContent =
-        t("progressFiles", "Files $1 of $2 · $3\nPart $4", state.done, state.total, size, state.part) +
+        t("progressFiles", "Files $1 of $2 · $3", state.done, state.total, size) +
         (state.current ? ` · ${state.current}` : "");
     }
   }
 
-  function save(blob, name) {
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = name;
-    document.documentElement.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 120000);
-    // Gives the browser time to start the download before the next part is built.
-    return new Promise((resolve) => setTimeout(resolve, 800));
+  /**
+   * Where Chromium browsers can write a file, the archive is streamed into the one chosen when the export started,
+   * with the written bytes reported; elsewhere the browser downloads it and shows the progress itself.
+   */
+  function saver(handle, signal) {
+    return async (blob, name, onProgress) => {
+      if (handle) {
+        let saved = 0;
+        onProgress(saved);
+        const counter = new TransformStream({
+          transform(chunk, stream) {
+            saved += chunk.length;
+            onProgress(saved);
+            stream.enqueue(chunk);
+          },
+        });
+        // An aborted pipe aborts the file too: the browser drops what was written instead of leaving half an archive.
+        await blob
+          .stream()
+          .pipeThrough(counter)
+          .pipeTo(await handle.createWritable(), { signal });
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = name;
+      document.documentElement.append(link);
+      link.click();
+      link.remove();
+      onProgress(blob.size);
+      setTimeout(() => URL.revokeObjectURL(url), 600000);
+    };
+  }
+
+  /** Asks where to save the archive while the click still counts as a user gesture; undefined means a download. */
+  async function chooseFile() {
+    if (!globalThis.showSaveFilePicker) return undefined;
+    const board = document.title.replace(/\s*\|\s*Trello\s*$/, "");
+    try {
+      return await globalThis.showSaveFilePicker({
+        suggestedName: `${globalThis.kanbonkExportName(board)}.zip`,
+        types: [{ description: "ZIP", accept: { "application/zip": [".zip"] } }],
+      });
+    } catch (error) {
+      if (error?.name === "AbortError") return null;
+      return undefined;
+    }
   }
 
   function list(title, items) {
@@ -117,6 +162,8 @@
   async function start() {
     const shortLink = boardLink();
     if (!shortLink) return;
+    const handle = await chooseFile();
+    if (handle === null) return;
     controller = new AbortController();
     parts.start.disabled = true;
     parts.cancel.hidden = false;
@@ -128,32 +175,25 @@
       const result = await globalThis.kanbonkExportBoard({
         fetch: (...args) => fetch(...args),
         shortLink,
-        save,
+        save: saver(handle, controller.signal),
         progress: show,
         signal: controller.signal,
       });
-      parts.status.textContent =
-        result.parts === 1
-          ? t(
-              "doneOnePart",
-              "Done: $1 part, $2 of $3 files.\nIn Kanbonk open ⋯ → Import from Trello and choose all the parts at once.",
-              result.parts,
-              result.files,
-              result.total,
-            )
-          : t(
-              "doneManyParts",
-              "Done: $1 parts, $2 of $3 files.\nIn Kanbonk open ⋯ → Import from Trello and choose all the parts at once.",
-              result.parts,
-              result.files,
-              result.total,
-            );
+      parts.status.textContent = t(
+        "done",
+        "Done: $1 of $2 files are in $3.\nIn Kanbonk open ⋯ → Import from Trello and choose this file.",
+        result.files,
+        result.total,
+        handle?.name ?? result.name,
+      );
       list(t("notExported", "Not exported: $1", result.failures.length + result.warnings.length), [
         ...result.failures,
         ...result.warnings,
       ]);
     } catch (error) {
-      parts.status.textContent = String(error?.message ?? error);
+      parts.status.textContent = controller.signal.aborted
+        ? t("exportCancelled", "Export cancelled.")
+        : String(error?.message ?? error);
       parts.status.classList.add("error");
     } finally {
       window.removeEventListener("beforeunload", warnOnLeave);

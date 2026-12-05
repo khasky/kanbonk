@@ -18,7 +18,7 @@
     "message": "将此看板连同所有文件导出供 Kanbonk 使用。"
   },
   "panelHint": {
-    "message": "约 100 MB 的 ZIP 分卷会保存到你的下载文件夹。如果浏览器询问，请允许此网站下载多个文件。"
+    "message": "看板及其所有文件将保存为一个 ZIP 压缩包。"
   },
   "exportBoard": {
     "message": "导出看板"
@@ -45,11 +45,11 @@
     "message": "正在读取贴纸…"
   },
   "progressSaving": {
-    "message": "正在保存第 $PART$ 个分卷…",
+    "message": "正在保存压缩包… $SIZE$",
     "placeholders": {
-      "part": {
+      "size": {
         "content": "$1",
-        "example": "2"
+        "example": "120 MB of 530 MB"
       }
     }
   },
@@ -76,7 +76,7 @@
     }
   },
   "progressFiles": {
-    "message": "文件 $DONE$ / $TOTAL$ · $SIZE$\n分卷 $PART$",
+    "message": "文件 $DONE$ / $TOTAL$ · $SIZE$",
     "placeholders": {
       "done": {
         "content": "$1",
@@ -89,44 +89,23 @@
       "size": {
         "content": "$3",
         "example": "12 MB of 80 MB"
-      },
-      "part": {
-        "content": "$4",
-        "example": "1"
       }
     }
   },
-  "doneOnePart": {
-    "message": "完成：共 $PARTS$ 个分卷，已导出 $FILES$ / $TOTAL$ 个文件。\n在 Kanbonk 中打开 ⋯ → 从 Trello 导入，然后一次选择所有分卷。",
+  "done": {
+    "message": "完成：$TOTAL$ 个文件中的 $FILES$ 个已保存在 $NAME$ 中。\n在 Kanbonk 中打开 ⋯ → 从 Trello 导入，然后选择此文件。",
     "placeholders": {
-      "parts": {
-        "content": "$1",
-        "example": "1"
-      },
       "files": {
-        "content": "$2",
+        "content": "$1",
         "example": "9"
       },
       "total": {
-        "content": "$3",
-        "example": "10"
-      }
-    }
-  },
-  "doneManyParts": {
-    "message": "完成：共 $PARTS$ 个分卷，已导出 $FILES$ / $TOTAL$ 个文件。\n在 Kanbonk 中打开 ⋯ → 从 Trello 导入，然后一次选择所有分卷。",
-    "placeholders": {
-      "parts": {
-        "content": "$1",
-        "example": "3"
-      },
-      "files": {
         "content": "$2",
-        "example": "9"
-      },
-      "total": {
-        "content": "$3",
         "example": "10"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Roadmap - Kanbonk export.zip"
       }
     }
   },

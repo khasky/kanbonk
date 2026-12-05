@@ -777,10 +777,10 @@ export default {
     imported: "นำเข้าแล้ว: {items} {notes}",
     filesRestored: "กู้คืนไฟล์แนบแล้ว: {attachments} พื้นหลังบอร์ด: {backgrounds}",
     importIntro:
-      "หากต้องการย้ายบอร์ดพร้อมไฟล์ทั้งหมด ให้ติดตั้งส่วนขยาย Kanbonk Trello Import: เปิด chrome://extensions หรือ edge://extensions เปิดโหมดนักพัฒนาซอฟต์แวร์ เลือก “โหลดส่วนขยายที่ไม่ได้แพ็ก” แล้วเลือกโฟลเดอร์ extensions/trello-import ของโปรเจกต์ จากนั้นเปิดบอร์ดใน Trello แล้วกด {exportBoard} ในแผง Kanbonk บอร์ดจะมาเป็นส่วน ZIP ขนาดประมาณ 100 MB",
+      "หากต้องการย้ายบอร์ดพร้อมไฟล์ทั้งหมด ให้ติดตั้งส่วนขยาย Kanbonk Trello Import: เปิด chrome://extensions หรือ edge://extensions เปิดโหมดนักพัฒนาซอฟต์แวร์ เลือก “โหลดส่วนขยายที่ไม่ได้แพ็ก” แล้วเลือกโฟลเดอร์ dist/trello-import/chromium ของโปรเจกต์ จากนั้นเปิดบอร์ดใน Trello แล้วกด {exportBoard} ในแผง Kanbonk บอร์ดจะมาเป็นไฟล์ ZIP ไฟล์เดียว",
     exportBoard: "ส่งออกบอร์ด",
     importIntroParts:
-      "เลือกทุกส่วนที่นี่พร้อมกัน JSON หรือ CSV ของบอร์ดที่ส่งออกจาก Trello ก็ใช้ได้เช่นกัน โดยไฟล์แนบจะถูกดึงผ่านส่วนขยายขณะที่แท็บ Trello เปิดอยู่",
+      "เลือกไฟล์ ZIP ที่นี่ สำหรับการส่งออกแบบเก่าที่แบ่งเป็นส่วน ให้เลือกทุกส่วนพร้อมกัน JSON หรือ CSV ของบอร์ดที่ส่งออกจาก Trello ก็ใช้ได้เช่นกัน โดยไฟล์แนบจะถูกดึงผ่านส่วนขยายขณะที่แท็บ Trello เปิดอยู่",
     filesFromTrello: "ไฟล์จาก Trello",
     filesChosen: { other: "เลือกแล้ว {count} ไฟล์" },
     addFilesTitle: "เติมไฟล์ที่ขาดหายของบอร์ดที่นำเข้าก่อนหน้านี้",

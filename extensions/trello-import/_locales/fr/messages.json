@@ -18,7 +18,7 @@
     "message": "Exportez ce tableau avec tous ses fichiers pour Kanbonk."
   },
   "panelHint": {
-    "message": "Les parties ZIP d’environ 100 Mo sont enregistrées dans votre dossier de téléchargements. Si le navigateur le demande, autorisez ce site à télécharger plusieurs fichiers."
+    "message": "Le tableau et tous ses fichiers sont enregistrés dans une seule archive ZIP."
   },
   "exportBoard": {
     "message": "Exporter le tableau"
@@ -45,11 +45,11 @@
     "message": "Lecture des autocollants…"
   },
   "progressSaving": {
-    "message": "Enregistrement de la partie $PART$…",
+    "message": "Enregistrement de l’archive… $SIZE$",
     "placeholders": {
-      "part": {
+      "size": {
         "content": "$1",
-        "example": "2"
+        "example": "120 MB of 530 MB"
       }
     }
   },
@@ -76,7 +76,7 @@
     }
   },
   "progressFiles": {
-    "message": "Fichiers : $DONE$ sur $TOTAL$ · $SIZE$\nPartie $PART$",
+    "message": "Fichiers $DONE$ sur $TOTAL$ · $SIZE$",
     "placeholders": {
       "done": {
         "content": "$1",
@@ -89,44 +89,23 @@
       "size": {
         "content": "$3",
         "example": "12 MB of 80 MB"
-      },
-      "part": {
-        "content": "$4",
-        "example": "1"
       }
     }
   },
-  "doneOnePart": {
-    "message": "Terminé : $PARTS$ partie, $FILES$ fichiers sur $TOTAL$.\nDans Kanbonk, ouvrez ⋯ → Importer depuis Trello et choisissez toutes les parties en même temps.",
+  "done": {
+    "message": "Terminé : $FILES$ fichiers sur $TOTAL$ sont dans $NAME$.\nDans Kanbonk, ouvrez ⋯ → Importer depuis Trello et choisissez ce fichier.",
     "placeholders": {
-      "parts": {
-        "content": "$1",
-        "example": "1"
-      },
       "files": {
-        "content": "$2",
+        "content": "$1",
         "example": "9"
       },
       "total": {
-        "content": "$3",
-        "example": "10"
-      }
-    }
-  },
-  "doneManyParts": {
-    "message": "Terminé : $PARTS$ parties, $FILES$ fichiers sur $TOTAL$.\nDans Kanbonk, ouvrez ⋯ → Importer depuis Trello et choisissez toutes les parties en même temps.",
-    "placeholders": {
-      "parts": {
-        "content": "$1",
-        "example": "3"
-      },
-      "files": {
         "content": "$2",
-        "example": "9"
-      },
-      "total": {
-        "content": "$3",
         "example": "10"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Roadmap - Kanbonk export.zip"
       }
     }
   },

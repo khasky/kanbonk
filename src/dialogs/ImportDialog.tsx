@@ -1,5 +1,5 @@
 import { Dialog } from "../ui/Modal";
-import { type Dispatch, type SetStateAction, useState } from "react";
+import { type Dispatch, type SetStateAction, useEffect, useState } from "react";
 import { isMessage, type MessageKey, t } from "../i18n";
 import { tNodes } from "../i18n/nodes";
 import {
@@ -48,6 +48,14 @@ export function ImportDialog({
   const [time, setTime] = useState<{ start: number; end?: number }>();
   const [report, setReport] = useState("");
   const zips = files.filter(isZip);
+
+  // Closing or reloading the tab mid-import would drop the files still being downloaded or saved: the browser asks first.
+  useEffect(() => {
+    if (!busy) return;
+    const ask = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", ask);
+    return () => window.removeEventListener("beforeunload", ask);
+  }, [busy]);
 
   /**
    * Runs one import action with the busy flag, the timer and an error report. With `finish`, a successful action

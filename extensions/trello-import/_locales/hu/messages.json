@@ -18,7 +18,7 @@
     "message": "Exportálja ezt a táblát az összes fájljával a Kanbonkhoz."
   },
   "panelHint": {
-    "message": "A kb. 100 MB-os ZIP-részek a letöltések mappába kerülnek. Ha a böngésző rákérdez, engedélyezze, hogy ez a webhely több fájlt töltsön le."
+    "message": "A tábla az összes fájljával együtt egyetlen ZIP-archívumba kerül."
   },
   "exportBoard": {
     "message": "Tábla exportálása"
@@ -45,11 +45,11 @@
     "message": "Matricák beolvasása…"
   },
   "progressSaving": {
-    "message": "$PART$. rész mentése…",
+    "message": "Archívum mentése… $SIZE$",
     "placeholders": {
-      "part": {
+      "size": {
         "content": "$1",
-        "example": "2"
+        "example": "120 MB of 530 MB"
       }
     }
   },
@@ -76,7 +76,7 @@
     }
   },
   "progressFiles": {
-    "message": "Fájlok: $DONE$ / $TOTAL$ · $SIZE$\n$PART$. rész",
+    "message": "Fájlok: $DONE$ / $TOTAL$ · $SIZE$",
     "placeholders": {
       "done": {
         "content": "$1",
@@ -89,44 +89,23 @@
       "size": {
         "content": "$3",
         "example": "12 MB of 80 MB"
-      },
-      "part": {
-        "content": "$4",
-        "example": "1"
       }
     }
   },
-  "doneOnePart": {
-    "message": "Kész: $PARTS$ rész, $FILES$ / $TOTAL$ fájl.\nA Kanbonkban nyissa meg a ⋯ → Importálás Trellóból menüpontot, és válassza ki egyszerre az összes részt.",
+  "done": {
+    "message": "Kész: $TOTAL$ fájlból $FILES$ van itt: $NAME$.\nA Kanbonkban nyissa meg a ⋯ → Importálás Trellóból menüpontot, és válassza ki ezt a fájlt.",
     "placeholders": {
-      "parts": {
-        "content": "$1",
-        "example": "1"
-      },
       "files": {
-        "content": "$2",
+        "content": "$1",
         "example": "9"
       },
       "total": {
-        "content": "$3",
-        "example": "10"
-      }
-    }
-  },
-  "doneManyParts": {
-    "message": "Kész: $PARTS$ rész, $FILES$ / $TOTAL$ fájl.\nA Kanbonkban nyissa meg a ⋯ → Importálás Trellóból menüpontot, és válassza ki egyszerre az összes részt.",
-    "placeholders": {
-      "parts": {
-        "content": "$1",
-        "example": "3"
-      },
-      "files": {
         "content": "$2",
-        "example": "9"
-      },
-      "total": {
-        "content": "$3",
         "example": "10"
+      },
+      "name": {
+        "content": "$3",
+        "example": "Roadmap - Kanbonk export.zip"
       }
     }
   },
