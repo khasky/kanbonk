@@ -98,7 +98,6 @@ export default {
     remindersLabel: "Lời nhắc: {count}",
     search: "Tìm kiếm",
     searchCards: "Tìm thẻ",
-    syncTitle: "Đồng bộ với thiết bị tin cậy",
     appMenu: "Menu ứng dụng",
     importTrello: "Nhập từ Trello",
     backup: "Sao lưu",

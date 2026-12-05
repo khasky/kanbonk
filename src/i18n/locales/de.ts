@@ -98,7 +98,6 @@ export default {
     remindersLabel: "Erinnerungen: {count}",
     search: "Suchen",
     searchCards: "Karten suchen",
-    syncTitle: "Mit vertrauenswürdigen Geräten synchronisieren",
     appMenu: "App-Menü",
     importTrello: "Aus Trello importieren",
     backup: "Backup",

@@ -6,7 +6,7 @@ import type { SyncTransport } from "../sync/devices";
 import type { DeviceSync } from "../hooks/useDeviceSync";
 import { newRoomCode } from "../sync/lanSync";
 import { LocalRoomControls } from "./LocalRoomControls";
-import { Button } from "../ui/Button";
+import { Button, buttonClass } from "../ui/Button";
 import { Input, Select, Textarea } from "../ui/Field";
 import { FileButton } from "../ui/FileButton";
 import { Hint } from "../ui/Hint";
@@ -16,7 +16,6 @@ import {
   dialogFooterClass,
   dialogIntroClass,
   dialogListClass,
-  dialogTitleClass,
   fieldLabelClass,
   localSyncClass,
   reportClass,
@@ -25,6 +24,11 @@ import {
 const sideButtonClass = "my-1";
 
 const pairingCode = /^[a-f0-9]{32}$/;
+
+/** The state of the sync badge, which picks its colors. */
+function badgeState(sync: DeviceSync): "offline" | "pending" | "synced" {
+  return !sync.online ? "offline" : sync.pendingChanges ? "pending" : "synced";
+}
 
 export function SyncDialog({ sync, onClose }: { sync: DeviceSync; onClose: () => void }) {
   const { transport, trustedDevices } = sync;
@@ -36,7 +40,12 @@ export function SyncDialog({ sync, onClose }: { sync: DeviceSync; onClose: () =>
       className="max-h-[calc(100dvh-96px)] overflow-auto"
       onDismiss={onClose}
     >
-      <h2 className={dialogTitleClass}>{t("dialogs.syncTitle")}</h2>
+      <div className="mb-5.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <h2 className="m-0 text-[20px]">{t("dialogs.syncTitle")}</h2>
+        <span className={buttonClass("badge")} data-state={badgeState(sync)} role="status">
+          {sync.badge}
+        </span>
+      </div>
       <label className={fieldLabelClass}>
         {t("dialogs.syncMethod")}
         <Select value={transport} onChange={(event) => sync.setTransport(event.target.value as SyncTransport)}>

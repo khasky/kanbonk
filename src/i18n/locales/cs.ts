@@ -103,7 +103,6 @@ export default {
     remindersLabel: "Připomínky: {count}",
     search: "Hledat",
     searchCards: "Hledat karty",
-    syncTitle: "Synchronizace s důvěryhodnými zařízeními",
     appMenu: "Nabídka aplikace",
     importTrello: "Import z Trella",
     backup: "Záloha",

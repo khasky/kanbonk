@@ -102,7 +102,6 @@ export default {
     remindersLabel: "Promemoria: {count}",
     search: "Cerca",
     searchCards: "Cerca schede",
-    syncTitle: "Sincronizza con dispositivi attendibili",
     appMenu: "Menu dell'app",
     importTrello: "Importa da Trello",
     backup: "Backup",

@@ -98,7 +98,6 @@ export default {
     remindersLabel: "リマインダー: {count}",
     search: "検索",
     searchCards: "カードを検索",
-    syncTitle: "信頼済みデバイスと同期",
     appMenu: "アプリ メニュー",
     importTrello: "Trello からインポート",
     backup: "バックアップ",

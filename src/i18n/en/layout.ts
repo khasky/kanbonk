@@ -10,7 +10,6 @@ export const layout = {
   remindersLabel: "Reminders: {count}",
   search: "Search",
   searchCards: "Search cards",
-  syncTitle: "Sync with trusted devices",
   appMenu: "App menu",
   importTrello: "Import from Trello",
   backup: "Backup",

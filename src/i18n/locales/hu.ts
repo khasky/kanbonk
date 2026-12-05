@@ -98,7 +98,6 @@ export default {
     remindersLabel: "Emlékeztetők: {count}",
     search: "Keresés",
     searchCards: "Kártyák keresése",
-    syncTitle: "Szinkronizálás megbízható eszközökkel",
     appMenu: "Alkalmazásmenü",
     importTrello: "Importálás Trellóból",
     backup: "Biztonsági mentés",

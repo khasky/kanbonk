@@ -98,7 +98,6 @@ export default {
     remindersLabel: "Påminnelser: {count}",
     search: "Søk",
     searchCards: "Søk i kort",
-    syncTitle: "Synkroniser med klarerte enheter",
     appMenu: "Appmeny",
     importTrello: "Importer fra Trello",
     backup: "Sikkerhetskopi",

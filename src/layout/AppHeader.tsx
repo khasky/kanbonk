@@ -1,9 +1,8 @@
-import type { DeviceSync } from "../hooks/useDeviceSync";
 import { t } from "../i18n";
 import { inboxBoardId } from "../model/inbox";
 import type { AppState } from "../model";
 import { linkHref, trashHref } from "../lib/router";
-import { Button, buttonClass } from "../ui/Button";
+import { Button } from "../ui/Button";
 import { Select } from "../ui/Field";
 import { SearchField } from "../ui/SearchField";
 import { Menu, MenuItem } from "../ui/Menu";
@@ -11,11 +10,6 @@ import type { PanelName } from "../lib/uiPreferences";
 
 /** The value the mobile board picker uses for the Planner panel, which is not a board. */
 export const plannerViewId = "kanbonk-planner";
-
-/** The state of the sync badge, which picks its colors. */
-function badgeState(sync: DeviceSync): "offline" | "pending" | "synced" {
-  return !sync.online ? "offline" : sync.pendingChanges ? "pending" : "synced";
-}
 
 export type AppMenuActions = {
   onImport: () => void;
@@ -37,7 +31,6 @@ export function AppHeader({
   menu,
   search,
   onSearch,
-  sync,
   navigate,
 }: {
   state: AppState;
@@ -51,7 +44,6 @@ export function AppHeader({
   menu: AppMenuActions;
   search: string;
   onSearch: (search: string) => void;
-  sync: DeviceSync;
   navigate: (href: string) => void;
 }) {
   return (
@@ -112,21 +104,13 @@ export function AppHeader({
       >
         {reminderCount ? t("layout.remindersCount", { count: reminderCount }) : t("layout.reminders")}
       </Button>
-      <AppMenu actions={menu} sync={sync} navigate={navigate} />
+      <AppMenu actions={menu} navigate={navigate} />
     </header>
   );
 }
 
 /** The app's "⋯" menu. */
-function AppMenu({
-  actions,
-  sync,
-  navigate,
-}: {
-  actions: AppMenuActions;
-  sync: DeviceSync;
-  navigate: (href: string) => void;
-}) {
+function AppMenu({ actions, navigate }: { actions: AppMenuActions; navigate: (href: string) => void }) {
   return (
     <Menu
       label={t("layout.appMenu")}
@@ -135,11 +119,6 @@ function AppMenu({
       placement="topbar"
       touchRows
     >
-      <MenuItem onClick={actions.onSync} title={t("layout.syncTitle")}>
-        <span className={buttonClass("badge")} data-state={badgeState(sync)}>
-          {sync.badge}
-        </span>
-      </MenuItem>
       <MenuItem onClick={actions.onImport}>{t("layout.importTrello")}</MenuItem>
       <MenuItem onClick={actions.onBackup}>{t("layout.backup")}</MenuItem>
       <MenuItem onClick={actions.onSettings}>{t("layout.settings")}</MenuItem>

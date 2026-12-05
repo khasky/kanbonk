@@ -93,7 +93,6 @@ export default {
     remindersLabel: "提醒：{count}",
     search: "搜索",
     searchCards: "搜索卡片",
-    syncTitle: "与受信任的设备同步",
     appMenu: "应用菜单",
     importTrello: "从 Trello 导入",
     backup: "备份",

@@ -98,7 +98,6 @@ export default {
     remindersLabel: "Hatırlatıcılar: {count}",
     search: "Ara",
     searchCards: "Kartlarda ara",
-    syncTitle: "Güvenilir cihazlarla eşitle",
     appMenu: "Uygulama menüsü",
     importTrello: "Trello'dan içe aktar",
     backup: "Yedekleme",

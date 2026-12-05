@@ -103,7 +103,6 @@ export default {
     remindersLabel: "Напоминания: {count}",
     search: "Поиск",
     searchCards: "Поиск карточек",
-    syncTitle: "Синхронизация с доверенными устройствами",
     appMenu: "Меню приложения",
     importTrello: "Импорт из Trello",
     backup: "Резервная копия",

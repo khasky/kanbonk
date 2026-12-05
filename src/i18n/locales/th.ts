@@ -96,7 +96,6 @@ export default {
     remindersLabel: "การแจ้งเตือน: {count}",
     search: "ค้นหา",
     searchCards: "ค้นหาการ์ด",
-    syncTitle: "ซิงค์กับอุปกรณ์ที่เชื่อถือ",
     appMenu: "เมนูแอป",
     importTrello: "นำเข้าจาก Trello",
     backup: "สำรองข้อมูล",

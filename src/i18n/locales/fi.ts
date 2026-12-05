@@ -98,7 +98,6 @@ export default {
     remindersLabel: "Muistutuksia: {count}",
     search: "Haku",
     searchCards: "Hae kortteja",
-    syncTitle: "Synkronoi luotettujen laitteiden kanssa",
     appMenu: "Sovellusvalikko",
     importTrello: "Tuo Trellosta",
     backup: "Varmuuskopio",

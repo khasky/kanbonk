@@ -363,7 +363,6 @@ function App() {
             menu={appMenu}
             search={search}
             onSearch={setSearch}
-            sync={sync}
             navigate={navigate}
           />
           {search.trim() && (
