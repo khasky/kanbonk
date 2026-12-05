@@ -8,7 +8,6 @@ import {
   connectionBadges,
   connectionChecker,
   disconnect,
-  epicOf,
   subCardProgress,
 } from "../src/model/connections";
 import { mergeDuplicate } from "../src/model/dedupe";
@@ -46,10 +45,10 @@ const state = (cards: Card[]): AppState => ({
   cards,
 });
 
-// An epic with a sub-epic, which holds two sub-cards (one done); another card on board 2.
+// A card with a sub-card, which holds two sub-cards (one done); another card on board 2.
 const cards = () => [
-  card("epic", { isEpic: true }),
-  card("sub", { isEpic: true, parentCardId: "epic" }),
+  card("root"),
+  card("sub", { parentCardId: "root" }),
   card("a", { parentCardId: "sub", doneAt: "2026-01-01" }),
   card("b", { parentCardId: "sub" }),
   card("c"),
@@ -65,12 +64,12 @@ describe("card connections", () => {
     next = apply(next, "blocks", "c", "b");
     next = apply(next, "relates", "c", "far");
     next = apply(next, "duplicates", "far", "a");
-    next = apply(next, "parent", "epic", "c");
+    next = apply(next, "parent", "root", "c");
     const of = (id: string) =>
       Object.fromEntries(
         Object.entries(cardConnections(next, id)).map(([group, items]) => [group, items.map((item) => item.card.id)]),
       );
-    expect(of("c")).toMatchObject({ parent: ["epic"], blocks: ["b"], relates: ["far"] });
+    expect(of("c")).toMatchObject({ parent: ["root"], blocks: ["b"], relates: ["far"] });
     expect(of("b")).toMatchObject({ parent: ["sub"], blockedBy: ["c"] });
     expect(of("far")).toMatchObject({ relates: ["c"], duplicates: ["a"] });
     expect(of("a")).toMatchObject({ duplicatedBy: ["far"] });
@@ -85,36 +84,34 @@ describe("card connections", () => {
     expect(canConnect(next, "duplicates", "b", "a")).toBe(false);
     expect(canConnect(next, "blocks", "c", "a")).toBe(false);
     expect(canConnect(next, "parent", "far", "c")).toBe(false);
-    expect(canConnect(next, "parent", "b", "epic")).toBe(false);
+    expect(canConnect(next, "parent", "b", "root")).toBe(false);
     expect(canConnect(next, "relates", "c", "c")).toBe(false);
     expect(connect(next, "relates", "far", "c")).toMatchObject({ changed: [] });
   });
 
   it("removes a link whichever card holds it", () => {
     let next = apply(state(cards()), "relates", "c", "far");
-    next = apply(next, "parent", "epic", "c");
+    next = apply(next, "parent", "root", "c");
     next = apply(next, "blocks", "c", "b");
     for (const connection of allConnections(next)) {
-      if (connection.from === "sub" || (connection.from === "epic" && connection.to === "sub")) continue;
+      if (connection.from === "sub" || (connection.from === "root" && connection.to === "sub")) continue;
       next = disconnect(next, connection).state;
     }
     expect(
       allConnections(next)
         .map((item) => `${item.kind}:${item.from}>${item.to}`)
         .sort(),
-    ).toEqual(["parent:epic>sub", "parent:sub>a", "parent:sub>b"]);
+    ).toEqual(["parent:root>sub", "parent:sub>a", "parent:sub>b"]);
     expect(next.cards.find((item) => item.id === "c")?.links).toBeUndefined();
   });
 
-  it("counts sub-card progress at every level, finds the epic and badges the tiles", () => {
+  it("counts sub-card progress at every level and badges the tiles", () => {
     const next = apply(state(cards()), "blocks", "c", "b");
-    expect(subCardProgress(next, "epic")).toEqual({ done: 1, total: 3 });
+    expect(subCardProgress(next, "root")).toEqual({ done: 1, total: 3 });
     expect(subCardProgress(next, "sub")).toEqual({ done: 1, total: 2 });
-    expect(epicOf(next, next.cards.find((item) => item.id === "a")!)?.id).toBe("sub");
     const badges = connectionBadges(next);
-    expect(badges.get("b")).toMatchObject({ blockers: 1, connections: 2, epic: "SUB" });
-    expect(badges.get("epic")).toMatchObject({ progress: { done: 1, total: 3 } });
-    expect(badges.get("sub")?.epic).toBe("EPIC");
+    expect(badges.get("b")).toMatchObject({ blockers: 1, connections: 2 });
+    expect(badges.get("root")).toMatchObject({ progress: { done: 1, total: 3 } });
   });
 
   it("drops links to purged cards and moves links and sub-cards when merging duplicates", () => {

@@ -98,7 +98,6 @@ function cardView(state: AppState, card: Card) {
     parentCardId: card.parentCardId,
     priority: card.priority,
     doneAt: card.doneAt,
-    isEpic: card.isEpic,
     approval: approvalStatus(card),
     mirrored: Boolean(card.mirrorId) || undefined,
   };
@@ -432,7 +431,6 @@ export function runTool(
         dueAt: dueAt === undefined ? item.dueAt : (dueAt ?? undefined),
         cover: color === undefined ? item.cover : color ? { color } : undefined,
         priority: priority === undefined ? item.priority : isPriority(priority) ? priority : undefined,
-        isEpic: typeof args.isEpic === "boolean" ? args.isEpic || undefined : item.isEpic,
         labelIds: labelIds ?? item.labelIds,
         memberIds: memberIds ? (memberIds.length ? memberIds : undefined) : item.memberIds,
       }));

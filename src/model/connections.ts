@@ -276,29 +276,12 @@ export function subCardProgress(
   return { done: all.filter((card) => card.doneAt).length, total: all.length };
 }
 
-/** The nearest epic above a card, through its parents. */
-export function epicOf(
-  state: AppState,
-  card: Card,
-  cards = new Map(state.cards.map((item) => [item.id, item])),
-): Card | undefined {
-  const seen = new Set([card.id]);
-  for (let parent = cards.get(card.parentCardId ?? ""); parent && !seen.has(parent.id); ) {
-    if (parent.isEpic && live(state, parent)) return parent;
-    seen.add(parent.id);
-    parent = cards.get(parent.parentCardId ?? "");
-  }
-  return undefined;
-}
-
 /** What a card tile shows about the card's connections, for every card at once. */
 export interface ConnectionBadges {
   /** Unresolved dependencies the card waits on. */
   blockers: number;
   /** All connections of the card. */
   connections: number;
-  /** The name of the nearest epic above the card. */
-  epic?: string;
   progress?: { done: number; total: number };
 }
 
@@ -316,11 +299,6 @@ export function connectionBadges(state: AppState): Map<string, ConnectionBadges>
     get(connection.from).connections++;
     get(connection.to).connections++;
     if (connection.kind === "blocks" && !connection.resolved) get(connection.to).blockers++;
-  }
-  const cards = new Map(state.cards.map((card) => [card.id, card]));
-  for (const card of state.cards) {
-    const epic = card.parentCardId && live(state, card) ? epicOf(state, card, cards) : undefined;
-    if (epic) get(card.id).epic = epic.name;
   }
   const children = childrenOf(state);
   for (const [id, value] of result) {

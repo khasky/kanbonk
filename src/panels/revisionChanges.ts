@@ -29,7 +29,6 @@ const parts: Array<{ fields: string[]; key: MessageKey; counted?: boolean }> = [
   { fields: ["checklists"], key: "card.checklist", counted: true },
   { fields: ["links"], key: "links.title", counted: true },
   { fields: ["parentCardId"], key: "links.parent" },
-  { fields: ["isEpic"], key: "links.epic" },
   { fields: ["priority"], key: "priority.title" },
   { fields: ["doneAt"], key: "cardDone.done" },
   { fields: ["approvals"], key: "approvals.title" },

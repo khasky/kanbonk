@@ -174,7 +174,6 @@ export const tools: ToolDefinition[] = [
         color: str("Card colour #rrggbb or empty"),
         priority: str("critical, high, medium, low, or empty for none"),
         done: { type: "boolean", description: "Finish (true) or reopen (false) the card" },
-        isEpic: { type: "boolean", description: "Mark the card as an epic that gathers its sub-cards" },
         labelIds: ids("Labels of the card's board; replaces the card's labels"),
         memberIds: ids("Members of the card's board; replaces the card's members"),
       },

@@ -24,7 +24,7 @@ Everything a Kanban board needs, kept on your own devices.
 
 - 🗂️ **Lists, cards and zones** — drag lists and cards, group adjacent lists into zones (e.g. *Development* = Todo + In progress + Testing), open a card over the board or as its own page.
 - 📝 **Rich cards** — Markdown description and comments, start and due dates, checklists, labels in any color, members, attachments, covers and full-card colors, sub-cards, clones, share as print, PNG, JSON, link or QR code.
-- 📅 **Calendar, graph and links** — week, month and year views where cards stretch like events; Jira-style links (epics, blocks, relates, duplicates) and a graph that shows what blocks what.
+- 📅 **Calendar, graph and links** — week, month and year views where cards stretch like events; Jira-style links (sub-cards, blocks, relates, duplicates) and a graph that shows what blocks what.
 - 🔎 **Instant search** — on the board and across all workspaces, with filters such as `board:`, `label:`, `due:overdue` and `has:attachments`.
 - ⚡ **Fast on big boards** — stays responsive with thousands of cards, on phones too ([load test results](docs/testing.md#performance)).
 - 🛟 **Your data stays yours** — a 30-day trash that restores what an item needs, full revision history, version snapshots every 10 minutes and scheduled full ZIP backups with all files.

@@ -9,34 +9,28 @@ import {
   type ConnectionGroup,
   type ConnectionKind,
   connectionGroups,
-  epicOf,
   groupLink,
   subCardProgress,
 } from "../model/connections";
 import { t } from "../i18n";
-import { tNodes } from "../i18n/nodes";
 import { Button } from "../ui/Button";
-import { Checkbox, Input, Select } from "../ui/Field";
+import { Input, Select } from "../ui/Field";
 import { ProgressBar } from "../ui/ProgressBar";
 import { detailSectionClass, inlineFormClass } from "./cardLook";
 import { DetailTitle } from "./DetailTitle";
 
 /** A linked card's name, as a blue text link. */
 const cardLinkClass = "py-0.5";
-/** The small "Epic" tag next to an epic's name. */
-export const epicBadgeClass =
-  "shrink-0 rounded-sm bg-[#dfd8fd] px-1.5 text-[11px] font-bold tracking-wide text-[#5e4db2] uppercase";
 
 /**
- * Everything the card is connected to, as in Jira's issue links: its epic and parent, sub-cards with their progress,
+ * Everything the card is connected to, as in Jira's issue links: its parent, sub-cards with their progress,
  * the cards it blocks and waits on, related cards and duplicates. Each can be opened or removed, and **Link…** adds
- * any of them; the card itself can be made an epic.
+ * any of them.
  */
 export function CardLinks({
   card,
   state,
   allowSubCards,
-  onChange,
   onCreateSubCard,
   onNavigateCard,
   onConnect,
@@ -46,7 +40,6 @@ export function CardLinks({
   state: AppState;
   /** Sub-cards can be created here: not in the inbox. */
   allowSubCards: boolean;
-  onChange: (change: (card: Card) => Card) => void;
   onCreateSubCard: (name: string) => void;
   onNavigateCard: (target: Card) => void;
   onConnect: (kind: ConnectionKind, from: string, to: string) => void;
@@ -56,7 +49,6 @@ export function CardLinks({
   const [linking, setLinking] = useState<ConnectionGroup>();
   const groups = cardConnections(state, card.id);
   const progress = subCardProgress(state, card.id);
-  const epic = epicOf(state, card);
   const boards = new Map(state.boards.map((board) => [board.id, board.name]));
   const canLink = useMemo(() => connectionChecker(state), [state]);
   const addSubCard = () => {
@@ -67,24 +59,6 @@ export function CardLinks({
     <section className={detailSectionClass} aria-label={t("links.title")}>
       <DetailTitle icon="dependency">{t("links.title")}</DetailTitle>
       <div className="grid gap-2.5">
-        <label className="flex items-center gap-2">
-          <Checkbox
-            checked={Boolean(card.isEpic)}
-            onChange={(event) => onChange((item) => ({ ...item, isEpic: event.target.checked || undefined }))}
-          />
-          {t("links.makeEpic")}
-        </label>
-        {epic && epic.id !== card.parentCardId && (
-          <p className="m-0">
-            {tNodes("links.inEpic", {
-              card: (
-                <Button variant="link-quiet" className={cardLinkClass} onClick={() => onNavigateCard(epic)}>
-                  {epic.name}
-                </Button>
-              ),
-            })}
-          </p>
-        )}
         {progress.total > 0 && (
           <ProgressBar
             done={progress.done}
@@ -108,7 +82,6 @@ export function CardLinks({
                       >
                         {other.name}
                       </Button>
-                      {other.isEpic && <span className={epicBadgeClass}>{t("links.epic")}</span>}
                       {other.doneAt && <span className="text-[12px] text-success">{t("links.done")}</span>}
                       {other.boardId !== card.boardId && (
                         <span className="overflow-hidden text-[12px] text-ellipsis whitespace-nowrap text-ink-subtle">

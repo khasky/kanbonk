@@ -208,8 +208,6 @@ export interface Card extends Trashable {
   isTemplate?: boolean;
   /** Parent card for sub-cards. */
   parentCardId?: string;
-  /** An epic: a card that gathers other work as its sub-cards; see model/connections. */
-  isEpic?: boolean;
   /** Links to other cards without hierarchy or dependency; see model/connections. */
   links?: CardLink[];
   /** Cards with the same `mirrorId` mirror each other; see model/mirrors. */

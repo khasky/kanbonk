@@ -78,7 +78,7 @@ export function useBoardView(
     [state.labels],
   );
   const cardById = useMemo(() => new Map(state.cards.map((item) => [item.id, item])), [state.cards]);
-  /** Each card's links, blockers, sub-card progress and epic, for the tile badges. */
+  /** Each card's links, blockers, sub-card progress, for the tile badges. */
   const connectionInfo = useMemo(() => connectionBadges(state), [state]);
 
   /** Views of each card of the open board, for the view badges. */

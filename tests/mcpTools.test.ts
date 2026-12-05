@@ -147,12 +147,12 @@ describe("MCP tools", () => {
 
     edit((current) => ({ ...current, labels: [{ id: "bug", boardId, name: "Bug", color: "red" }] }));
     expect(board().labels.map((label) => label.id)).toEqual(["bug"]);
-    call("update_card", { cardId: a, priority: "high", isEpic: true, labelIds: ["bug"] });
+    call("update_card", { cardId: a, priority: "high", labelIds: ["bug"] });
     expect(() => call("update_card", { cardId: a, priority: "urgent" })).toThrow(ToolError);
     expect(() => call("update_card", { cardId: a, labelIds: ["nope"] })).toThrow(ToolError);
     call("update_card", { cardId: a, done: true });
     const card = () => call("get_card", { cardId: a }) as unknown as Record<string, unknown>;
-    expect(card()).toMatchObject({ priority: "high", isEpic: true, labels: ["Bug"], doneAt: now.toISOString() });
+    expect(card()).toMatchObject({ priority: "high", labels: ["Bug"], doneAt: now.toISOString() });
     call("update_card", { cardId: a, done: false, priority: "" });
     expect(card()).toMatchObject({ priority: undefined, doneAt: undefined });
 

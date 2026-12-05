@@ -1,4 +1,3 @@
-import { epicBadgeClass } from "../card/CardRelations";
 import { liveComments } from "../model/comments";
 import { memo } from "react";
 import { useCoverStyle } from "../card/CardCover";
@@ -48,7 +47,6 @@ export const CardTile = memo(function CardTile({
   subCardsDone = 0,
   blockers = 0,
   linkCount = 0,
-  epicName,
   viewCount = 0,
   lastViewedAt,
   missing,
@@ -65,10 +63,9 @@ export const CardTile = memo(function CardTile({
   /** Sub-cards at every level below the card, and how many of them are done. */
   subCardCount?: number;
   subCardsDone?: number;
-  /** Unfinished cards the card waits on, all its links, and the epic above it (see model/connections). */
+  /** Unfinished cards the card waits on and all its links (see model/connections). */
   blockers?: number;
   linkCount?: number;
-  epicName?: string;
   /** Views of the card by everyone, and when it was last opened (see model/views). */
   viewCount?: number;
   lastViewedAt?: string;
@@ -147,15 +144,12 @@ export const CardTile = memo(function CardTile({
         )}
         {item.name}
       </span>
-      {(item.isEpic || blockers > 0) && (
+      {blockers > 0 && (
         <span className="flex flex-wrap gap-1">
-          {item.isEpic && <span className={epicBadgeClass}>{t("links.epic")}</span>}
-          {blockers > 0 && (
-            <span className={blockedBadgeClass} title={t("links.blockedBadge", { count: blockers })}>
-              <Icon name="dependency" className="size-3.5 flex-none" />
-              {t("graph.statusBlocked")}
-            </span>
-          )}
+          <span className={blockedBadgeClass} title={t("links.blockedBadge", { count: blockers })}>
+            <Icon name="dependency" className="size-3.5 flex-none" />
+            {t("graph.statusBlocked")}
+          </span>
         </span>
       )}
       {item.isTemplate && (
@@ -166,11 +160,6 @@ export const CardTile = memo(function CardTile({
       {parentName && (
         <span className="truncate text-[12px] opacity-75" title={t("board.parentCard")}>
           ↳ {parentName}
-        </span>
-      )}
-      {epicName && epicName !== parentName && (
-        <span className="truncate text-[12px] opacity-75" title={t("links.epic")}>
-          {t("links.inEpic", { card: epicName })}
         </span>
       )}
       {missing && missing.length > 0 && (

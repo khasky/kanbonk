@@ -3,10 +3,9 @@ import { type MessageKey, t } from "../i18n";
 import type { CardActions } from "../hooks/useCardActions";
 import type { AppState, Card } from "../model";
 import { cardGraph, type GraphEdge, type GraphNode, type LinkKind, nodeSize } from "../model/cardGraph";
-import { descendants } from "../model/connections";
-import { CardLinks, epicBadgeClass } from "../card/CardRelations";
+import { CardLinks } from "../card/CardRelations";
 import { Button } from "../ui/Button";
-import { Checkbox, Select } from "../ui/Field";
+import { Checkbox } from "../ui/Field";
 import { Hint } from "../ui/Hint";
 import { Icon } from "../ui/Icon";
 import { type GraphLayout, readGraphLayout, saveGraphLayout } from "../lib/uiPreferences";
@@ -88,8 +87,7 @@ type Gesture =
  * canvas like a node editor's. Dragging the background pans it, the wheel zooms at the pointer, and dragging a card
  * moves it; where cards were moved is remembered per board on this device. A link is drawn by dragging from the dot on
  * a card to another card, and removed by selecting it and pressing Delete; the selected card's links are listed beside
- * the graph, where they can be added and removed without a mouse. Choosing an epic narrows the graph to the epic, its
- * sub-cards at every level and the cards linked to them.
+ * the graph, where they can be added and removed without a mouse.
  */
 export function BoardGraph({
   state,
@@ -106,7 +104,6 @@ export function BoardGraph({
 }) {
   const [linkedOnly, setLinkedOnly] = useState(true);
   const [mode, setMode] = useState<LinkKind>("blocks");
-  const [epicId, setEpicId] = useState("");
   const [selected, setSelected] = useState<Selection>();
   const [drag, setDrag] = useState<{ from: string; x: number; y: number }>();
   const viewport = useRef<HTMLDivElement>(null);
@@ -115,16 +112,7 @@ export function BoardGraph({
   const gesture = useRef<Gesture>(undefined);
   /** Set when a card was just dragged, so the click that ends the drag does not select it. */
   const dragged = useRef(false);
-  const epics = state.cards.filter((card) => card.isEpic && cardIds.has(card.id));
-  const epic = epics.find((card) => card.id === epicId);
-  const shown = useMemo(
-    () =>
-      epic
-        ? new Set([epic, ...descendants(state, epic.id)].map((card) => card.id).filter((id) => cardIds.has(id)))
-        : cardIds,
-    [state, epic, cardIds],
-  );
-  const graph = useMemo(() => cardGraph(state, shown, { linkedOnly }), [state, shown, linkedOnly]);
+  const graph = useMemo(() => cardGraph(state, cardIds, { linkedOnly }), [state, cardIds, linkedOnly]);
   const placed = graph.nodes.map((node) => {
     const moved = layout[node.card.id];
     return moved ? { ...node, ...moved } : node;
@@ -295,19 +283,6 @@ export function BoardGraph({
             </SegmentedTab>
           ))}
         </Segmented>
-        {epics.length > 0 && (
-          <label className="flex items-center gap-2">
-            {t("graph.epicFilter")}
-            <Select size="sm" value={epic?.id ?? ""} onChange={(event) => setEpicId(event.target.value)}>
-              <option value="">{t("graph.allCards")}</option>
-              {epics.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </Select>
-          </label>
-        )}
         <label className="flex items-center gap-2">
           <Checkbox checked={linkedOnly} onChange={(event) => setLinkedOnly(event.target.checked)} />
           {t("graph.linkedOnly")}
@@ -458,7 +433,6 @@ export function BoardGraph({
                       onDoubleClick={() => onOpenCard(card)}
                     >
                       <span className="line-clamp-2 text-[13px] leading-tight font-semibold wrap-anywhere">
-                        {card.isEpic && <span className={`${epicBadgeClass} mr-1`}>{t("graph.epicBadge")}</span>}
                         {card.name}
                       </span>
                       <span className="flex min-w-0 items-center gap-1 text-[12px] text-ink-subtle">
@@ -538,7 +512,6 @@ export function BoardGraph({
                   card={selectedCard}
                   state={state}
                   allowSubCards={false}
-                  onChange={(change) => cardActions.updateCard(selectedCard.id, change)}
                   onCreateSubCard={() => undefined}
                   onNavigateCard={(target) => setSelected({ card: target.id })}
                   onConnect={cardActions.connectCards}

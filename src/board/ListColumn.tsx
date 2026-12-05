@@ -265,7 +265,6 @@ export function ListColumn({
             subCardsDone={connectionInfo.get(item.id)?.progress?.done}
             blockers={connectionInfo.get(item.id)?.blockers}
             linkCount={connectionInfo.get(item.id)?.connections}
-            epicName={connectionInfo.get(item.id)?.epic}
             viewCount={cardViews.get(item.id)?.total}
             lastViewedAt={cardViews.get(item.id)?.lastAt}
             missing={missingByCard.get(item.id)}

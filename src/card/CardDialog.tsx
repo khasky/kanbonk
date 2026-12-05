@@ -665,7 +665,6 @@ export function CardDialog({
                 card={card}
                 state={state}
                 allowSubCards={!inInbox}
-                onChange={onChange}
                 onCreateSubCard={onCreateSubCard}
                 onNavigateCard={onNavigateCard}
                 onConnect={actions.connectCards}

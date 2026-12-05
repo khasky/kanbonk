@@ -8,7 +8,7 @@ async function link(links: Locator, type: string, name: string) {
   await links.getByRole("option", { name, exact: true }).click();
 }
 
-test("links cards as an epic with sub-cards, blockers, related cards and duplicates, on tiles, cards and the graph", async ({
+test("links cards with sub-cards, blockers, related cards and duplicates, on tiles, cards and the graph", async ({
   page,
 }) => {
   await importTrelloBoard(page);
@@ -22,7 +22,6 @@ test("links cards as an epic with sub-cards, blockers, related cards and duplica
   await page.getByRole("link", { name: "Platform", exact: true }).click();
   let card = page.getByRole("dialog", { name: "Platform" });
   let links = card.getByRole("region", { name: "Links" });
-  await links.getByRole("checkbox", { name: /^Epic/ }).check();
   for (const name of ["Login", "Signup"]) {
     await links.getByLabel("New sub-card title").fill(name);
     await links.getByLabel("New sub-card title").press("Enter");
@@ -33,7 +32,6 @@ test("links cards as an epic with sub-cards, blockers, related cards and duplica
   await expect(card).toBeHidden();
 
   const platform = page.locator("[data-card-id]", { hasText: "Platform" });
-  await expect(platform.getByText("Epic", { exact: true })).toBeVisible();
   await expect(platform.getByTitle("Sub-cards done: 0 of 2")).toHaveText("0/2");
 
   await page.getByRole("link", { name: /^Login/ }).click();
@@ -55,12 +53,11 @@ test("links cards as an epic with sub-cards, blockers, related cards and duplica
 
   await page.getByRole("tab", { name: "Graph" }).click();
   const view = page.getByRole("region", { name: "Dependency graph" });
-  await view.getByLabel("Epic").selectOption({ label: "Platform" });
-  await expect(view.getByRole("button", { name: /^Platform, Open/ })).toContainText("Epic");
+  await expect(view.getByRole("button", { name: /^Platform, Open/ })).toBeVisible();
+  await expect(view.getByLabel("Epic")).toHaveCount(0);
   await expect(view.getByRole("button", { name: "Login, Blocked" })).toBeVisible();
   await expect(view.getByRole("button", { name: "“Login” relates to “Card from Trello”", exact: true })).toBeVisible();
   await expect(view.getByRole("button", { name: /^Old login,/ })).toHaveCount(0);
-  await view.getByLabel("Epic").selectOption({ label: "All cards" });
 
   await view.getByRole("tab", { name: "Duplicate" }).click();
   await view.getByRole("button", { name: "Login, Blocked" }).click();

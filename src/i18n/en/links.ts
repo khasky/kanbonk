@@ -1,9 +1,6 @@
-/** Messages of card connections, as in Jira's issue links: epics, sub-cards, blockers, related cards and duplicates. */
+/** Messages of card connections, as in Jira's issue links: sub-cards, blockers, related cards and duplicates. */
 export const links = {
   title: "Links",
-  epic: "Epic",
-  makeEpic: "Epic: gathers other work as its sub-cards",
-  inEpic: "Epic: {card}",
   progress: "{done} of {total} done",
   progressLabel: "Sub-cards done",
   parent: "Parent",

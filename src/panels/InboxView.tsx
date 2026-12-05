@@ -145,7 +145,6 @@ export function InboxView({
             subCardsDone={connectionInfo.get(card.id)?.progress?.done}
             blockers={connectionInfo.get(card.id)?.blockers}
             linkCount={connectionInfo.get(card.id)?.connections}
-            epicName={connectionInfo.get(card.id)?.epic}
             viewCount={cardViews.get(card.id)?.total}
             lastViewedAt={cardViews.get(card.id)?.lastAt}
             actions={tileActions}
