@@ -309,6 +309,7 @@ export default {
     removeCardLimit: "ลบขีดจำกัด",
     cardsOfLimit: "การ์ด: {count}, ขีดจำกัด: {limit}",
     overCardLimit: "เกินขีดจำกัด การ์ด: {count}, ขีดจำกัด: {limit}",
+    listColor: "เปลี่ยนสีรายการ",
     removeColor: "เอาสีออก",
     trashAllCards: "ย้ายการ์ดทั้งหมดในรายการนี้ไปถังขยะ",
     trashAllCardsTitle: "ย้ายการ์ดทั้งหมดใน “{name}” ไปถังขยะไหม",

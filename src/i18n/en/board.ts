@@ -86,6 +86,7 @@ export const board = {
   removeCardLimit: "Remove limit",
   cardsOfLimit: "Cards: {count}, limit: {limit}",
   overCardLimit: "Over the limit. Cards: {count}, limit: {limit}",
+  listColor: "Change list color",
   removeColor: "Remove color",
   trashAllCards: "Move all cards in this list to trash",
   trashAllCardsTitle: "Move all cards in “{name}” to trash?",

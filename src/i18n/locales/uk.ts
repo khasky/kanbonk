@@ -328,6 +328,7 @@ export default {
     removeCardLimit: "Прибрати ліміт",
     cardsOfLimit: "Карток: {count}, ліміт: {limit}",
     overCardLimit: "Ліміт перевищено. Карток: {count}, ліміт: {limit}",
+    listColor: "Змінити колір списку",
     removeColor: "Прибрати колір",
     trashAllCards: "Перемістити всі картки списку в кошик",
     trashAllCardsTitle: "Перемістити всі картки «{name}» у кошик?",

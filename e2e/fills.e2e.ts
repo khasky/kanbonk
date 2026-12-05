@@ -22,12 +22,12 @@ test("fills a card, a board and a workspace with a color, a gradient or an image
   await cover.getByRole("button", { name: "Color #f5cd47" }).click();
   await expect(tile).toHaveCSS("background-color", yellow);
   await expect(tile).toHaveCSS("color", darkText);
-  await cover.getByRole("button", { name: "Gradient 2" }).click();
+  await cover.getByRole("button", { name: "Gradient 1" }).click();
   await expect(tile).toHaveCSS("background-image", /linear-gradient/);
   await expect(tile).toHaveCSS("color", white);
   await cover.getByLabel("Custom color", { exact: true }).fill("#123456");
   await expect(tile).toHaveCSS("background-color", "rgb(18, 52, 86)");
-  await expect(cover.getByRole("button", { name: "Gradient 2" })).toHaveAttribute("aria-pressed", "false");
+  await expect(cover.getByRole("button", { name: "Gradient 1" })).toHaveAttribute("aria-pressed", "false");
 
   // An uploaded image is attached to the card and becomes its cover.
   await cover.locator("label.file-button input[type=file]").setInputFiles({
@@ -58,7 +58,7 @@ test("fills a card, a board and a workspace with a color, a gradient or an image
   await page.getByLabel("Board menu").click();
   await page.getByRole("button", { name: "Change background" }).click();
   const background = page.getByRole("dialog", { name: "Board background" });
-  await background.getByRole("button", { name: "Gradient 9" }).click();
+  await background.getByRole("button", { name: "Gradient 7" }).click();
   await expect(main).toHaveCSS("background-image", /linear-gradient/);
   await background.getByRole("button", { name: "Color #f5cd47" }).click();
   await expect(main).toHaveCSS("background-color", yellow);

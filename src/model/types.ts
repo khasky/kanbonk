@@ -99,7 +99,10 @@ export interface RequiredFields {
 export interface Zone {
   id: string;
   name: string;
+  /** A #rrggbb color, also under a gradient: the frame's border. */
   color: string;
+  /** A key of `fillGradients` for the zone's header. */
+  gradient?: string;
 }
 
 export interface Member {
@@ -116,6 +119,8 @@ export interface BoardList extends Trashable {
   zoneId?: string;
   /** A Trello color name from `listColors`, shown as its light shade, or a #rrggbb color. */
   color?: string;
+  /** A key of `fillGradients`; it takes the place of the color. */
+  gradient?: string;
   /** The most cards the list should hold; above it the list turns red. */
   cardLimit?: number;
 }

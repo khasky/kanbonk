@@ -311,6 +311,7 @@ export default {
     removeCardLimit: "上限を削除",
     cardsOfLimit: "カード: {count}、上限: {limit}",
     overCardLimit: "上限を超えています。カード: {count}、上限: {limit}",
+    listColor: "リストの色を変更",
     removeColor: "色を削除",
     trashAllCards: "このリストのカードをすべてゴミ箱へ",
     trashAllCardsTitle: "「{name}」のカードをすべてゴミ箱に移動しますか？",

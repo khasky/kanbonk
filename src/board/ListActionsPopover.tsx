@@ -2,14 +2,15 @@ import { type ReactNode, useState } from "react";
 import { t } from "../i18n";
 import type { BoardList, ListSort, Priority } from "../model";
 import { PriorityPicker } from "../card/PriorityPicker";
-import { listColorOf, listColors, listShade, listShades } from "../model/labelColors";
+import { listShade } from "../model/labelColors";
+import type { Fill } from "../model/fill";
 import { Input } from "../ui/Field";
 import { MenuItem, MenuSeparator } from "../ui/Menu";
 import { Popover } from "../ui/Popover";
 import { FillPicker } from "../ui/FillPicker";
 import { Button } from "../ui/Button";
 
-type View = "main" | "move" | "move-cards" | "sort" | "priority" | "limit";
+type View = "main" | "move" | "move-cards" | "sort" | "priority" | "limit" | "color";
 
 /** The "Set card limit" step: the most cards the list should hold, or none. */
 function CardLimitForm({ limit, onLimit }: { limit?: number; onLimit: (limit: number | undefined) => void }) {
@@ -73,7 +74,7 @@ export function ListActionsPopover({
   onMoveCards,
   onSort,
   onPriority,
-  onColor,
+  onFill,
   onCardLimit,
   onTrash,
   onTrashCards,
@@ -92,7 +93,8 @@ export function ListActionsPopover({
   onSort: (by: ListSort) => void;
   /** Gives all the list's cards the priority, or none with undefined. */
   onPriority: (priority: Priority | undefined) => void;
-  onColor: (color: string | undefined) => void;
+  /** Colors the list, or removes its color with undefined. */
+  onFill: (fill: Fill | undefined) => void;
   /** Sets the most cards the list should hold, or removes the limit with undefined. */
   onCardLimit: (limit: number | undefined) => void;
   onTrash: () => void;
@@ -143,6 +145,19 @@ export function ListActionsPopover({
         <PriorityPicker onPick={(priority) => run(() => onPriority(priority))()} />
       </Popover>
     );
+  if (view === "color")
+    return (
+      <Popover title={t("board.listColor")} anchor={anchor} onClose={onClose} onBack={back}>
+        <FillPicker
+          value={
+            list.gradient ? { gradient: list.gradient } : list.color ? { color: listShade(list.color) } : undefined
+          }
+          onChange={onFill}
+          removeLabel={t("board.removeColor")}
+          onRemove={() => onFill(undefined)}
+        />
+      </Popover>
+    );
   if (view === "limit")
     return (
       <Popover title={t("board.cardLimitTitle")} anchor={anchor} onClose={onClose} onBack={back}>
@@ -163,17 +178,7 @@ export function ListActionsPopover({
         <MenuItem onClick={run(onMoveLeft)}>{t("board.moveLeft")}</MenuItem>
         <MenuItem onClick={run(onMoveRight)}>{t("board.moveRight")}</MenuItem>
         <MenuSeparator />
-        <div className="px-2.5 pt-2 pb-1">
-          <FillPicker
-            value={list.color ? { color: listShade(list.color) } : undefined}
-            colors={listShades}
-            colorLabel={(_, index) => listColors[index][0].toUpperCase() + listColors[index].slice(1)}
-            gradients={false}
-            onChange={(fill) => fill.color && onColor(listColorOf(fill.color))}
-            removeLabel={t("board.removeColor")}
-            onRemove={() => onColor(undefined)}
-          />
-        </div>
+        <MenuItem onClick={() => setView("color")}>{t("board.listColor")}</MenuItem>
         <MenuSeparator />
         <MenuItem danger onClick={run(onTrash)}>
           {t("board.moveListToTrash")}

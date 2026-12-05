@@ -314,6 +314,7 @@ export default {
     removeCardLimit: "Sınırı kaldır",
     cardsOfLimit: "Kart: {count}, sınır: {limit}",
     overCardLimit: "Sınır aşıldı. Kart: {count}, sınır: {limit}",
+    listColor: "Liste rengini değiştir",
     removeColor: "Rengi kaldır",
     trashAllCards: "Bu listedeki tüm kartları çöpe taşı",
     trashAllCardsTitle: "“{name}” içindeki tüm kartlar çöpe taşınsın mı?",

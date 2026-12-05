@@ -39,8 +39,10 @@ test("counts, sorts, colors, collapses and empties a list from its header", asyn
   await expect(ideas.locator("a[draggable=true]")).toHaveText(["Apple", "Banana"]);
 
   await page.getByLabel("List actions Ideas").click();
-  await page.getByRole("button", { name: "Green", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Green", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Change list color" }).click();
+  await page.getByRole("button", { name: "Color #4bce97" }).click();
+  await expect(page.getByRole("button", { name: "Color #4bce97" })).toHaveAttribute("aria-pressed", "true");
+  await expect(ideas).toHaveCSS("background-color", "rgb(75, 206, 151)");
   await page.keyboard.press("Escape");
 
   await page.getByLabel("Collapse list Ideas").click();

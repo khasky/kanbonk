@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { t } from "../i18n";
-import { type Fill, fillColors, fillGradients, gradientCss } from "../model/fill";
+import { type Fill, fillColors, fillGradients, gradientCss, pickableGradients } from "../model/fill";
 import { Button } from "./Button";
 import { ColorInput } from "./ColorInput";
 import { Input } from "./Field";
@@ -124,10 +124,10 @@ export function FillPicker({
       {gradients && <h5 className={headingClass}>{t("ui.fillGradients")}</h5>}
       {gradients && (
         <div className={gridClass}>
-          {Object.entries(fillGradients).map(([gradient, stops], index) => (
+          {pickableGradients.map((gradient, index) => (
             <Swatch
               key={gradient}
-              color={gradientCss(stops)}
+              color={gradientCss(fillGradients[gradient])}
               label={t("ui.fillGradient", { index: index + 1 })}
               pressed={!value?.imageId && value?.gradient === gradient}
               onClick={() => onChange({ gradient })}

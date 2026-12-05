@@ -327,6 +327,7 @@ export default {
     removeCardLimit: "Usuń limit",
     cardsOfLimit: "Karty: {count}, limit: {limit}",
     overCardLimit: "Limit przekroczony. Karty: {count}, limit: {limit}",
+    listColor: "Zmień kolor listy",
     removeColor: "Usuń kolor",
     trashAllCards: "Przenieś wszystkie karty z tej listy do kosza",
     trashAllCardsTitle: "Przenieść wszystkie karty z „{name}” do kosza?",

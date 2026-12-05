@@ -326,6 +326,7 @@ export default {
     removeCardLimit: "Rimuovi limite",
     cardsOfLimit: "Schede: {count}, limite: {limit}",
     overCardLimit: "Limite superato. Schede: {count}, limite: {limit}",
+    listColor: "Cambia colore della lista",
     removeColor: "Rimuovi colore",
     trashAllCards: "Sposta tutte le schede di questa lista nel cestino",
     trashAllCardsTitle: "Spostare tutte le schede di «{name}» nel cestino?",

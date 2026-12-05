@@ -317,6 +317,7 @@ export default {
     removeCardLimit: "Korlát eltávolítása",
     cardsOfLimit: "Kártyák: {count}, korlát: {limit}",
     overCardLimit: "Korlát túllépve. Kártyák: {count}, korlát: {limit}",
+    listColor: "Lista színének módosítása",
     removeColor: "Szín eltávolítása",
     trashAllCards: "A lista összes kártyája a kukába",
     trashAllCardsTitle: "A(z) „{name}” összes kártyája a kukába kerüljön?",

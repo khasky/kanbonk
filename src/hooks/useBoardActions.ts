@@ -220,7 +220,7 @@ export function useBoardActions({
     setState((current) => createZone(current, boardId, name, [], deviceId).state);
   }
 
-  function changeZone(boardId: string, zoneId: string, change: { name?: string; color?: string }) {
+  function changeZone(boardId: string, zoneId: string, change: { name?: string; color?: string; gradient?: string }) {
     setState((current) => updateZone(current, boardId, zoneId, change, deviceId));
   }
 

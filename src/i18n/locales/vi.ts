@@ -311,6 +311,7 @@ export default {
     removeCardLimit: "Xóa giới hạn",
     cardsOfLimit: "Thẻ: {count}, giới hạn: {limit}",
     overCardLimit: "Vượt giới hạn. Thẻ: {count}, giới hạn: {limit}",
+    listColor: "Đổi màu danh sách",
     removeColor: "Bỏ màu",
     trashAllCards: "Chuyển mọi thẻ trong danh sách này vào thùng rác",
     trashAllCardsTitle: "Chuyển mọi thẻ trong “{name}” vào thùng rác?",

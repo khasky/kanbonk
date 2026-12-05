@@ -44,6 +44,11 @@ export const fillGradients: Record<string, [string, string]> = {
   "gradient-volcano": ["#c9372c", "#42221f"],
 };
 
+/** The gradients the picker offers; the others still show where data already uses them. */
+export const pickableGradients = Object.keys(fillGradients).filter(
+  (gradient) => gradient !== "gradient-snow" && gradient !== "gradient-rainbow",
+);
+
 const hex = /^#[\da-f]{6}$/i;
 
 export function gradientCss(stops: string[]): string {

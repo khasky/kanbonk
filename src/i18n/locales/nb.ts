@@ -314,6 +314,7 @@ export default {
     removeCardLimit: "Fjern grense",
     cardsOfLimit: "Kort: {count}, grense: {limit}",
     overCardLimit: "Over grensen. Kort: {count}, grense: {limit}",
+    listColor: "Endre listefarge",
     removeColor: "Fjern farge",
     trashAllCards: "Flytt alle kortene i denne listen til papirkurven",
     trashAllCardsTitle: "Flytte alle kortene i «{name}» til papirkurven?",

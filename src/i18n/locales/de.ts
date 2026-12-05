@@ -317,6 +317,7 @@ export default {
     removeCardLimit: "Limit entfernen",
     cardsOfLimit: "Karten: {count}, Limit: {limit}",
     overCardLimit: "Limit überschritten. Karten: {count}, Limit: {limit}",
+    listColor: "Listenfarbe ändern",
     removeColor: "Farbe entfernen",
     trashAllCards: "Alle Karten dieser Liste in den Papierkorb",
     trashAllCardsTitle: "Alle Karten in „{name}“ in den Papierkorb verschieben?",

@@ -318,6 +318,7 @@ export default {
     removeCardLimit: "Poista raja",
     cardsOfLimit: "Kortteja: {count}, raja: {limit}",
     overCardLimit: "Raja ylitetty. Kortteja: {count}, raja: {limit}",
+    listColor: "Vaihda listan väri",
     removeColor: "Poista väri",
     trashAllCards: "Siirrä kaikki listan kortit roskakoriin",
     trashAllCardsTitle: "Siirretäänkö kaikki listan ”{name}” kortit roskakoriin?",

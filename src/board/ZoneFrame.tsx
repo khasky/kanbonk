@@ -9,6 +9,7 @@ import { endDrag, startDrag } from "./dragState";
 import { NameEditor } from "../ui/NameEditor";
 import { FillPicker } from "../ui/FillPicker";
 import { Popover } from "../ui/Popover";
+import { type Fill, fillBackground } from "../model/fill";
 
 /**
  * A frame drawn around adjacent lists of one zone; its header drags the whole zone. A zone without lists is shown at
@@ -18,7 +19,7 @@ export function ZoneFrame({
   zone,
   cardCount,
   onRename,
-  onColor,
+  onFill,
   onDelete,
   hidden = false,
   dropping = false,
@@ -27,7 +28,7 @@ export function ZoneFrame({
   zone: Zone;
   cardCount: number;
   onRename: (name: string) => void;
-  onColor: (color: string) => void;
+  onFill: (fill: Fill) => void;
   onDelete: () => void;
   /** Hidden while the zone is dragged to another place, which the board shows instead. */
   hidden?: boolean;
@@ -49,7 +50,7 @@ export function ZoneFrame({
     >
       <header
         className="sticky left-0 flex items-center gap-1.5 rounded-t-[11px] px-2 py-1 text-white"
-        style={{ background: zone.color }}
+        style={{ background: fillBackground({ color: zone.color, gradient: zone.gradient }) }}
       >
         <span
           className={dragHandleClass}
@@ -76,7 +77,7 @@ export function ZoneFrame({
         <button
           type="button"
           className="size-[22px] flex-none cursor-pointer rounded-sm border-2 border-solid border-white p-0"
-          style={{ background: zone.color }}
+          style={{ background: fillBackground({ color: zone.color, gradient: zone.gradient }) }}
           aria-label={t("board.zoneColorOf", { name: zone.name })}
           title={t("board.zoneColorOf", { name: zone.name })}
           onClick={(event) => setColorAnchor(colorAnchor ? null : event.currentTarget)}
@@ -87,11 +88,7 @@ export function ZoneFrame({
             anchor={colorAnchor}
             onClose={() => setColorAnchor(null)}
           >
-            <FillPicker
-              value={{ color: zone.color }}
-              gradients={false}
-              onChange={(fill) => fill.color && onColor(fill.color)}
-            />
+            <FillPicker value={{ color: zone.color, gradient: zone.gradient }} onChange={onFill} />
           </Popover>
         )}
         <Button

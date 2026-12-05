@@ -1,4 +1,6 @@
 import { askConfirm } from "../ui/AskDialog";
+import { fillGradients } from "../model/fill";
+import { listColorOf } from "../model/labelColors";
 import { type DragEvent, type ReactNode, useState } from "react";
 import type { BoardViewData } from "../app/useBoardView";
 import type { BoardActions } from "../hooks/useBoardActions";
@@ -123,7 +125,12 @@ export function BoardCanvas({
       else if (action === "trash-cards") trashListCards(listId);
       else boardActions.sortList(listId, action);
     },
-    setColor: (listId, color) => boardActions.updateList(listId, (item) => ({ ...item, color })),
+    setFill: (listId, fill) =>
+      boardActions.updateList(listId, (item) => ({
+        ...item,
+        color: fill?.color && listColorOf(fill.color),
+        gradient: fill?.gradient,
+      })),
     setCardLimit: (listId, cardLimit) => boardActions.updateList(listId, (item) => ({ ...item, cardLimit })),
     setPriority: (listId, priority) => boardActions.setPriorityOfList(listId, priority),
     moveCards: (listId, targetListId) => {
@@ -263,7 +270,12 @@ export function BoardCanvas({
           ).length
         }
         onRename={(name) => boardActions.changeZone(board.id, zone.id, { name })}
-        onColor={(color) => boardActions.changeZone(board.id, zone.id, { color })}
+        onFill={(fill) =>
+          boardActions.changeZone(board.id, zone.id, {
+            color: fill.color ?? (fill.gradient ? fillGradients[fill.gradient][0] : zone.color),
+            gradient: fill.gradient,
+          })
+        }
         onDelete={() => removeZone(zone)}
       >
         {zoneLists.length ? zoneLists.map(renderList) : undefined}

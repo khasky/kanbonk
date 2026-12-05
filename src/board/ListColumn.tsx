@@ -1,5 +1,5 @@
 import type { ConnectionBadges } from "../model/connections";
-import { type ReactNode, useState } from "react";
+import { type CSSProperties, type ReactNode, useState } from "react";
 import { t } from "../i18n";
 import type {
   BoardList,
@@ -14,6 +14,7 @@ import type {
   ViewStats,
 } from "../model";
 import { listShade } from "../model/labelColors";
+import { type Fill, fillBackground, fillTextColor } from "../model/fill";
 import { Button } from "../ui/Button";
 import { Textarea } from "../ui/Field";
 import { Icon } from "../ui/Icon";
@@ -31,7 +32,8 @@ const headerButtonClass = "size-8 flex-none max-phone:min-h-11 max-phone:min-w-1
 export interface ListActions {
   rename: (listId: string, name: string) => void;
   run: (listId: string, action: ListSort | "move-left" | "move-right" | "copy" | "delete" | "trash-cards") => void;
-  setColor: (listId: string, color: string | undefined) => void;
+  /** Colors the list, or removes its color with undefined. */
+  setFill: (listId: string, fill: Fill | undefined) => void;
   setCardLimit: (listId: string, cardLimit: number | undefined) => void;
   setPriority: (listId: string, priority: Priority | undefined) => void;
   moveCards: (listId: string, targetListId: string) => void;
@@ -45,13 +47,30 @@ export interface ListActions {
   movePicker: (list: BoardList, close: () => void) => ReactNode;
 }
 
-/** The light shade a colored list takes; a list over its card limit is red instead. */
+/** A list's fill: its gradient, or its color (a Trello color name as its light shade). */
+function listFill(list: BoardList): Fill | undefined {
+  if (list.gradient) return { gradient: list.gradient };
+  const color = listShade(list.color);
+  return color ? { color } : undefined;
+}
+
+/** The list's background; a list over its card limit is light red instead. */
 function listBackground(list: BoardList, hidden: boolean, overLimit: boolean) {
-  const background = listShade(overLimit ? "red" : list.color);
+  const background = overLimit ? listShade("red") : fillBackground(listFill(list));
   return {
     ...(background ? { background } : undefined),
     ...(hidden ? { display: "none" } : undefined),
   };
+}
+
+/** Light text for the list's own header and buttons when its fill is dark; its cards keep their colors. */
+function listInk(list: BoardList, overLimit: boolean): CSSProperties | undefined {
+  if (overLimit || fillTextColor(listFill(list)) !== "#ffffff") return undefined;
+  return {
+    "--color-ink": "#ffffff",
+    "--color-ink-subtle": "#ffffffd9",
+    "--color-ink-muted": "#ffffffb3",
+  } as CSSProperties;
 }
 
 /**
@@ -154,7 +173,7 @@ export function ListColumn({
     return (
       <section
         className="list-column flex max-h-full w-11 flex-none flex-col items-center gap-2 rounded-xl bg-surface-sunken py-2 shadow-tile-soft"
-        style={listBackground(list, hidden, overLimit)}
+        style={{ ...listBackground(list, hidden, overLimit), ...listInk(list, overLimit) }}
         data-over-limit={overLimit || undefined}
         data-list-id={list.id}
       >
@@ -182,7 +201,7 @@ export function ListColumn({
       data-over-limit={overLimit || undefined}
       data-list-id={list.id}
     >
-      <div className="flex items-center gap-1 px-1 pt-0.5 pb-1">
+      <div className="flex items-center gap-1 px-1 pt-0.5 pb-1" style={listInk(list, overLimit)}>
         {dragHandle}
         <NameEditor
           className="min-w-0 flex-1 rounded-sm border-0 bg-transparent px-1.5 py-1 text-[16px] leading-5 font-bold text-ink focus:bg-white"
@@ -223,7 +242,7 @@ export function ListColumn({
             onMoveCards={(targetId) => actions.moveCards(list.id, targetId)}
             onSort={(by) => actions.run(list.id, by)}
             onPriority={(priority) => actions.setPriority(list.id, priority)}
-            onColor={(color) => actions.setColor(list.id, color)}
+            onFill={(fill) => actions.setFill(list.id, fill)}
             onCardLimit={(cardLimit) => actions.setCardLimit(list.id, cardLimit)}
             onTrash={() => actions.run(list.id, "delete")}
             onTrashCards={() => actions.run(list.id, "trash-cards")}
@@ -283,7 +302,7 @@ export function ListColumn({
           </div>
         </div>
       ) : (
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1" style={listInk(list, overLimit)}>
           <Button variant="add-card" className="flex-1" onClick={() => actions.startCard(list.id)}>
             <Icon name="plus" /> {t("board.addCard")}
           </Button>

@@ -306,6 +306,7 @@ export default {
     removeCardLimit: "移除上限",
     cardsOfLimit: "卡片：{count}，上限：{limit}",
     overCardLimit: "已超過上限。卡片：{count}，上限：{limit}",
+    listColor: "變更清單顏色",
     removeColor: "移除顏色",
     trashAllCards: "將此清單中的所有卡片移到垃圾桶",
     trashAllCardsTitle: "將「{name}」中的所有卡片移到垃圾桶？",
