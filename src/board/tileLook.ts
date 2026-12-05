@@ -1,7 +1,7 @@
 /** Looks of a card tile (`CardTile`), on a board and in the Inbox. */
 
 const tileBase =
-  "flex w-full flex-col gap-2 rounded-lg border-0 bg-white px-3 py-2 text-left text-[16px] leading-5 no-underline shadow-tile-soft hover:shadow-[0_2px_7px_#091e4255]";
+  "flex w-full flex-col gap-2 rounded-lg border-0 bg-white px-3 py-2 text-left text-[16px] leading-5 no-underline shadow-tile-soft hover:shadow-[0_1px_4px_#091e4259]";
 
 export const tileClass = `${tileBase} text-ink`;
 
