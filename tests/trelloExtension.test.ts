@@ -17,6 +17,7 @@ it("relays only Trello attachment requests from Kanbonk localhost", async () => 
             handle = listener;
           },
         },
+        onMessage: { addListener: vi.fn() },
       },
       tabs: { query, sendMessage },
     },

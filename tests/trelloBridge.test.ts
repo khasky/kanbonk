@@ -89,7 +89,49 @@ it("does not mark incomplete comment history as complete", async () => {
 });
 
 it("reports that direct import is unavailable without the extension", async () => {
+  vi.useFakeTimers();
   vi.stubGlobal("chrome", undefined);
-  expect(await trelloBridgeAvailable()).toBe(false);
-  await expect(downloadTrelloAttachment("https://trello.com/file")).rejects.toThrow("not installed");
+  // A page where nothing answers the relay either.
+  vi.stubGlobal(
+    "window",
+    Object.assign(new EventTarget(), { location: { origin: "http://localhost:1420" }, postMessage() {} }),
+  );
+  const available = trelloBridgeAvailable();
+  const download = downloadTrelloAttachment("https://trello.com/file");
+  const failed = expect(download).rejects.toThrow("not installed");
+  await vi.advanceTimersByTimeAsync(120_000);
+  expect(await available).toBe(false);
+  await failed;
+  vi.useRealTimers();
+});
+
+it("reaches the extension through the page relay where the page has no chrome.runtime (Firefox)", async () => {
+  const page = Object.assign(new EventTarget(), {
+    location: { origin: "http://localhost:1420" },
+    postMessage(data: unknown) {
+      queueMicrotask(() => {
+        const event = new MessageEvent("message", { data });
+        Object.defineProperty(event, "source", { value: page });
+        page.dispatchEvent(event);
+      });
+    },
+  });
+  // What relay.js and the worker do together: answer each request on the same page.
+  page.addEventListener("message", (event) => {
+    const { source, id, message } = (event as MessageEvent).data;
+    if (source === "kanbonk-trello-request")
+      page.postMessage({
+        source: "kanbonk-trello-reply",
+        id,
+        reply:
+          message.type === "probe"
+            ? { ok: true, status: 200 }
+            : { ok: true, data: btoa("media"), mimeType: "text/plain", offset: message.offset, total: 5 },
+      });
+  });
+  vi.stubGlobal("window", page);
+  expect(await trelloBridgeAvailable()).toBe(true);
+  expect(await (await downloadTrelloAttachment("https://trello.com/1/cards/a/attachments/b/download/c")).text()).toBe(
+    "media",
+  );
 });

@@ -42,7 +42,7 @@ Pushing the tag starts [`.github/workflows/release.yml`](../.github/workflows/re
 | `create-release` | creates the release as a draft |
 | `desktop` | Windows x64 and ARM64, Linux x64 and ARM64, macOS Apple Silicon and Intel, with `tauri build` |
 | `android` | a signed universal APK and App Bundle |
-| `web-and-extension` | the static web app and the extension for Chromium browsers (Chrome, Edge, Brave, Opera, Vivaldi) and for Firefox, zipped |
+| `web-and-extension` | the static web app and the extension for Chromium browsers (Chrome, Edge, Brave, Opera, Vivaldi) and for Firefox, and the same two builds of the Trello Import helper, zipped |
 | `finalize-release` | replaces the placeholder notes with the version's `CHANGELOG.md` section |
 
 Each build job names its files `Kanbonk-<version>-<os>-<arch>[-setup].<ext>` (`scripts/rename-release-assets.mjs`) before uploading. The draft is never published automatically: check the files, then publish it on the Releases page.

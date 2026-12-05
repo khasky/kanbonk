@@ -48,7 +48,7 @@ async function fromTrelloTab(message) {
   return lastError ?? { ok: false, error: t("errorTabNoResponse", "The Trello tab did not respond; reload it.") };
 }
 
-chrome.runtime.onMessageExternal.addListener((message, sender, sendResponse) => {
+function handle(message, sender, sendResponse) {
   if (!allowedSender(sender)) return;
   (async () => {
     if (message?.type === "probe") return fromTrelloTab({ type: "probe" });
@@ -63,4 +63,8 @@ chrome.runtime.onMessageExternal.addListener((message, sender, sendResponse) => 
     return fromTrelloTab({ type: "download", url: attachmentUrl(message.url), offset: message.offset });
   })().then(sendResponse, (error) => sendResponse({ ok: false, error: String(error) }));
   return true;
-});
+}
+
+chrome.runtime.onMessageExternal.addListener(handle);
+// The Firefox build reaches the worker through relay.js, a content script on the same Kanbonk pages.
+chrome.runtime.onMessage.addListener(handle);

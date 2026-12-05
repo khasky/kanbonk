@@ -23,7 +23,7 @@ const FORMATS = [
  * @returns {string}
  */
 export function assetName(name, version) {
-  if (name === "extension-chromium.zip" || name === "extension-firefox.zip") return `Kanbonk-${version}-${name}`;
+  if (/^(extension|trello-import)-(chromium|firefox)\.zip$/.test(name)) return `Kanbonk-${version}-${name}`;
   if (name === "web.zip") return `Kanbonk-${version}-web.zip`;
   const format = FORMATS.find(([ending]) => name.endsWith(ending));
   if (!format) throw new Error(`unclassified release asset: ${name}`);

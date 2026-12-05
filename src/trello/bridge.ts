@@ -24,9 +24,32 @@ function runtime(): ChromeRuntime | undefined {
   return (globalThis as typeof globalThis & { chrome?: { runtime?: ChromeRuntime } }).chrome?.runtime;
 }
 
-function request(message: unknown): Promise<BridgeReply> {
+/**
+ * Firefox has no externally_connectable: there the extension's relay.js, a content script on this page, carries the
+ * request. No reply within `timeout` means no extension is listening.
+ */
+function relay(message: unknown, timeout: number): Promise<BridgeReply> {
+  const id = crypto.randomUUID();
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      window.removeEventListener("message", listen);
+      reject(new Error(t("trello.extensionNotInstalled")));
+    }, timeout);
+    function listen(event: MessageEvent) {
+      if (event.source !== window || event.data?.source !== "kanbonk-trello-reply" || event.data.id !== id) return;
+      clearTimeout(timer);
+      window.removeEventListener("message", listen);
+      if (event.data.reply) resolve(event.data.reply as BridgeReply);
+      else reject(new Error(t("trello.extensionNoResponse")));
+    }
+    window.addEventListener("message", listen);
+    window.postMessage({ source: "kanbonk-trello-request", id, message }, window.location.origin);
+  });
+}
+
+function request(message: unknown, timeout = 120_000): Promise<BridgeReply> {
   const bridge = runtime();
-  if (!bridge) return Promise.reject(new Error(t("trello.extensionNotInstalled")));
+  if (!bridge?.sendMessage) return relay(message, timeout);
   return new Promise((resolve, reject) => {
     bridge.sendMessage(extensionId, message, (reply) => {
       if (bridge.lastError) reject(new Error(bridge.lastError.message));
@@ -38,7 +61,7 @@ function request(message: unknown): Promise<BridgeReply> {
 
 export async function trelloBridgeAvailable(): Promise<boolean> {
   try {
-    return (await request({ type: "probe" })).ok;
+    return (await request({ type: "probe" }, 2000)).ok;
   } catch {
     return false;
   }

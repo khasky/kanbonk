@@ -18,6 +18,8 @@ it("names every file a release job produces by version, OS and architecture", ()
     "app-universal-release.aab": "Kanbonk-0.2.0-android-universal.aab",
     "extension-chromium.zip": "Kanbonk-0.2.0-extension-chromium.zip",
     "extension-firefox.zip": "Kanbonk-0.2.0-extension-firefox.zip",
+    "trello-import-chromium.zip": "Kanbonk-0.2.0-trello-import-chromium.zip",
+    "trello-import-firefox.zip": "Kanbonk-0.2.0-trello-import-firefox.zip",
     "web.zip": "Kanbonk-0.2.0-web.zip",
   };
   for (const [from, to] of Object.entries(names)) expect(assetName(from, "0.2.0"), from).toBe(to);
