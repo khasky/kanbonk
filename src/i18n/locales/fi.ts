@@ -4,6 +4,7 @@ export default {
   common: {
     cancel: "Peruuta",
     close: "Sulje",
+    timeAgo: "{time} sitten",
     ok: "OK",
     save: "Tallenna",
     delete: "Poista",

@@ -1,4 +1,4 @@
-import { formatDateTime, t } from "../i18n";
+import { formatDateTime, formatTimeAgo, t } from "../i18n";
 import type { Revision } from "../model";
 import { SidePanel } from "../ui/Modal";
 import { Button } from "../ui/Button";
@@ -34,7 +34,8 @@ export function HistoryPanel({
                 ))}
               </ul>
               <PanelRowNote>
-                {formatDateTime(revision.createdAt)} · {revisionSize(revision.snapshot)}
+                <span title={formatDateTime(revision.createdAt)}>{formatTimeAgo(revision.createdAt)}</span> ·{" "}
+                {revisionSize(revision.snapshot)}
               </PanelRowNote>
             </PanelRowText>
             <Button variant="secondary" className="flex-none" onClick={() => onRestore(revision)}>

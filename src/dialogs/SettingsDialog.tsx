@@ -24,7 +24,7 @@ import {
 import { setTrashRetention, trashRetentionChoices, useTrashRetention } from "../lib/trashRetention";
 import { setViewPreferences, useViewPreferences } from "../lib/viewPreferences";
 import { setWeekStartChoice, useWeekStartChoice, type WeekStartChoice } from "../lib/weekStart";
-import { chooseLocale, chosenLocale, formatDateTime, type MessageKey, t } from "../i18n";
+import { chooseLocale, chosenLocale, formatTimeAgo, type MessageKey, t } from "../i18n";
 import { isLocaleCode, locales, matchLocale } from "../i18n/locales";
 import { tNodes, useLocale } from "../i18n/nodes";
 import { Button } from "../ui/Button";
@@ -245,7 +245,7 @@ export function SettingsDialog({ getState, onClose }: { getState: () => AppState
                 ),
               })}
             </label>
-            <Hint>{t("settings.lastBackup", { time: last ? formatDateTime(last) : t("settings.noneYet") })}</Hint>
+            <Hint>{t("settings.lastBackup", { time: last ? formatTimeAgo(last) : t("settings.noneYet") })}</Hint>
             <Button
               type="button"
               variant="primary"

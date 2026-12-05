@@ -4,6 +4,7 @@ export default {
   common: {
     cancel: "Anuluj",
     close: "Zamknij",
+    timeAgo: "{time} temu",
     ok: "OK",
     save: "Zapisz",
     delete: "Usuń",

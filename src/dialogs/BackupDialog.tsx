@@ -3,7 +3,7 @@ import { Dialog } from "../ui/Modal";
 import { useState } from "react";
 import { autoSnapshot } from "../backup/autoBackup";
 import { createBackupParts, restoreBackup } from "../backup/backup";
-import { formatDateTime, t } from "../i18n";
+import { formatDateTime, formatTimeAgo, t } from "../i18n";
 import { tNodes } from "../i18n/nodes";
 import { type AppState, rememberStateIds } from "../model";
 import { saveFile } from "../lib/platform";
@@ -171,7 +171,7 @@ export function BackupDialog({
             {snapshots.map((meta) => (
               <PanelRow wrap key={meta.id}>
                 <PanelRowText className="flex flex-col">
-                  <strong>{formatDateTime(meta.createdAt)}</strong>
+                  <strong title={formatDateTime(meta.createdAt)}>{formatTimeAgo(meta.createdAt)}</strong>
                   <PanelRowNote>
                     {t("dialogs.snapshotStats", {
                       boards: meta.boards,

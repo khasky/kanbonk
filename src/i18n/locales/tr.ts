@@ -4,6 +4,7 @@ export default {
   common: {
     cancel: "İptal",
     close: "Kapat",
+    timeAgo: "{time} önce",
     ok: "Tamam",
     save: "Kaydet",
     delete: "Sil",

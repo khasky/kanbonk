@@ -111,6 +111,25 @@ export function formatDateTime(value: string | number | Date, options?: Intl.Dat
   return new Date(value).toLocaleString(locale, options);
 }
 
+/**
+ * How long ago a moment was, for history lists: "5 minutes ago", "1 hour 35 min ago" (under 6 hours), "6 hours ago",
+ * "1 day ago"; from a week back, the date and time.
+ */
+export function formatTimeAgo(value: string | number | Date, now = Date.now()): string {
+  const minutes = Math.floor((now - new Date(value).getTime()) / 60_000);
+  if (minutes < 0 || minutes >= 7 * 24 * 60) return formatDateTime(value);
+  const relative = new Intl.RelativeTimeFormat(locale, { numeric: minutes < 1 ? "auto" : "always" });
+  if (minutes < 60) return relative.format(-minutes, "minute");
+  const hours = Math.floor(minutes / 60);
+  if (hours >= 24) return relative.format(-Math.floor(hours / 24), "day");
+  if (hours >= 6 || minutes % 60 === 0) return relative.format(-hours, "hour");
+  const unit = (count: number, name: string, unitDisplay: "long" | "short") =>
+    new Intl.NumberFormat(locale, { style: "unit", unit: name, unitDisplay }).format(count);
+  // Czech puts "před" before a noun in the instrumental case, which only the short form avoids.
+  const time = `${unit(hours, "hour", locale === "cs" ? "short" : "long")} ${unit(minutes % 60, "minute", "short")}`;
+  return t("common.timeAgo", { time });
+}
+
 /** A date in the current language. */
 export function formatDate(value: string | number | Date, options?: Intl.DateTimeFormatOptions): string {
   return new Date(value).toLocaleDateString(locale, options);

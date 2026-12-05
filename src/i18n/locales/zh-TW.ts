@@ -4,6 +4,7 @@ export default {
   common: {
     cancel: "取消",
     close: "關閉",
+    timeAgo: "{time}前",
     ok: "確定",
     save: "儲存",
     delete: "刪除",

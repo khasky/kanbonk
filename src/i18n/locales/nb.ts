@@ -4,6 +4,7 @@ export default {
   common: {
     cancel: "Avbryt",
     close: "Lukk",
+    timeAgo: "for {time} siden",
     ok: "OK",
     save: "Lagre",
     delete: "Slett",

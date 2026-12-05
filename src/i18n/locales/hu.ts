@@ -4,6 +4,7 @@ export default {
   common: {
     cancel: "Mégse",
     close: "Bezárás",
+    timeAgo: "{time} ezelőtt",
     ok: "OK",
     save: "Mentés",
     delete: "Törlés",

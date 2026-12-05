@@ -4,6 +4,7 @@ export default {
   common: {
     cancel: "Avbryt",
     close: "Stäng",
+    timeAgo: "för {time} sedan",
     ok: "OK",
     save: "Spara",
     delete: "Ta bort",

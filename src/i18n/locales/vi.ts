@@ -4,6 +4,7 @@ export default {
   common: {
     cancel: "Hủy",
     close: "Đóng",
+    timeAgo: "{time} trước",
     ok: "OK",
     save: "Lưu",
     delete: "Xóa",

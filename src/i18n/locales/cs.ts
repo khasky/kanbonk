@@ -4,6 +4,7 @@ export default {
   common: {
     cancel: "Zrušit",
     close: "Zavřít",
+    timeAgo: "před {time}",
     ok: "OK",
     save: "Uložit",
     delete: "Smazat",

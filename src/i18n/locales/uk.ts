@@ -4,6 +4,7 @@ export default {
   common: {
     cancel: "Скасувати",
     close: "Закрити",
+    timeAgo: "{time} тому",
     ok: "ОК",
     save: "Зберегти",
     delete: "Видалити",

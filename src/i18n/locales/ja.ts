@@ -4,6 +4,7 @@ export default {
   common: {
     cancel: "キャンセル",
     close: "閉じる",
+    timeAgo: "{time}前",
     ok: "OK",
     save: "保存",
     delete: "削除",

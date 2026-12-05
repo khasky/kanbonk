@@ -4,6 +4,7 @@ export default {
   common: {
     cancel: "ยกเลิก",
     close: "ปิด",
+    timeAgo: "{time}ที่แล้ว",
     ok: "ตกลง",
     save: "บันทึก",
     delete: "ลบ",
