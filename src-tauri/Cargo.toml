@@ -1,6 +1,6 @@
 [package]
 name = "kanbonk"
-version = "0.1.0"
+version = "0.1.1"
 description = "Local-first Kanban boards with device-to-device sync"
 authors = ["https://github.com/khasky"]
 license = "MIT"

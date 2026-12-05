@@ -2,6 +2,13 @@
 
 All notable changes are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org/) and the version scheme is [Semantic Versioning](https://semver.org/).
 
+## [0.1.1](https://github.com/khasky/kanbonk/compare/v0.1.0...v0.1.1) (2026-12-05)
+
+
+### Refactoring
+
+* move the browser extensions into extensions/ ([d2e269f](https://github.com/khasky/kanbonk/commit/d2e269f8f6f7fe1f850a4f866353902da6b0ba2b))
+
 ## 0.1.0 (2026-12-04)
 
 
