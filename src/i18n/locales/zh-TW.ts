@@ -548,6 +548,7 @@ export default {
     makeCover: "設為封面",
     attachmentActions: "{name} 的動作",
     openAttachment: "開啟 {name}",
+    openInNewTab: "在新分頁中開啟",
     editAttachment: "編輯附件",
     attachmentName: "名稱",
     attach: "附加",

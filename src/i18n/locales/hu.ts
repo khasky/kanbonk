@@ -570,6 +570,7 @@ export default {
     makeCover: "Beállítás borítónak",
     attachmentActions: "{name} műveletei",
     openAttachment: "{name} megnyitása",
+    openInNewTab: "Megnyitás új lapon",
     editAttachment: "Melléklet szerkesztése",
     attachmentName: "Név",
     attach: "Csatolás",

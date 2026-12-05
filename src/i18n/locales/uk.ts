@@ -583,6 +583,7 @@ export default {
     makeCover: "Зробити обкладинкою",
     attachmentActions: "Дії з {name}",
     openAttachment: "Відкрити {name}",
+    openInNewTab: "Відкрити в новій вкладці",
     editAttachment: "Змінити вкладення",
     attachmentName: "Назва",
     attach: "Прикріпити",

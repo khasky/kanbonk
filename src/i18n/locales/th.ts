@@ -552,6 +552,7 @@ export default {
     makeCover: "ตั้งเป็นปก",
     attachmentActions: "การดำเนินการของ {name}",
     openAttachment: "เปิด {name}",
+    openInNewTab: "เปิดในแท็บใหม่",
     editAttachment: "แก้ไขไฟล์แนบ",
     attachmentName: "ชื่อ",
     attach: "แนบ",

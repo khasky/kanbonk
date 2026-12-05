@@ -50,8 +50,15 @@ test("shows the board as a table to sort, edit in place, change ticked cards tog
   const due = page.getByRole("dialog", { name: "Due date" });
   await due.getByLabel("Due date", { exact: true }).fill("2026-12-01T09:00");
   await due.getByRole("button", { name: "Apply to 2 cards" }).click();
-  await expect(view.getByLabel("Due date of Second card")).toHaveValue("2026-12-01T09:00");
-  await expect(view.getByLabel("Due date of Card from Trello")).toHaveValue("2026-12-01T09:00");
+  await expect(view.getByLabel("Due date of Second card")).toHaveText(/Dec 1, 2026, 9:00/);
+  await expect(view.getByLabel("Due date of Card from Trello")).toHaveText(/Dec 1, 2026, 9:00/);
+
+  // A date cell opens the card's dates popover.
+  await view.getByLabel("Due date of Second card").click();
+  const dates = page.getByRole("dialog", { name: "Dates" });
+  await dates.getByLabel("Card due date", { exact: true }).fill("12/3/2026");
+  await dates.getByRole("button", { name: "Save" }).click();
+  await expect(view.getByLabel("Due date of Second card")).toHaveText(/Dec 3, 2026, 9:00/);
 
   await bar.getByRole("button", { name: "Mark done" }).click();
   await expect(view.getByRole("checkbox", { name: "Second card is done" })).toBeChecked();
@@ -64,7 +71,7 @@ test("shows the board as a table to sort, edit in place, change ticked cards tog
   expect(file.suggestedFilename()).toMatch(/\.csv$/);
   const csv = await readFile(await file.path(), "utf8");
   expect(csv).toContain("Card,List,Labels,Members,Due,Priority,Done,Checklist,Comments");
-  expect(csv).toContain("Second card,Plans,Important,,2026-12-01 09:00,High,");
+  expect(csv).toContain("Second card,Plans,Important,,2026-12-03 09:00,High,");
 
   await view.getByRole("button", { name: "Add card" }).click();
   const add = page.getByRole("dialog", { name: "Add card" });

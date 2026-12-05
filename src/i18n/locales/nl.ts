@@ -561,6 +561,7 @@ export default {
     makeCover: "Als omslag instellen",
     attachmentActions: "Acties voor {name}",
     openAttachment: "{name} openen",
+    openInNewTab: "Openen in nieuw tabblad",
     editAttachment: "Bijlage bewerken",
     attachmentName: "Naam",
     attach: "Bijvoegen",

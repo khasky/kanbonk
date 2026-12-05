@@ -554,6 +554,7 @@ export default {
     makeCover: "Đặt làm ảnh bìa",
     attachmentActions: "Thao tác cho {name}",
     openAttachment: "Mở {name}",
+    openInNewTab: "Mở trong thẻ mới",
     editAttachment: "Sửa tệp đính kèm",
     attachmentName: "Tên",
     attach: "Đính kèm",

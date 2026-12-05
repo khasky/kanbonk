@@ -560,6 +560,7 @@ export default {
     makeCover: "Kapak yap",
     attachmentActions: "{name} işlemleri",
     openAttachment: "{name} öğesini aç",
+    openInNewTab: "Yeni sekmede aç",
     editAttachment: "Eki düzenle",
     attachmentName: "Ad",
     attach: "Ekle",

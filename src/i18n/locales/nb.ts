@@ -560,6 +560,7 @@ export default {
     makeCover: "Bruk som omslag",
     attachmentActions: "Handlinger for {name}",
     openAttachment: "Åpne {name}",
+    openInNewTab: "Åpne i ny fane",
     editAttachment: "Rediger vedlegg",
     attachmentName: "Navn",
     attach: "Legg ved",

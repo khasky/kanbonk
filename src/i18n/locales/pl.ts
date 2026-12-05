@@ -587,6 +587,7 @@ export default {
     makeCover: "Ustaw jako okładkę",
     attachmentActions: "Akcje dla {name}",
     openAttachment: "Otwórz {name}",
+    openInNewTab: "Otwórz w nowej karcie",
     editAttachment: "Edytuj załącznik",
     attachmentName: "Nazwa",
     attach: "Załącz",

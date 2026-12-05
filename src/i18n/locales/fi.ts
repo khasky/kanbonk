@@ -571,6 +571,7 @@ export default {
     makeCover: "Aseta kansikuvaksi",
     attachmentActions: "Toiminnot: {name}",
     openAttachment: "Avaa {name}",
+    openInNewTab: "Avaa uudessa välilehdessä",
     editAttachment: "Muokkaa liitettä",
     attachmentName: "Nimi",
     attach: "Liitä",

@@ -482,9 +482,10 @@ export function CardDialog({
           <fieldset className={lockClass} disabled={locked}>
             <NameEditor
               // `!`: the dialog's phone rule would make the title 16px like the other fields.
-              className="-ml-1.5 w-[calc(100%+6px)] min-w-0 rounded-sm border-0 bg-transparent px-1.5 py-1 text-[29px]! leading-tight font-bold text-ink hover:bg-surface-sunken focus:bg-white disabled:bg-transparent"
+              className="-ml-1.5 block w-[calc(100%+6px)] min-w-0 rounded-sm border-0 bg-transparent px-1.5 py-1 text-[29px]! leading-tight font-bold text-ink hover:bg-surface-sunken focus:bg-white disabled:bg-transparent"
               value={card.name}
               label={t("card.cardTitle")}
+              multiline
               onCommit={(name) => onChange((item) => ({ ...item, name }))}
             />
             <p className="mt-1 mb-4 text-[12px] text-ink-muted">

@@ -2,7 +2,6 @@ import { Fragment, type MouseEvent, type ReactNode, useState } from "react";
 import { liveComments } from "../model/comments";
 import { formatDate, formatDateTime, t } from "../i18n";
 import type { CardActions } from "../hooks/useCardActions";
-import { localDateTime } from "../lib/format";
 import { saveFile } from "../lib/platform";
 import {
   type AppState,
@@ -17,6 +16,7 @@ import {
 import { useIdentity } from "../lib/identity";
 import { exportFileName } from "../export/exportData";
 import { ApprovalChip } from "../card/ApprovalChip";
+import { DatesForm } from "../card/CardDates";
 import { MemberAvatar } from "../card/MemberPicker";
 import { PriorityPicker, priorityName } from "../card/PriorityPicker";
 import { fieldLabelClass } from "../dialogs/dialogLook";
@@ -118,6 +118,39 @@ function TickList({
  * The board's cards (as its filter shows them), and optionally those of other boards of its workspace, as a table:
  * sorted by any column, edited in place, ticked to change together, exported as CSV.
  */
+/** A start or due date cell: a button that opens the same dates popover as the card. */
+function DateCell({
+  card,
+  value,
+  label,
+  onChange,
+}: {
+  card: Card;
+  value?: string;
+  label: string;
+  onChange: (change: (card: Card) => Card) => void;
+}) {
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  return (
+    <>
+      <Button
+        variant="secondary"
+        className="h-8 w-full justify-start whitespace-nowrap"
+        aria-label={label}
+        aria-expanded={Boolean(anchor)}
+        onClick={(event) => setAnchor(anchor ? null : event.currentTarget)}
+      >
+        {value ? formatDateTime(value, { dateStyle: "medium", timeStyle: "short" }) : "—"}
+      </Button>
+      {anchor && (
+        <Popover title={t("card.dates")} anchor={anchor} onClose={() => setAnchor(null)}>
+          <DatesForm card={card} onChange={onChange} onClose={() => setAnchor(null)} />
+        </Popover>
+      )}
+    </>
+  );
+}
+
 export function BoardTable({
   state,
   board,
@@ -266,22 +299,11 @@ export function BoardTable({
         const value = column === "start" ? card.startAt : card.dueAt;
         return (
           <Td>
-            <Input
-              size="sm"
-              type="datetime-local"
-              aria-label={t(column === "start" ? "table.startOf" : "table.dueOf", { name: card.name })}
-              value={value ? localDateTime(value) : ""}
-              onChange={(event) =>
-                update(
-                  card,
-                  column === "start"
-                    ? { startAt: isoFromInput(event.target.value) }
-                    : {
-                        dueAt: isoFromInput(event.target.value),
-                        dueReminderMinutes: event.target.value ? card.dueReminderMinutes : undefined,
-                      },
-                )
-              }
+            <DateCell
+              card={card}
+              value={value}
+              label={t(column === "start" ? "table.startOf" : "table.dueOf", { name: card.name })}
+              onChange={(change) => cardActions.updateCard(card.id, change)}
             />
           </Td>
         );

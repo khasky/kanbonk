@@ -212,9 +212,20 @@ export function ExportDialog({
   return (
     <>
       <Dialog label={t("exporting.title")} size="xl" className="grid gap-4" onDismiss={onClose}>
-        <h2 className="m-0 text-[20px]">{t("exporting.title")}</h2>
+        <header className="flex items-center justify-between gap-2">
+          <h2 className="m-0 text-[20px]">{t("exporting.title")}</h2>
+          <Button
+            variant="icon"
+            className="size-8"
+            onClick={onClose}
+            aria-label={t("common.close")}
+            title={t("common.close")}
+          >
+            <Icon name="close" />
+          </Button>
+        </header>
         <div className="grid grid-cols-[minmax(280px,340px)_1fr] gap-5 max-tablet:grid-cols-1">
-          <div className="grid max-h-[70vh] content-start gap-4 overflow-auto pr-1">
+          <div className="grid max-h-[70vh] content-start gap-4 overflow-auto px-1">
             <label className={fieldLabelClass}>
               {t("exporting.format")}
               <Select

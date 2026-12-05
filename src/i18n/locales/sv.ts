@@ -560,6 +560,7 @@ export default {
     makeCover: "Använd som omslag",
     attachmentActions: "Åtgärder för {name}",
     openAttachment: "Öppna {name}",
+    openInNewTab: "Öppna i ny flik",
     editAttachment: "Redigera bilaga",
     attachmentName: "Namn",
     attach: "Bifoga",

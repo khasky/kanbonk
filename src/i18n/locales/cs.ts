@@ -587,6 +587,7 @@ export default {
     makeCover: "Nastavit jako obálku",
     attachmentActions: "Akce pro {name}",
     openAttachment: "Otevřít {name}",
+    openInNewTab: "Otevřít na nové kartě",
     editAttachment: "Upravit přílohu",
     attachmentName: "Název",
     attach: "Připojit",

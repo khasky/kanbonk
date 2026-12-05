@@ -555,6 +555,7 @@ export default {
     makeCover: "カバーにする",
     attachmentActions: "{name} の操作",
     openAttachment: "{name} を開く",
+    openInNewTab: "新しいタブで開く",
     editAttachment: "添付ファイルを編集",
     attachmentName: "名前",
     attach: "添付",

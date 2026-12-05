@@ -81,6 +81,7 @@ export const card = {
   makeCover: "Make cover",
   attachmentActions: "Actions for {name}",
   openAttachment: "Open {name}",
+  openInNewTab: "Open in a new tab",
   editAttachment: "Edit attachment",
   attachmentName: "Name",
   attach: "Attach",

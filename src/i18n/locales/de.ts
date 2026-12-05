@@ -566,6 +566,7 @@ export default {
     makeCover: "Als Cover festlegen",
     attachmentActions: "Aktionen für {name}",
     openAttachment: "{name} öffnen",
+    openInNewTab: "In neuem Tab öffnen",
     editAttachment: "Anhang bearbeiten",
     attachmentName: "Name",
     attach: "Anhängen",

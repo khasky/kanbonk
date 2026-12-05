@@ -552,6 +552,7 @@ export default {
     makeCover: "Usar como capa",
     attachmentActions: "Ações de {name}",
     openAttachment: "Abrir {name}",
+    openInNewTab: "Abrir em nova aba",
     editAttachment: "Editar anexo",
     attachmentName: "Nome",
     attach: "Anexar",

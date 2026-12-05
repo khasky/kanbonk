@@ -558,6 +558,7 @@ export default {
     makeCover: "Usar como portada",
     attachmentActions: "Acciones de {name}",
     openAttachment: "Abrir {name}",
+    openInNewTab: "Abrir en una pestaña nueva",
     editAttachment: "Editar adjunto",
     attachmentName: "Nombre",
     attach: "Adjuntar",

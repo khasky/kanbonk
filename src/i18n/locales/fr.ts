@@ -576,6 +576,7 @@ export default {
     makeCover: "Définir comme couverture",
     attachmentActions: "Actions pour {name}",
     openAttachment: "Ouvrir {name}",
+    openInNewTab: "Ouvrir dans un nouvel onglet",
     editAttachment: "Modifier la pièce jointe",
     attachmentName: "Nom",
     attach: "Joindre",

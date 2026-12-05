@@ -85,14 +85,28 @@ export function AttachmentRow({
   if (attachment.status === "missing") note += ` ${t("card.fileMissing")}`;
 
   const openLabel = t("card.openAttachment", { name: attachment.name });
+  const show = () => (canPreview ? setPreviewOpen(true) : onDownload(attachment.id, attachment.name));
+  // The tab is opened before the file is read, while the click still allows a popup.
+  async function openInTab() {
+    const tab = window.open("", "_blank");
+    const blob = await loadAttachment(attachment.id);
+    if (!tab || !blob) {
+      tab?.close();
+      onDownload(attachment.id, attachment.name);
+      return;
+    }
+    const url = URL.createObjectURL(blob.type ? blob : new Blob([blob], { type: attachment.mimeType }));
+    tab.location.href = url;
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  }
   let open = (
     <Button
       variant="icon"
       className={openClass}
-      onClick={() => (canPreview ? setPreviewOpen(true) : onDownload(attachment.id, attachment.name))}
+      onClick={() => (platform === "mobile" ? show() : void openInTab())}
       disabled={attachment.status === "missing"}
-      aria-label={canPreview ? t("card.previewName", { name: attachment.name }) : openLabel}
-      title={canPreview ? t("card.preview") : t("card.download")}
+      aria-label={t("card.openInNewTab")}
+      title={t("card.openInNewTab")}
     >
       <Icon name="external" className="size-5" />
     </Button>
@@ -131,8 +145,8 @@ export function AttachmentRow({
       </Button>
     );
 
-  return (
-    <div className="flex items-center gap-3 py-1">
+  const body = (
+    <>
       <span className="grid h-12 w-16 flex-none place-items-center overflow-hidden rounded-[3px] bg-surface-sunken text-[13px] font-bold text-ink-subtle uppercase">
         {imageUrl ? (
           <img className="size-full object-cover" src={imageUrl} alt="" />
@@ -154,6 +168,25 @@ export function AttachmentRow({
         </span>
         <span className="text-[14px] text-ink-subtle">{note}</span>
       </span>
+    </>
+  );
+
+  return (
+    <div className="flex items-center gap-3 py-1">
+      {isFile ? (
+        <button
+          type="button"
+          className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-sm border-0 bg-transparent p-0 text-left disabled:cursor-default"
+          onClick={show}
+          disabled={attachment.status === "missing"}
+          aria-label={canPreview ? t("card.previewName", { name: attachment.name }) : openLabel}
+          title={canPreview ? t("card.preview") : t("card.download")}
+        >
+          {body}
+        </button>
+      ) : (
+        <span className="flex min-w-0 flex-1 items-center gap-3">{body}</span>
+      )}
       {open}
       <Menu
         ref={menuRef}
