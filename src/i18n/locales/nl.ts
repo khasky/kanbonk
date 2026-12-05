@@ -116,6 +116,7 @@ export default {
     workspaces: "Werkruimten",
     createWorkspace: "Werkruimte maken",
     addBoardTo: "Bord toevoegen aan {name}",
+    moveBoardTitle: "Bord ‘{board}’ naar werkruimte ‘{workspace}’ verplaatsen?",
   },
   pages: {
     workspaces: "Werkruimten",

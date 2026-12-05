@@ -116,6 +116,7 @@ export default {
     workspaces: "Arbeidsområder",
     createWorkspace: "Opprett arbeidsområde",
     addBoardTo: "Legg til tavle i {name}",
+    moveBoardTitle: "Flytte tavlen «{board}» til arbeidsområdet «{workspace}»?",
   },
   pages: {
     workspaces: "Arbeidsområder",

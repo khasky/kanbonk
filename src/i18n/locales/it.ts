@@ -120,6 +120,7 @@ export default {
     workspaces: "Aree di lavoro",
     createWorkspace: "Crea area di lavoro",
     addBoardTo: "Aggiungi bacheca a {name}",
+    moveBoardTitle: "Spostare la bacheca «{board}» nello spazio di lavoro «{workspace}»?",
   },
   pages: {
     workspaces: "Aree di lavoro",

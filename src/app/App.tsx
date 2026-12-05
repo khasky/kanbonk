@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { readAiSettings, type AiSettings } from "../ai/ai";
 import { t } from "../i18n";
+import { askConfirm } from "../ui/AskDialog";
 import type { TileActions } from "../board/CardTile";
 import { CardActionsContext } from "../card/CardActionsContext";
 import { CardDialog, type TrashedCard } from "../card/CardDialog";
@@ -417,7 +418,17 @@ function App() {
                 showBoard(id);
                 setCardId(null);
               }}
-              onMoveBoard={(id, workspaceId) => boardActions.updateBoard(id, (item) => ({ ...item, workspaceId }))}
+              onMoveBoard={async (id, workspaceId) => {
+                const board = state.boards.find((item) => item.id === id);
+                const workspace = state.workspaces.find((item) => item.id === workspaceId);
+                if (!board || !workspace) return;
+                const confirmed = await askConfirm({
+                  title: t("layout.moveBoardTitle", { board: board.name, workspace: workspace.name }),
+                  confirm: t("common.move"),
+                });
+                if (confirmed) boardActions.updateBoard(id, (item) => ({ ...item, workspaceId }));
+              }}
+              onTrash={trash.requestDelete}
               navigate={navigate}
             />
             {panels.shownPanels.map((name) => (

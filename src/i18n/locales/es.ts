@@ -120,6 +120,7 @@ export default {
     workspaces: "Espacios de trabajo",
     createWorkspace: "Crear espacio de trabajo",
     addBoardTo: "Añadir tablero a {name}",
+    moveBoardTitle: "¿Mover el tablero «{board}» al espacio de trabajo «{workspace}»?",
   },
   pages: {
     workspaces: "Espacios de trabajo",

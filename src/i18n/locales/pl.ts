@@ -121,6 +121,7 @@ export default {
     workspaces: "Obszary robocze",
     createWorkspace: "Utwórz obszar roboczy",
     addBoardTo: "Dodaj tablicę do {name}",
+    moveBoardTitle: "Przenieść tablicę „{board}” do obszaru roboczego „{workspace}”?",
   },
   pages: {
     workspaces: "Obszary robocze",

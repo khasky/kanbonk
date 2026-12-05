@@ -116,6 +116,7 @@ export default {
     workspaces: "Không gian làm việc",
     createWorkspace: "Tạo không gian làm việc",
     addBoardTo: "Thêm bảng vào {name}",
+    moveBoardTitle: "Chuyển bảng “{board}” sang không gian làm việc “{workspace}”?",
   },
   pages: {
     workspaces: "Không gian làm việc",

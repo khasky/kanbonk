@@ -111,6 +111,7 @@ export default {
     workspaces: "工作區",
     createWorkspace: "建立工作區",
     addBoardTo: "新增看板至 {name}",
+    moveBoardTitle: "要將看板「{board}」移到工作區「{workspace}」嗎？",
   },
   pages: {
     workspaces: "工作區",

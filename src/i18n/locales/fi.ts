@@ -116,6 +116,7 @@ export default {
     workspaces: "Työtilat",
     createWorkspace: "Luo työtila",
     addBoardTo: "Lisää taulu työtilaan {name}",
+    moveBoardTitle: "Siirretäänkö taulu ”{board}” työtilaan ”{workspace}”?",
   },
   pages: {
     workspaces: "Työtilat",

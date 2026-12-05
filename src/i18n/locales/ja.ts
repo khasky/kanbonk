@@ -116,6 +116,7 @@ export default {
     workspaces: "ワークスペース",
     createWorkspace: "ワークスペースを作成",
     addBoardTo: "{name} にボードを追加",
+    moveBoardTitle: "ボード「{board}」をワークスペース「{workspace}」に移動しますか？",
   },
   pages: {
     workspaces: "ワークスペース",

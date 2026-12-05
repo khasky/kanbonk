@@ -116,6 +116,7 @@ export default {
     workspaces: "Arbeitsbereiche",
     createWorkspace: "Arbeitsbereich erstellen",
     addBoardTo: "Board zu {name} hinzufügen",
+    moveBoardTitle: "Board „{board}“ in den Workspace „{workspace}“ verschieben?",
   },
   pages: {
     workspaces: "Arbeitsbereiche",

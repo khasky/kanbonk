@@ -116,6 +116,7 @@ export default {
     workspaces: "Munkaterületek",
     createWorkspace: "Munkaterület létrehozása",
     addBoardTo: "Tábla hozzáadása ide: {name}",
+    moveBoardTitle: "Áthelyezi a(z) „{board}” táblát a(z) „{workspace}” munkaterületre?",
   },
   pages: {
     workspaces: "Munkaterületek",

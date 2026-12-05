@@ -28,4 +28,5 @@ export const layout = {
   workspaces: "Workspaces",
   createWorkspace: "Create workspace",
   addBoardTo: "Add board to {name}",
+  moveBoardTitle: "Move board “{board}” to workspace “{workspace}”?",
 };

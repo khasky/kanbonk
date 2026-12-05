@@ -14,6 +14,8 @@ import type { PanelName } from "../lib/uiPreferences";
 const collapsedKey = "kanbonk-sidebar-collapsed";
 /** The drag data type of a board dragged in the sidebar; its value is the board id. */
 const boardDragType = "application/x-kanbonk-board";
+/** The drag data type of a workspace dragged in the sidebar; its value is the workspace id. */
+const workspaceDragType = "application/x-kanbonk-workspace";
 
 const boardLook =
   "flex w-full items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap rounded-sm border-0 py-2 pr-2 pl-10.5 text-left text-inherit no-underline hover:bg-brand-soft";
@@ -88,6 +90,7 @@ export function Sidebar({
   onCreateBoard,
   onOpenBoard,
   onMoveBoard,
+  onTrash,
   navigate,
 }: {
   state: AppState;
@@ -101,14 +104,20 @@ export function Sidebar({
   onCreateWorkspace: () => void;
   onCreateBoard: (workspaceId: string) => void;
   onOpenBoard: (boardId: string) => void;
-  /** Moves a board, dragged onto another workspace, there. */
+  /** Moves a board, dragged onto another workspace, there; the caller confirms first. */
   onMoveBoard: (boardId: string, workspaceId: string) => void;
+  /** A board or workspace dragged onto Trash; the caller confirms before moving it to the trash. */
+  onTrash: (kind: "board" | "workspace", id: string) => void;
   navigate: (href: string) => void;
 }) {
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem(collapsedKey) === "true");
   /** The workspace a dragged board is over, highlighted as where it would land. */
   const [dropWorkspaceId, setDropWorkspaceId] = useState<string | null>(null);
+  /** A board or workspace is dragged over Trash, highlighted as where it would land. */
+  const [overTrash, setOverTrash] = useState(false);
   const dragged = (event: DragEvent) => event.dataTransfer.types.includes(boardDragType);
+  const draggedToTrash = (event: DragEvent) =>
+    event.dataTransfer.types.includes(boardDragType) || event.dataTransfer.types.includes(workspaceDragType);
   function toggle() {
     localStorage.setItem(collapsedKey, String(!collapsed));
     setCollapsed(!collapsed);
@@ -152,14 +161,35 @@ export function Sidebar({
         href="/"
         onClick={() => navigate("/")}
       />
-      <NavLink
-        icon="trash"
-        label={t("layout.trash")}
-        active={page === "trash"}
-        collapsed={collapsed}
-        href={trashHref()}
-        onClick={() => navigate(trashHref())}
-      />
+      <div
+        className={`rounded-md ${overTrash ? "bg-danger-soft outline-2 outline-danger outline-dashed" : ""}`}
+        onDragOver={(event) => {
+          if (!draggedToTrash(event)) return;
+          event.preventDefault();
+          event.dataTransfer.dropEffect = "move";
+          setOverTrash(true);
+        }}
+        onDragLeave={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOverTrash(false);
+        }}
+        onDrop={(event) => {
+          setOverTrash(false);
+          const board = event.dataTransfer.getData(boardDragType);
+          const workspace = event.dataTransfer.getData(workspaceDragType);
+          if (!board && !workspace) return;
+          event.preventDefault();
+          onTrash(board ? "board" : "workspace", board || workspace);
+        }}
+      >
+        <NavLink
+          icon="trash"
+          label={t("layout.trash")}
+          active={page === "trash"}
+          collapsed={collapsed}
+          href={trashHref()}
+          onClick={() => navigate(trashHref())}
+        />
+      </div>
       {collapsed && <hr className="mx-1.5 my-2 border-0 border-t border-line" />}
       <div
         className={
@@ -204,6 +234,12 @@ export function Sidebar({
                 onOpen={() => navigate(`/w/${workspace.id}`)}
                 aria-label={workspace.name}
                 title={collapsed ? workspace.name : undefined}
+                draggable
+                onDragStart={(event) => {
+                  event.dataTransfer.setData(workspaceDragType, workspace.id);
+                  event.dataTransfer.effectAllowed = "move";
+                }}
+                onDragEnd={() => setOverTrash(false)}
               >
                 <WorkspaceAvatar workspace={workspace} />
                 {!collapsed && <span className="truncate">{workspace.name}</span>}
@@ -232,7 +268,10 @@ export function Sidebar({
                     event.dataTransfer.setData(boardDragType, item.id);
                     event.dataTransfer.effectAllowed = "move";
                   }}
-                  onDragEnd={() => setDropWorkspaceId(null)}
+                  onDragEnd={() => {
+                    setDropWorkspaceId(null);
+                    setOverTrash(false);
+                  }}
                 >
                   <BoardSwatch board={item} />
                   {item.name}

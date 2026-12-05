@@ -116,6 +116,7 @@ export default {
     workspaces: "Çalışma alanları",
     createWorkspace: "Çalışma alanı oluştur",
     addBoardTo: "{name} alanına pano ekle",
+    moveBoardTitle: "“{board}” panosu “{workspace}” çalışma alanına taşınsın mı?",
   },
   pages: {
     workspaces: "Çalışma alanları",

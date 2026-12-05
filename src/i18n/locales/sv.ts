@@ -116,6 +116,7 @@ export default {
     workspaces: "Arbetsytor",
     createWorkspace: "Skapa arbetsyta",
     addBoardTo: "Lägg till tavla i {name}",
+    moveBoardTitle: "Flytta tavlan ”{board}” till arbetsytan ”{workspace}”?",
   },
   pages: {
     workspaces: "Arbetsytor",

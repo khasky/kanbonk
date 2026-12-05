@@ -121,6 +121,7 @@ export default {
     workspaces: "Рабочие пространства",
     createWorkspace: "Создать рабочее пространство",
     addBoardTo: "Добавить доску в {name}",
+    moveBoardTitle: "Переместить доску «{board}» в рабочее пространство «{workspace}»?",
   },
   pages: {
     workspaces: "Рабочие пространства",

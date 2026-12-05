@@ -121,6 +121,7 @@ export default {
     workspaces: "Pracovní prostory",
     createWorkspace: "Vytvořit pracovní prostor",
     addBoardTo: "Přidat nástěnku do {name}",
+    moveBoardTitle: "Přesunout nástěnku „{board}“ do pracovního prostoru „{workspace}“?",
   },
   pages: {
     workspaces: "Pracovní prostory",
