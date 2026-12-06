@@ -1058,6 +1058,13 @@ export default {
     formatXlsx: "Excel (.xlsx)",
     formatDocx: "Word (.docx)",
     formatPdf: "PDF",
+    formatHtml: "เว็บไซต์ HTML (.zip)",
+    htmlHint:
+      "ไฟล์ ZIP ที่มี index.html แสดงบอร์ดเหมือนใน Kanbonk: รายการ การ์ด และทุกอย่างในนั้น แตกไฟล์แล้วเปิด index.html หรือนำโฟลเดอร์ไปวางบนเว็บโฮสต์ใดก็ได้",
+    htmlFiles: "รวมไฟล์แนบ",
+    htmlFileNotIncluded: "ไม่ได้รวมไฟล์นี้ในการส่งออกครั้งนี้",
+    htmlExportedAt: "ส่งออกเมื่อ {time}",
+    preparing: "กำลังเตรียม…",
     formatTrelloCsv: "CSV (Trello)",
     formatTrelloJson: "JSON (Trello)",
     pdfHint: "เปิดหน้าต่างพิมพ์: เลือก “บันทึกเป็น PDF” เป็นเครื่องพิมพ์",

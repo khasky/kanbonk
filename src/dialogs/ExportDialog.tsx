@@ -25,6 +25,7 @@ import {
   saveExportSettings,
 } from "../export/exportData";
 import { buildXlsx } from "../export/xlsx";
+import { buildHtmlSite, siteData, sitePage } from "../export/htmlSite";
 import { type MessageKey, t } from "../i18n";
 import { saveFile } from "../lib/platform";
 import type { AppState } from "../model";
@@ -40,6 +41,7 @@ const formatNames: Record<ExportFormat, MessageKey> = {
   xlsx: "exporting.formatXlsx",
   docx: "exporting.formatDocx",
   pdf: "exporting.formatPdf",
+  html: "exporting.formatHtml",
   "trello-csv": "exporting.formatTrelloCsv",
   "trello-json": "exporting.formatTrelloJson",
 };
@@ -84,6 +86,8 @@ export function ExportDialog({
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [search, setSearch] = useState("");
   const [printing, setPrinting] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [sitePreview, setSitePreview] = useState("");
 
   const listIds = useMemo(
     () => new Set(scope?.lists.filter((list) => !unticked.has(list.id)).map((list) => list.id)),
@@ -101,6 +105,18 @@ export function ExportDialog({
         : undefined,
     [scope, groups, settings, title],
   );
+
+  // The site's page without files, shown as the preview of the HTML format.
+  useEffect(() => {
+    if (settings.format !== "html" || !scope) return;
+    let current = true;
+    siteData(state, scope, groups, { title: title.trim() || scope.board.name, withFiles: false })
+      .then(({ data }) => current && setSitePreview(sitePage(data)))
+      .catch((cause) => current && onError(String(cause)));
+    return () => {
+      current = false;
+    };
+  }, [settings.format, state, scope, groups, title, onError]);
 
   useEffect(() => {
     if (!printing) return;
@@ -164,6 +180,12 @@ export function ExportDialog({
         );
       case "pdf":
         return setPrinting(true);
+      case "html":
+        setBusy(true);
+        return buildHtmlSite(state, scope, groups, { title: name, withFiles: settings.siteFiles })
+          .then((blob) => save(blob, exportFileName(name, "zip")))
+          .catch((cause) => onError(t("app.fileSaveError", { name, cause: String(cause) })))
+          .finally(() => setBusy(false));
       case "trello-csv":
         return save(
           new Blob([`\ufeff${exportTrelloCsv(pickedState(state, boardId, groups), boardId)}`], {
@@ -182,6 +204,15 @@ export function ExportDialog({
   }
 
   function preview() {
+    if (settings.format === "html")
+      return (
+        <iframe
+          className="h-[60vh] w-full rounded-sm border border-line"
+          title={t("exporting.preview")}
+          sandbox="allow-scripts"
+          srcDoc={sitePreview}
+        />
+      );
     if (docModel)
       return (
         <div className="rounded-sm border border-line bg-white p-6 shadow-tile-soft">
@@ -241,6 +272,18 @@ export function ExportDialog({
             </label>
             {settings.format === "pdf" && <p className="m-0 text-[13px] text-ink-muted">{t("exporting.pdfHint")}</p>}
             {trello && <p className="m-0 text-[13px] text-ink-muted">{t("exporting.trelloHint")}</p>}
+            {settings.format === "html" && (
+              <>
+                <p className="m-0 text-[13px] text-ink-muted">{t("exporting.htmlHint")}</p>
+                <label className={optionClass}>
+                  <Checkbox
+                    checked={settings.siteFiles}
+                    onChange={(event) => change({ siteFiles: event.target.checked })}
+                  />
+                  {t("exporting.htmlFiles")}
+                </label>
+              </>
+            )}
 
             <section className="grid gap-2">
               <h3 className={sectionTitleClass}>{t("exporting.listsAndCards")}</h3>
@@ -399,7 +442,7 @@ export function ExportDialog({
               </label>
             </section>
 
-            {!trello && (
+            {!trello && settings.format !== "html" && (
               <section className="grid gap-2">
                 <h3 className={sectionTitleClass}>{t("exporting.fields")}</h3>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -496,8 +539,12 @@ export function ExportDialog({
           <Button variant="secondary" size="lg" type="button" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button variant="primary" type="button" disabled={cardCount === 0} onClick={download}>
-            {settings.format === "pdf" ? t("exporting.printPdf") : t("exporting.download")}
+          <Button variant="primary" type="button" disabled={cardCount === 0 || busy} onClick={download}>
+            {busy
+              ? t("exporting.preparing")
+              : settings.format === "pdf"
+                ? t("exporting.printPdf")
+                : t("exporting.download")}
           </Button>
         </div>
       </Dialog>

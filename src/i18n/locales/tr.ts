@@ -1087,6 +1087,13 @@ export default {
     formatXlsx: "Excel (.xlsx)",
     formatDocx: "Word (.docx)",
     formatPdf: "PDF",
+    formatHtml: "HTML sitesi (.zip)",
+    htmlHint:
+      "Panoyu Kanbonk'taki gibi gösteren index.html içeren bir ZIP: listeler, kartlar ve içlerindeki her şey. Arşivi açıp index.html dosyasını açın ya da klasörü herhangi bir web sunucusuna koyun.",
+    htmlFiles: "Ek dosyalarını dahil et",
+    htmlFileNotIncluded: "Dosya bu dışa aktarıma dahil değil",
+    htmlExportedAt: "Dışa aktarıldı: {time}",
+    preparing: "Hazırlanıyor…",
     formatTrelloCsv: "CSV (Trello)",
     formatTrelloJson: "JSON (Trello)",
     pdfHint: "Yazdırma penceresini açar: yazıcı olarak “PDF olarak kaydet”i seçin.",

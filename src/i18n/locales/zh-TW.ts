@@ -1054,6 +1054,13 @@ export default {
     formatXlsx: "Excel（.xlsx）",
     formatDocx: "Word（.docx）",
     formatPdf: "PDF",
+    formatHtml: "HTML 網站 (.zip)",
+    htmlHint:
+      "一個包含 index.html 的 ZIP，像在 Kanbonk 中一樣顯示看板：清單、卡片及其中的所有內容。解壓縮後開啟 index.html，或將資料夾放到任何網站主機上。",
+    htmlFiles: "包含附件檔案",
+    htmlFileNotIncluded: "此匯出未包含該檔案",
+    htmlExportedAt: "匯出於 {time}",
+    preparing: "正在準備…",
     formatTrelloCsv: "CSV（Trello）",
     formatTrelloJson: "JSON（Trello）",
     pdfHint: "將開啟列印對話方塊：請選擇「另存為 PDF」作為印表機。",

@@ -1105,6 +1105,13 @@ export default {
     formatXlsx: "Excel (.xlsx)",
     formatDocx: "Word (.docx)",
     formatPdf: "PDF",
+    formatHtml: "HTML-webhely (.zip)",
+    htmlHint:
+      "ZIP index.html fájllal, amely a táblát úgy mutatja, mint a Kanbonkban: listák, kártyák és minden bennük. Csomagolja ki és nyissa meg az index.html fájlt, vagy tegye a mappát bármilyen webtárhelyre.",
+    htmlFiles: "Mellékletfájlok hozzáadása",
+    htmlFileNotIncluded: "A fájl nem része ennek az exportnak",
+    htmlExportedAt: "Exportálva: {time}",
+    preparing: "Előkészítés…",
     formatTrelloCsv: "CSV (Trello)",
     formatTrelloJson: "JSON (Trello)",
     pdfHint: "Megnyitja a nyomtatási ablakot: nyomtatóként válaszd a „Mentés PDF-ként” lehetőséget.",

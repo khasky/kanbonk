@@ -1069,6 +1069,13 @@ export default {
     formatXlsx: "Excel (.xlsx)",
     formatDocx: "Word (.docx)",
     formatPdf: "PDF",
+    formatHtml: "Trang HTML (.zip)",
+    htmlHint:
+      "Tệp ZIP có index.html hiển thị bảng như trong Kanbonk: danh sách, thẻ và mọi thứ bên trong. Giải nén rồi mở index.html, hoặc đưa thư mục lên bất kỳ máy chủ web nào.",
+    htmlFiles: "Bao gồm tệp đính kèm",
+    htmlFileNotIncluded: "Tệp không có trong bản xuất này",
+    htmlExportedAt: "Đã xuất {time}",
+    preparing: "Đang chuẩn bị…",
     formatTrelloCsv: "CSV (Trello)",
     formatTrelloJson: "JSON (Trello)",
     pdfHint: "Mở hộp thoại in: chọn “Lưu dưới dạng PDF” làm máy in.",

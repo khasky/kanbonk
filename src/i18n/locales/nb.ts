@@ -1090,6 +1090,13 @@ export default {
     formatXlsx: "Excel (.xlsx)",
     formatDocx: "Word (.docx)",
     formatPdf: "PDF",
+    formatHtml: "HTML-nettsted (.zip)",
+    htmlHint:
+      "En ZIP med index.html som viser tavlen som i Kanbonk: lister, kort og alt i dem. Pakk den ut og åpne index.html, eller legg mappen på en hvilken som helst webhost.",
+    htmlFiles: "Ta med vedleggsfiler",
+    htmlFileNotIncluded: "Filen er ikke med i denne eksporten",
+    htmlExportedAt: "Eksportert {time}",
+    preparing: "Forbereder…",
     formatTrelloCsv: "CSV (Trello)",
     formatTrelloJson: "JSON (Trello)",
     pdfHint: "Åpner utskriftsvinduet: velg «Lagre som PDF» som skriver.",

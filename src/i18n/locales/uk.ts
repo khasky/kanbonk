@@ -1187,6 +1187,13 @@ export default {
     formatXlsx: "Excel (.xlsx)",
     formatDocx: "Word (.docx)",
     formatPdf: "PDF",
+    formatHtml: "HTML-сайт (.zip)",
+    htmlHint:
+      "ZIP з index.html, який показує дошку як у Kanbonk: списки, картки й усе в них. Розпакуйте його й відкрийте index.html або викладіть теку на будь-який хостинг.",
+    htmlFiles: "Включити файли вкладень",
+    htmlFileNotIncluded: "Файл не включено до цього експорту",
+    htmlExportedAt: "Експортовано {time}",
+    preparing: "Підготовка…",
     formatTrelloCsv: "CSV (Trello)",
     formatTrelloJson: "JSON (Trello)",
     pdfHint: "Відкриється вікно друку: виберіть принтер «Зберегти як PDF».",

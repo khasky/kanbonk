@@ -1153,6 +1153,13 @@ export default {
     formatXlsx: "Excel (.xlsx)",
     formatDocx: "Word (.docx)",
     formatPdf: "PDF",
+    formatHtml: "Site HTML (.zip)",
+    htmlHint:
+      "Un ZIP avec index.html qui affiche le tableau comme dans Kanbonk : listes, cartes et tout leur contenu. Décompressez-le et ouvrez index.html, ou placez le dossier sur n’importe quel hébergeur web.",
+    htmlFiles: "Inclure les fichiers joints",
+    htmlFileNotIncluded: "Fichier non inclus dans cet export",
+    htmlExportedAt: "Exporté {time}",
+    preparing: "Préparation…",
     formatTrelloCsv: "CSV (Trello)",
     formatTrelloJson: "JSON (Trello)",
     pdfHint: "Ouvre la boîte de dialogue d’impression : choisissez « Enregistrer au format PDF » comme imprimante.",

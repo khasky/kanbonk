@@ -1095,6 +1095,13 @@ export default {
     formatXlsx: "Excel (.xlsx)",
     formatDocx: "Word (.docx)",
     formatPdf: "PDF",
+    formatHtml: "HTML-site (.zip)",
+    htmlHint:
+      "Een ZIP met index.html die het bord toont zoals in Kanbonk: lijsten, kaarten en alles daarin. Pak hem uit en open index.html, of zet de map op een willekeurige webhost.",
+    htmlFiles: "Bijlagebestanden meenemen",
+    htmlFileNotIncluded: "Bestand niet opgenomen in deze export",
+    htmlExportedAt: "Geëxporteerd {time}",
+    preparing: "Voorbereiden…",
     formatTrelloCsv: "CSV (Trello)",
     formatTrelloJson: "JSON (Trello)",
     pdfHint: "Opent het afdrukvenster: kies „Opslaan als PDF” als printer.",

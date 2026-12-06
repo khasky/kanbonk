@@ -1104,6 +1104,13 @@ export default {
     formatXlsx: "Excel (.xlsx)",
     formatDocx: "Word (.docx)",
     formatPdf: "PDF",
+    formatHtml: "HTML-sivusto (.zip)",
+    htmlHint:
+      "ZIP-tiedosto, jonka index.html näyttää taulun kuten Kanbonkissa: listat, kortit ja kaiken niissä. Pura se ja avaa index.html tai vie kansio mille tahansa verkkopalvelimelle.",
+    htmlFiles: "Sisällytä liitetiedostot",
+    htmlFileNotIncluded: "Tiedosto ei sisälly tähän vientiin",
+    htmlExportedAt: "Viety {time}",
+    preparing: "Valmistellaan…",
     formatTrelloCsv: "CSV (Trello)",
     formatTrelloJson: "JSON (Trello)",
     pdfHint: "Avaa tulostusikkunan: valitse tulostimeksi ”Tallenna PDF-muodossa”.",

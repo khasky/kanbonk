@@ -5,6 +5,13 @@ export const exporting = {
   formatXlsx: "Excel (.xlsx)",
   formatDocx: "Word (.docx)",
   formatPdf: "PDF",
+  formatHtml: "HTML site (.zip)",
+  htmlHint:
+    "A ZIP with index.html that shows the board as in Kanbonk: lists, cards and everything in them. Unpack it and open index.html, or put the folder on any web host.",
+  htmlFiles: "Include attachment files",
+  htmlFileNotIncluded: "File not included in this export",
+  htmlExportedAt: "Exported {time}",
+  preparing: "Preparing…",
   formatTrelloCsv: "CSV (Trello)",
   formatTrelloJson: "JSON (Trello)",
   pdfHint: "Opens the print dialog: choose “Save as PDF” as the printer.",

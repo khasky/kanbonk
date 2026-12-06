@@ -1075,6 +1075,13 @@ export default {
     formatXlsx: "Excel（.xlsx）",
     formatDocx: "Word（.docx）",
     formatPdf: "PDF",
+    formatHtml: "HTML サイト (.zip)",
+    htmlHint:
+      "Kanbonk と同じようにボードを表示する index.html を含む ZIP です（リスト、カード、その中身すべて）。展開して index.html を開くか、フォルダーを任意のウェブホストに置いてください。",
+    htmlFiles: "添付ファイルを含める",
+    htmlFileNotIncluded: "このエクスポートにはファイルが含まれていません",
+    htmlExportedAt: "{time} にエクスポート",
+    preparing: "準備中…",
     formatTrelloCsv: "CSV（Trello）",
     formatTrelloJson: "JSON（Trello）",
     pdfHint: "印刷ダイアログが開きます。プリンターとして「PDF として保存」を選んでください。",

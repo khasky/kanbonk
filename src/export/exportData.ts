@@ -3,9 +3,9 @@ import { localDateTime } from "../lib/format";
 import type { AppState, Board, BoardList, Card, Checklist, Comment, Label, Member } from "../model";
 import { threadOrder } from "../model/comments";
 
-export type ExportFormat = "xlsx" | "docx" | "pdf" | "trello-csv" | "trello-json";
+export type ExportFormat = "xlsx" | "docx" | "pdf" | "html" | "trello-csv" | "trello-json";
 
-export const exportFormats: ExportFormat[] = ["xlsx", "docx", "pdf", "trello-csv", "trello-json"];
+export const exportFormats: ExportFormat[] = ["xlsx", "docx", "pdf", "html", "trello-csv", "trello-json"];
 
 /** Trello's formats keep Trello's own columns, so only the choice of lists, cards and filters applies to them. */
 export const isTrelloFormat = (format: ExportFormat) => format === "trello-csv" || format === "trello-json";
@@ -55,6 +55,8 @@ export interface ExportSettings {
   cover: boolean;
   pagePerList: boolean;
   style: "styled" | "plain";
+  /** The HTML site includes the attachment files and the background image. */
+  siteFiles: boolean;
 }
 
 export const defaultExportSettings: ExportSettings = {
@@ -66,6 +68,7 @@ export const defaultExportSettings: ExportSettings = {
   cover: true,
   pagePerList: false,
   style: "styled",
+  siteFiles: true,
 };
 
 const settingsKey = "kanbonk-export-settings";
@@ -87,6 +90,7 @@ export function readExportSettings(): ExportSettings {
       cover: flag(saved.cover, base.cover),
       pagePerList: flag(saved.pagePerList, base.pagePerList),
       style: pick(saved.style, ["styled", "plain"] as const, base.style),
+      siteFiles: flag(saved.siteFiles, base.siteFiles),
     };
   } catch {
     return defaultExportSettings;

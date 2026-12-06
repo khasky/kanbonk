@@ -1196,6 +1196,13 @@ export default {
     formatXlsx: "Excel (.xlsx)",
     formatDocx: "Word (.docx)",
     formatPdf: "PDF",
+    formatHtml: "Web HTML (.zip)",
+    htmlHint:
+      "ZIP se souborem index.html, který ukazuje nástěnku jako v Kanbonku: seznamy, karty a vše v nich. Rozbalte jej a otevřete index.html, nebo složku nahrajte na libovolný webový hosting.",
+    htmlFiles: "Zahrnout soubory příloh",
+    htmlFileNotIncluded: "Soubor není součástí tohoto exportu",
+    htmlExportedAt: "Exportováno {time}",
+    preparing: "Připravuje se…",
     formatTrelloCsv: "CSV (Trello)",
     formatTrelloJson: "JSON (Trello)",
     pdfHint: "Otevře okno tisku: jako tiskárnu zvolte „Uložit jako PDF“.",
