@@ -1258,7 +1258,7 @@ export default {
   mirrors: {
     mirror: "Yansıt",
     title: "Yansımalar",
-    hint: "Buradaki değişiklikler her yansımaya gider: başlık, açıklama, tarihler, kontrol listeleri, ekler, kapak, yorumlar, öncelik, etiketler ve üyeler.",
+    hint: "Burada yapılan değişiklik her aynaya gider: başlık, açıklama, tarihler, kontrol listeleri, ekler, kapak, yorumlar, öncelik, etiketler, üyeler, tamamlanma durumu ve onaylar. Her ayna kendi panosunu, listesini ve konumunu korur.",
     where: "{board} · {list}",
     unlink: "Yansıtmayı durdur",
     created: "Yansıma “{board}” panosunda, “{list}” listesinde oluşturuldu.",

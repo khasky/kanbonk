@@ -1280,7 +1280,7 @@ export default {
   mirrors: {
     mirror: "Tükrözés",
     title: "Tükrözések",
-    hint: "Az itteni változások minden tükrözésbe átkerülnek: cím, leírás, dátumok, ellenőrzőlisták, mellékletek, borító, megjegyzések, prioritás, címkék és tagok.",
+    hint: "Az itt végzett módosítás minden tükörre átkerül: cím, leírás, dátumok, ellenőrzőlisták, mellékletek, borító, megjegyzések, prioritás, címkék, tagok, kész állapot és jóváhagyások. Minden tükör megtartja saját tábláját, listáját és helyét.",
     where: "{board} · {list}",
     unlink: "Tükrözés megszüntetése",
     created: "Tükrözés létrehozva a(z) „{board}” táblán, a(z) „{list}” listában.",

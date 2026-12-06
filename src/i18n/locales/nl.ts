@@ -1269,7 +1269,7 @@ export default {
   mirrors: {
     mirror: "Spiegelen",
     title: "Spiegels",
-    hint: "Wijzigingen hier gaan naar elke spiegel: titel, beschrijving, datums, checklists, bijlagen, omslag, opmerkingen, prioriteit, labels en leden.",
+    hint: "Een wijziging hier gaat naar elke spiegel: titel, beschrijving, datums, checklists, bijlagen, omslag, opmerkingen, prioriteit, labels, leden, voltooid-status en goedkeuringen. Elke spiegel houdt zijn eigen bord, lijst en positie.",
     where: "{board} · {list}",
     unlink: "Niet meer spiegelen",
     created: "Spiegel gemaakt op bord “{board}”, lijst “{list}”.",

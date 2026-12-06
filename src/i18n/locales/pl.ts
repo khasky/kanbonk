@@ -1401,7 +1401,7 @@ export default {
   mirrors: {
     mirror: "Lustro",
     title: "Lustra",
-    hint: "Zmiany tutaj trafiają do wszystkich luster: tytuł, opis, daty, listy zadań, załączniki, okładka, komentarze, priorytet, etykiety i członkowie.",
+    hint: "Zmiana tutaj trafia do każdego lustra: tytuł, opis, daty, listy kontrolne, załączniki, okładka, komentarze, priorytet, etykiety, członkowie, stan ukończenia i zatwierdzenia. Każde lustro zachowuje własną tablicę, listę i pozycję.",
     where: "{board} · {list}",
     unlink: "Przestań odzwierciedlać",
     created: "Utworzono lustro na tablicy „{board}”, na liście „{list}”.",

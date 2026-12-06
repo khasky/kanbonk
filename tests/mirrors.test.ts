@@ -85,10 +85,16 @@ describe("mirrors", () => {
       ...item,
       name: "Task v2",
       listId: "doing",
+      doneAt: "2026-11-03T00:00:00.000Z",
       checklists: [{ ...item.checklists[0], items: [{ ...item.checklists[0].items[0], checked: true }] }],
       comments: [{ id: "c", text: "Done", author: "Ann", createdAt: "2026-11-02T00:00:00.000Z" }],
     }));
-    expect(card(state, "task")).toMatchObject({ name: "Task v2", listId: "todo", boardId: "team" });
+    expect(card(state, "task")).toMatchObject({
+      name: "Task v2",
+      listId: "todo",
+      boardId: "team",
+      doneAt: "2026-11-03T00:00:00.000Z",
+    });
     expect(card(state, "task").checklists[0].items[0].checked).toBe(true);
     expect(card(state, "task").comments.map((item) => item.text)).toEqual(["Done"]);
     expect(state.revisions[state.revisions.length - 1]).toMatchObject({ entityKind: "card", entityId: "task" });

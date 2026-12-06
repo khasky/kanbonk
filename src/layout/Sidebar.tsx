@@ -1,8 +1,8 @@
 import { type DragEvent, useState } from "react";
 import { t } from "../i18n";
 import { inboxBoardId, inboxWorkspaceId } from "../model/inbox";
-import { type AppState, backdropFill, type Board } from "../model";
-import { useFillStyle } from "../ui/useFileUrl";
+import type { AppState } from "../model";
+import { BoardSwatch } from "../ui/BoardSwatch";
 import { boardHref, trashHref } from "../lib/router";
 import { AppLink } from "../ui/AppLink";
 import { Button, buttonClass } from "../ui/Button";
@@ -69,16 +69,6 @@ function NavLink({
  * Links to Inbox, Planner, Workspaces and Trash, then every workspace with its boards. It collapses to a strip of
  * icons; the choice is remembered on this device.
  */
-/** The small square of a board's background in the list of boards. */
-function BoardSwatch({ board }: { board: Board }) {
-  return (
-    <span
-      className="h-5 w-6 flex-none rounded-[3px]"
-      style={{ background: useFillStyle(backdropFill(board)).background }}
-    />
-  );
-}
-
 export function Sidebar({
   state,
   shownPanels,

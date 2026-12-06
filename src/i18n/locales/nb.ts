@@ -1264,7 +1264,7 @@ export default {
   mirrors: {
     mirror: "Speil",
     title: "Speilinger",
-    hint: "Endringer her går til hver speiling: tittel, beskrivelse, datoer, sjekklister, vedlegg, omslag, kommentarer, prioritet, etiketter og medlemmer.",
+    hint: "En endring her går til alle speilkort: tittel, beskrivelse, datoer, sjekklister, vedlegg, omslag, kommentarer, prioritet, etiketter, medlemmer, ferdigstatus og godkjenninger. Hvert speil beholder sin egen tavle, liste og plassering.",
     where: "{board} · {list}",
     unlink: "Slutt å speile",
     created: "Speiling opprettet på tavlen «{board}», listen «{list}».",

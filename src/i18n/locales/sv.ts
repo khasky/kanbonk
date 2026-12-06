@@ -1265,7 +1265,7 @@ export default {
   mirrors: {
     mirror: "Spegla",
     title: "Speglingar",
-    hint: "Ändringar här går till varje spegling: titel, beskrivning, datum, checklistor, bilagor, omslag, kommentarer, prioritet, etiketter och medlemmar.",
+    hint: "En ändring här går till varje spegel: titel, beskrivning, datum, checklistor, bilagor, omslag, kommentarer, prioritet, etiketter, medlemmar, klar-status och godkännanden. Varje spegel behåller sin egen tavla, lista och position.",
     where: "{board} · {list}",
     unlink: "Sluta spegla",
     created: "Spegling skapad på tavlan ”{board}”, listan ”{list}”.",

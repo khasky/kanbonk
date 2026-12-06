@@ -1240,7 +1240,7 @@ export default {
   mirrors: {
     mirror: "Phản chiếu",
     title: "Bản phản chiếu",
-    hint: "Thay đổi ở đây sẽ đến mọi bản phản chiếu: tiêu đề, mô tả, ngày, việc cần làm, tệp đính kèm, ảnh bìa, bình luận, mức ưu tiên, nhãn và thành viên.",
+    hint: "Thay đổi ở đây sẽ áp dụng cho mọi bản gương: tiêu đề, mô tả, ngày, danh sách kiểm tra, tệp đính kèm, ảnh bìa, bình luận, mức ưu tiên, nhãn, thành viên, trạng thái hoàn thành và phê duyệt. Mỗi bản gương giữ bảng, danh sách và vị trí riêng.",
     where: "{board} · {list}",
     unlink: "Ngừng phản chiếu",
     created: "Đã tạo bản phản chiếu ở bảng “{board}”, danh sách “{list}”.",

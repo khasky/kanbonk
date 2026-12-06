@@ -1327,7 +1327,7 @@ export default {
   mirrors: {
     mirror: "Rispecchia",
     title: "Specchi",
-    hint: "Le modifiche qui vanno a tutti gli specchi: titolo, descrizione, date, checklist, allegati, copertina, commenti, priorità, etichette e membri.",
+    hint: "Una modifica qui arriva a ogni specchio: titolo, descrizione, date, checklist, allegati, copertina, commenti, priorità, etichette, membri, stato completato e approvazioni. Ogni specchio mantiene la propria bacheca, lista e posizione.",
     where: "{board} · {list}",
     unlink: "Smetti di rispecchiare",
     created: "Specchio creato nella bacheca “{board}”, lista “{list}”.",

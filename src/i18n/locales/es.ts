@@ -1290,7 +1290,7 @@ export default {
   mirrors: {
     mirror: "Reflejar",
     title: "Reflejos",
-    hint: "Los cambios aquí van a todos los reflejos: título, descripción, fechas, checklists, adjuntos, portada, comentarios, prioridad, etiquetas y miembros.",
+    hint: "Un cambio aquí llega a todos los espejos: título, descripción, fechas, checklists, adjuntos, portada, comentarios, prioridad, etiquetas, miembros, estado de completado y aprobaciones. Cada espejo conserva su propio tablero, lista y posición.",
     where: "{board} · {list}",
     unlink: "Dejar de reflejar",
     created: "Reflejo creado en el tablero “{board}”, lista “{list}”.",

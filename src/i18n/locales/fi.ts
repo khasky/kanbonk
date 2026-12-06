@@ -1278,7 +1278,7 @@ export default {
   mirrors: {
     mirror: "Peilaa",
     title: "Peilaukset",
-    hint: "Muutokset täällä menevät kaikkiin peilauksiin: otsikko, kuvaus, päivät, tarkistuslistat, liitteet, kansikuva, kommentit, prioriteetti, tunnisteet ja jäsenet.",
+    hint: "Täällä tehty muutos menee jokaiseen peilikorttiin: otsikko, kuvaus, päivämäärät, tarkistuslistat, liitteet, kansikuva, kommentit, prioriteetti, tunnisteet, jäsenet, valmis-tila ja hyväksynnät. Jokainen peili pitää oman taulunsa, listansa ja paikkansa.",
     where: "{board} · {list}",
     unlink: "Lopeta peilaus",
     created: "Peilaus luotu tauluun ”{board}”, listaan ”{list}”.",

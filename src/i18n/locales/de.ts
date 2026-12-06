@@ -1282,7 +1282,7 @@ export default {
   mirrors: {
     mirror: "Spiegeln",
     title: "Spiegelungen",
-    hint: "Änderungen hier gehen an jede Spiegelung: Titel, Beschreibung, Daten, Checklisten, Anhänge, Cover, Kommentare, Priorität, Labels und Mitglieder.",
+    hint: "Eine Änderung hier geht an jeden Spiegel: Titel, Beschreibung, Termine, Checklisten, Anhänge, Titelbild, Kommentare, Priorität, Labels, Mitglieder, Erledigt-Status und Freigaben. Jeder Spiegel behält sein eigenes Board, seine Liste und Position.",
     where: "{board} · {list}",
     unlink: "Spiegelung aufheben",
     created: "Spiegelung erstellt auf dem Board „{board}“, in der Liste „{list}“.",

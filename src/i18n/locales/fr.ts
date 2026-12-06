@@ -1341,7 +1341,7 @@ export default {
   mirrors: {
     mirror: "Refléter",
     title: "Reflets",
-    hint: "Les modifications ici vont à tous les reflets : titre, description, dates, checklists, pièces jointes, couverture, commentaires, priorité, étiquettes et membres.",
+    hint: "Une modification ici s’applique à chaque miroir : titre, description, dates, checklists, pièces jointes, couverture, commentaires, priorité, étiquettes, membres, état terminé et approbations. Chaque miroir garde son propre tableau, sa liste et sa position.",
     where: "{board} · {list}",
     unlink: "Ne plus refléter",
     created: "Reflet créé dans le tableau « {board} », liste « {list} ».",

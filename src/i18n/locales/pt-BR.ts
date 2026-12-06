@@ -1283,7 +1283,7 @@ export default {
   mirrors: {
     mirror: "Espelhar",
     title: "Espelhos",
-    hint: "As mudanças aqui vão para todos os espelhos: título, descrição, datas, checklists, anexos, capa, comentários, prioridade, etiquetas e membros.",
+    hint: "Uma alteração aqui vai para todos os espelhos: título, descrição, datas, checklists, anexos, capa, comentários, prioridade, etiquetas, membros, status de concluído e aprovações. Cada espelho mantém seu próprio quadro, lista e posição.",
     where: "{board} · {list}",
     unlink: "Parar de espelhar",
     created: "Espelho criado no quadro “{board}”, lista “{list}”.",

@@ -1402,7 +1402,7 @@ export default {
   mirrors: {
     mirror: "Zrcadlo",
     title: "Zrcadla",
-    hint: "Změny zde se přenesou do všech zrcadel: název, popis, data, checklisty, přílohy, obálka, komentáře, priorita, štítky a členové.",
+    hint: "Změna zde se přenese do všech zrcadel: název, popis, termíny, kontrolní seznamy, přílohy, obálka, komentáře, priorita, štítky, členové, stav dokončení a schválení. Každé zrcadlo si ponechá vlastní nástěnku, seznam a pozici.",
     where: "{board} · {list}",
     unlink: "Přestat zrcadlit",
     created: "Zrcadlo vytvořeno na nástěnce „{board}“, v seznamu „{list}“.",
