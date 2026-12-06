@@ -1,3 +1,5 @@
+import { pickableGradients } from "../../model/fill";
+
 export type Json = Record<string, unknown>;
 
 export interface ToolDefinition {
@@ -20,6 +22,11 @@ export const trashKinds = ["workspace", "board", "list", "card"];
 
 /** How two cards can be linked; see model/connections. */
 export const connectionKinds = ["blocks", "parent", "relates", "duplicates"];
+
+const gradient = str(`Gradient: ${pickableGradients.join(", ")}; empty removes it`);
+
+export const automationTriggers = ["move", "button", "due", "approved", "declined"];
+export const automationActions = ["trash", "add-label", "move-to-list"];
 
 const ids = (description: string) => ({ type: "array", items: { type: "string" }, description });
 
@@ -172,6 +179,7 @@ export const tools: ToolDefinition[] = [
         startAt: str("ISO date-time or empty"),
         dueAt: str("ISO date-time or empty"),
         color: str("Card colour #rrggbb or empty"),
+        gradient: gradient,
         priority: str("critical, high, medium, low, or empty for none"),
         done: { type: "boolean", description: "Finish (true) or reopen (false) the card" },
         labelIds: ids("Labels of the card's board; replaces the card's labels"),
@@ -246,6 +254,175 @@ export const tools: ToolDefinition[] = [
       "keepCardId",
       "dropCardId",
     ]),
+  },
+  {
+    name: "update_workspace",
+    description: "Rename a workspace or change its tile background.",
+    inputSchema: obj(
+      {
+        workspaceId: str("Workspace ID"),
+        name: str("Name"),
+        background: str("Colour #rrggbb"),
+        gradient: gradient,
+      },
+      ["workspaceId"],
+    ),
+  },
+  {
+    name: "update_board",
+    description:
+      "Change a board: name, description, background, star, card aging, required fields and what finishing a card does (as in the board's settings).",
+    inputSchema: obj(
+      {
+        boardId: str("Board ID"),
+        name: str("Name"),
+        description: str("Description"),
+        background: str("Background colour #rrggbb"),
+        gradient: gradient,
+        starred: { type: "boolean" },
+        cardAging: { type: "boolean", description: "Fade cards that have not changed for a week or more" },
+        requiredFields: {
+          type: "object",
+          description:
+            "Replaces the board's required fields: description, members, startDate, dueDate, labels, checklists, checklistsDone, blockMoves (booleans), memberIds, labelIds, checklistName, descriptionRule {op: contains|equals|starts-with, text}",
+        },
+        cardDone: {
+          type: "object",
+          description:
+            "Replaces the done settings: listId, top, markInList, checkItems, clearDue, clearLabels, clearMembers, trash, quiet",
+        },
+      },
+      ["boardId"],
+    ),
+  },
+  {
+    name: "add_board_member",
+    description: "Add a member to a board, so cards can be assigned to them or ask them for approval.",
+    inputSchema: obj({ boardId: str("Board ID"), name: str("Member name") }, ["boardId", "name"]),
+  },
+  {
+    name: "create_label",
+    description: "Create a label on a board.",
+    inputSchema: obj({ boardId: str("Board ID"), name: str("Name (may be empty)"), color: str("Colour #rrggbb") }, [
+      "boardId",
+      "color",
+    ]),
+  },
+  {
+    name: "update_label",
+    description: "Rename or recolour a label; labels shared with other boards change too.",
+    inputSchema: obj({ labelId: str("Label ID"), name: str("Name"), color: str("Colour #rrggbb") }, ["labelId"]),
+  },
+  {
+    name: "delete_label",
+    description: "Delete a label and take it off every card.",
+    inputSchema: obj({ labelId: str("Label ID") }, ["labelId"]),
+  },
+  {
+    name: "update_zone",
+    description: "Rename or recolour a zone of a board.",
+    inputSchema: obj(
+      {
+        boardId: str("Board ID"),
+        zoneId: str("Zone ID"),
+        name: str("Name"),
+        color: str("Colour #rrggbb"),
+        gradient: gradient,
+      },
+      ["boardId", "zoneId"],
+    ),
+  },
+  {
+    name: "delete_zone",
+    description: "Remove a zone; its lists stay on the board.",
+    inputSchema: obj({ boardId: str("Board ID"), zoneId: str("Zone ID") }, ["boardId", "zoneId"]),
+  },
+  {
+    name: "add_automation_rule",
+    description:
+      "Add an automation rule to a list. trigger move: when a card enters the list; due: leadMinutes before a card of the list is due; approved/declined: when its approval is decided; button: a card button. action trash, add-label (labelId) or move-to-list (targetListId).",
+    inputSchema: obj(
+      {
+        listId: str("List ID"),
+        trigger: { type: "string", enum: automationTriggers },
+        action: { type: "string", enum: automationActions },
+        name: str("Button name (button trigger)"),
+        labelId: str("Label for add-label"),
+        targetListId: str("List for move-to-list"),
+        leadMinutes: { type: "number", description: "Minutes before due (due trigger)" },
+      },
+      ["listId", "trigger", "action"],
+    ),
+  },
+  {
+    name: "delete_automation_rule",
+    description: "Remove an automation rule of a board.",
+    inputSchema: obj({ boardId: str("Board ID"), ruleId: str("Rule ID") }, ["boardId", "ruleId"]),
+  },
+  {
+    name: "unmirror_card",
+    description: "Stop a card mirroring the others; the cards stay, they just no longer change together.",
+    inputSchema: obj({ cardId: str("Card ID") }, ["cardId"]),
+  },
+  {
+    name: "update_comment",
+    description: "Change the text of a comment the agent wrote.",
+    inputSchema: obj({ cardId: str("Card ID"), commentId: str("Comment ID"), text: str("Markdown") }, [
+      "cardId",
+      "commentId",
+      "text",
+    ]),
+  },
+  {
+    name: "delete_comment",
+    description: "Delete a comment the agent wrote; replies under it stay.",
+    inputSchema: obj({ cardId: str("Card ID"), commentId: str("Comment ID") }, ["cardId", "commentId"]),
+  },
+  {
+    name: "add_link",
+    description: "Attach a web link (http or https) to a card.",
+    inputSchema: obj({ cardId: str("Card ID"), url: str("URL"), name: str("Shown name, default the host") }, [
+      "cardId",
+      "url",
+    ]),
+  },
+  {
+    name: "update_checklist",
+    description: "Rename a checklist, or add an item to it.",
+    inputSchema: obj(
+      { cardId: str("Card ID"), checklistId: str("Checklist ID"), name: str("New name"), addItem: str("Item to add") },
+      ["cardId", "checklistId"],
+    ),
+  },
+  {
+    name: "delete_checklist",
+    description: "Delete a checklist, or with itemId only that item.",
+    inputSchema: obj({ cardId: str("Card ID"), checklistId: str("Checklist ID"), itemId: str("Checklist item ID") }, [
+      "cardId",
+      "checklistId",
+    ]),
+  },
+  {
+    name: "set_approvers",
+    description:
+      "Ask these board members to approve the card (an empty list removes the request); decisions of those who stay are kept.",
+    inputSchema: obj({ cardId: str("Card ID"), memberIds: ids("Members of the card's board") }, [
+      "cardId",
+      "memberIds",
+    ]),
+  },
+  {
+    name: "decide_approval",
+    description: "Record an approver's decision on a card; an empty decision takes it back.",
+    inputSchema: obj(
+      {
+        cardId: str("Card ID"),
+        memberId: str("Approver"),
+        decision: { type: "string", enum: ["approved", "declined", ""] },
+        comment: str("Why it was declined"),
+      },
+      ["cardId", "memberId", "decision"],
+    ),
   },
   {
     name: "update_board_doc",

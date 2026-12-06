@@ -74,6 +74,91 @@ describe("MCP tools", () => {
     expect(state().revisions.length).toBeGreaterThan(0);
   });
 
+  it("edits boards, labels, zones, rules, comments, checklists, links, approvals and mirrors", () => {
+    const { call, state } = session();
+    const workspaceId = call("create_workspace", { name: "W" }).id;
+    call("update_workspace", { workspaceId, name: "Team", gradient: "gradient-ocean" });
+    expect(state().workspaces[0]).toMatchObject({ name: "Team", backgroundGradient: "gradient-ocean" });
+    const boardId = call("create_board", { workspaceId, name: "B" }).id;
+    const todo = call("create_list", { boardId, name: "Todo" }).id;
+    const done = call("create_list", { boardId, name: "Done" }).id;
+    const ann = call("add_board_member", { boardId, name: "Ann" }).id;
+    const label = call("create_label", { boardId, name: "Bug", color: "#ae2e24" }).id;
+    call("update_board", {
+      boardId,
+      name: "Board",
+      starred: true,
+      cardAging: true,
+      requiredFields: { labelIds: [label] },
+      cardDone: { listId: done },
+    });
+    expect(() => call("update_board", { boardId, requiredFields: { labelIds: ["nope"] } })).toThrow(ToolError);
+    expect(state().boards[0]).toMatchObject({
+      name: "Board",
+      starred: true,
+      cardAging: "regular",
+      cardDone: { listId: done },
+    });
+
+    call("update_label", { labelId: label, name: "Defect" });
+    expect(state().labels[0]).toMatchObject({ name: "Defect", color: "#ae2e24" });
+    const zone = call("create_zone", { boardId, name: "Z", listIds: [todo] }).id;
+    call("update_zone", { boardId, zoneId: zone, name: "Work", color: "#1f845a" });
+    expect(state().boards[0].zones).toEqual([{ id: zone, name: "Work", color: "#1f845a" }]);
+    call("delete_zone", { boardId, zoneId: zone });
+    expect(state().lists.find((item) => item.id === todo)?.zoneId).toBeUndefined();
+
+    const rule = call("add_automation_rule", { listId: done, trigger: "move", action: "add-label", labelId: label }).id;
+    expect(() => call("add_automation_rule", { listId: done, trigger: "move", action: "move-to-list" })).toThrow(
+      ToolError,
+    );
+    const cardId = call("create_card", { listId: todo, name: "A" }).id;
+    call("move_card", { cardId, listId: done });
+    expect(state().cards.find((item) => item.id === cardId)?.labelIds).toEqual([label]);
+    call("delete_automation_rule", { boardId, ruleId: rule });
+    expect(state().boards[0].automationRules).toEqual([]);
+    call("delete_label", { labelId: label });
+    expect(state().cards.find((item) => item.id === cardId)?.labelIds).toEqual([]);
+
+    const comment = call("add_comment", { cardId, text: "First" }).id;
+    call("update_comment", { cardId, commentId: comment, text: "Second" });
+    expect(state().cards.find((item) => item.id === cardId)?.comments[0].text).toBe("Second");
+    call("delete_comment", { cardId, commentId: comment });
+    expect(state().cards.find((item) => item.id === cardId)?.comments).toEqual([]);
+
+    const checklist = call("add_checklist", { cardId, name: "Steps", items: ["one"] }).id;
+    const two = call("update_checklist", { cardId, checklistId: checklist, name: "Plan", addItem: "two" }).itemId;
+    const first = state().cards.find((item) => item.id === cardId)!.checklists[0];
+    call("delete_checklist", { cardId, checklistId: checklist, itemId: first.items[0].id });
+    expect(state().cards.find((item) => item.id === cardId)?.checklists[0]).toMatchObject({
+      name: "Plan",
+      items: [{ id: two, name: "two" }],
+    });
+    call("delete_checklist", { cardId, checklistId: checklist });
+    expect(state().cards.find((item) => item.id === cardId)?.checklists).toEqual([]);
+
+    call("add_link", { cardId, url: "https://example.com/spec" });
+    expect(() => call("add_link", { cardId, url: "javascript:alert(1)" })).toThrow(ToolError);
+    expect(state().cards.find((item) => item.id === cardId)?.attachments[0]).toMatchObject({
+      name: "example.com",
+      status: "link",
+      sourceUrl: "https://example.com/spec",
+    });
+    call("update_card", { cardId, gradient: "gradient-peach" });
+    expect(state().cards.find((item) => item.id === cardId)?.cover).toEqual({ gradient: "gradient-peach" });
+
+    call("set_approvers", { cardId, memberIds: [ann] });
+    call("decide_approval", { cardId, memberId: ann, decision: "approved" });
+    expect(state().cards.find((item) => item.id === cardId)?.approvals).toMatchObject([
+      { memberId: ann, decision: "approved" },
+    ]);
+
+    const mirror = call("mirror_card", { cardId, listId: todo }).id;
+    call("unmirror_card", { cardId: mirror });
+    call("update_card", { cardId, name: "Only here" });
+    expect(state().cards.find((item) => item.id === mirror)?.name).toBe("A");
+  });
+
   it("deletes to the trash and restores the parent chain", () => {
     const { call, state } = session();
     const workspaceId = call("create_workspace", { name: "W" }).id;
@@ -201,6 +286,24 @@ describe("MCP tools", () => {
       "link_cards",
       "unlink_cards",
       "merge_cards",
+      "update_workspace",
+      "update_board",
+      "add_board_member",
+      "create_label",
+      "update_label",
+      "delete_label",
+      "update_zone",
+      "delete_zone",
+      "add_automation_rule",
+      "delete_automation_rule",
+      "unmirror_card",
+      "update_comment",
+      "delete_comment",
+      "add_link",
+      "update_checklist",
+      "delete_checklist",
+      "set_approvers",
+      "decide_approval",
       "update_board_doc",
       "delete",
       "restore",

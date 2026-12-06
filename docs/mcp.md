@@ -42,13 +42,17 @@ A relay room connects two devices, so while the agent is paired with one device,
 | `list_workspaces`, `get_board`, `get_card`, `search_cards` | Read workspaces; boards with lists (color, card limit, card count), cards, labels, members, required fields and done settings; a full card with priority, done, approvals, links, mirrors and the required fields it lacks; search with the app's operators (`board:`, `label:`, `due:`, …) |
 | `board_summary`, `get_board_doc`, `update_board_doc` | The live project state, and the board document (see [ai.md](ai.md)) |
 | `create_workspace`, `create_board`, `create_list`, `update_list`, `move_list`, `create_zone` | Structure; `update_list` renames a list, changes its color and sets its card limit |
-| `create_card` (also sub-cards via `parentCardId`), `update_card`, `move_card`, `clone_card`, `mirror_card` | Cards: dates, description, full-card colour, priority, labels, members, done (under the board's done settings); moving to any board with the board's required fields and move rules; mirrors on other boards, kept alike after every change |
+| `create_card` (also sub-cards via `parentCardId`), `update_card`, `move_card`, `clone_card`, `mirror_card` | Cards: dates, description, full-card colour or gradient, priority, labels, members, done (under the board's done settings); moving to any board with the board's required fields and move rules; mirrors on other boards, kept alike after every change |
 | `add_comment`, `add_checklist`, `set_checklist_item`, `add_dependency`, `link_cards`, `unlink_cards` | Card details; links: dependencies, sub-cards, related cards and duplicates |
+| `update_workspace`, `update_board`, `add_board_member` | Names and backgrounds (colour or gradient); the board's star, card aging, required fields and done settings; board members for assigning and approvals |
+| `create_label`, `update_label`, `delete_label` | Labels; a change to a label shared with other boards reaches them all |
+| `update_zone`, `delete_zone`, `add_automation_rule`, `delete_automation_rule` | Zones, and the board's automation rules (on move, due, approval or a card button: trash, add a label, move to a list) |
+| `update_comment`, `delete_comment`, `update_checklist`, `delete_checklist`, `add_link`, `set_approvers`, `decide_approval`, `unmirror_card` | Editing and deleting the agent's own comments; renaming checklists, adding and deleting items; web links; asking for approval and deciding it; stopping a mirror |
 | `find_duplicates`, `merge_cards` | Cards with similar meaning across boards (the app's duplicate finder) and merging a pair |
 | `delete`, `restore`, `list_trash` | The trash: deletion is restorable for the trash period (30 days by default), restore brings back parents |
 | `sync_status`, `sync_now` | Connection to the app |
 
-Read-only tools are annotated with `readOnlyHint`, `delete` and `merge_cards` with `destructiveHint`, so clients can ask before running them. Every change is a normal revision signed by the agent's device ID, so it appears in the card history and can be rolled back.
+Read-only tools are annotated with `readOnlyHint`, `delete`, the other `delete_*` tools and `merge_cards` with `destructiveHint`, so clients can ask before running them. Every change is a normal revision signed by the agent's device ID, so it appears in the card history and can be rolled back.
 
 ## Security
 

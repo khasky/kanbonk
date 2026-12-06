@@ -134,7 +134,7 @@ export async function createAgent(options: AgentOptions) {
         inputSchema: tool.inputSchema as { type: "object"; properties?: Record<string, object> },
         annotations: {
           readOnlyHint: Boolean(tool.readOnly),
-          destructiveHint: tool.name === "delete" || tool.name === "merge_cards",
+          destructiveHint: tool.name.startsWith("delete") || tool.name === "merge_cards",
         },
       })),
       ...syncTools,
