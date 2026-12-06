@@ -4,7 +4,7 @@ import { formatDateTime, t } from "../i18n";
 import { platform } from "../lib/platform";
 import { loadAttachment } from "../lib/storage";
 import { AttachmentPreview } from "./AttachmentPreview";
-import { previewKind } from "./previewKinds";
+import { isImageAttachment, previewKind, previewMimeType } from "./previewKinds";
 import { Button, buttonClass } from "../ui/Button";
 import { Input } from "../ui/Field";
 import { Icon } from "../ui/Icon";
@@ -16,14 +16,17 @@ const openClass = "size-8 flex-none";
 /** The image of an attachment, read from this device, or "" while there is none. */
 export function useImageUrl(attachment: Card["attachments"][number]) {
   const [url, setUrl] = useState("");
+  const { id, name, mimeType, status } = attachment;
   useEffect(() => {
-    if (attachment.status !== "local" || !attachment.mimeType.startsWith("image/")) return;
+    if (!isImageAttachment({ name, mimeType, status })) return;
     let objectUrl = "";
     let cancelled = false;
-    loadAttachment(attachment.id)
+    loadAttachment(id)
       .then((blob) => {
         if (!blob || cancelled) return;
-        objectUrl = URL.createObjectURL(blob);
+        objectUrl = URL.createObjectURL(
+          new Blob([blob], { type: previewMimeType("image", name, blob.type || mimeType) }),
+        );
         setUrl(objectUrl);
       })
       .catch(() => {
@@ -33,7 +36,7 @@ export function useImageUrl(attachment: Card["attachments"][number]) {
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [attachment.id, attachment.mimeType, attachment.status]);
+  }, [id, name, mimeType, status]);
   return url;
 }
 
@@ -95,7 +98,12 @@ export function AttachmentRow({
       onDownload(attachment.id, attachment.name);
       return;
     }
-    const url = URL.createObjectURL(blob.type ? blob : new Blob([blob], { type: attachment.mimeType }));
+    // A file imported without its type opens as what its extension says, not as text.
+    const type = blob.type || attachment.mimeType;
+    const kind = previewKind(attachment.name, type);
+    const url = URL.createObjectURL(
+      new Blob([blob], { type: kind ? previewMimeType(kind, attachment.name, type) : type }),
+    );
     tab.location.href = url;
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
   }

@@ -8,6 +8,7 @@ import { cardConnections, connectionGroups } from "../model/connections";
 import { backdropFill, coverFill, fillBackground, fillTextColor } from "../model/fill";
 import { listShade, readableTextColor } from "../model/labelColors";
 import { priorityName } from "../card/PriorityPicker";
+import { isImageAttachment } from "../card/previewKinds";
 import { MarkdownText } from "../ui/MarkdownText";
 import type { BoardScope, ExportGroup } from "./exportData";
 import viewerCss from "./site/viewer.css?raw";
@@ -120,7 +121,7 @@ export async function siteData(
       attachments.push({
         name: attachment.name,
         href: local ?? web,
-        image: Boolean(local) && attachment.mimeType.startsWith("image/"),
+        image: Boolean(local) && isImageAttachment(attachment),
         note: attachment.addedAt ? t("card.addedOn", { date: dateTime(attachment.addedAt) }) : "",
       });
     }

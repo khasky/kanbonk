@@ -89,9 +89,28 @@ export function previewKind(name: string, mimeType: string): PreviewKind | undef
   return byExtension[extension];
 }
 
-/** The MIME type the browser needs to render a preview, for blobs stored as application/octet-stream. */
+const imageTypes: Record<string, string> = {
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  gif: "image/gif",
+  webp: "image/webp",
+  avif: "image/avif",
+  bmp: "image/bmp",
+  ico: "image/x-icon",
+  svg: "image/svg+xml",
+};
+
+/** The MIME type the browser needs to render a preview, for blobs stored without one or as application/octet-stream. */
 export function previewMimeType(kind: PreviewKind, name: string, mimeType: string): string {
   if (kind === "pdf") return "application/pdf";
+  if (kind === "image" && !/^image\//i.test(mimeType))
+    return imageTypes[name.toLowerCase().match(/\.([a-z0-9]+)$/)?.[1] ?? ""] ?? "image/png";
   if (kind === "image" && /\.svg$/i.test(name)) return "image/svg+xml";
   return mimeType || "application/octet-stream";
+}
+
+/** An image kept on this device, known by its type or, for files imported without one, by its extension. */
+export function isImageAttachment(attachment: { status: string; name: string; mimeType: string }): boolean {
+  return attachment.status === "local" && previewKind(attachment.name, attachment.mimeType) === "image";
 }

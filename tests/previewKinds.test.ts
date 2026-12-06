@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { previewKind, previewMimeType } from "../src/card/previewKinds";
+import { isImageAttachment, previewKind, previewMimeType } from "../src/card/previewKinds";
 
 describe("attachment preview", () => {
   it("recognises previewable files by type and, for untyped files, by extension", () => {
@@ -23,5 +23,17 @@ describe("attachment preview", () => {
     expect(previewMimeType("pdf", "spec.pdf", "application/octet-stream")).toBe("application/pdf");
     expect(previewMimeType("image", "logo.svg", "")).toBe("image/svg+xml");
     expect(previewMimeType("image", "photo.png", "image/png")).toBe("image/png");
+  });
+});
+
+describe("images imported without a type", () => {
+  it("are images by their extension and open with the right type", () => {
+    expect(isImageAttachment({ status: "local", name: "Screenshot_1.png", mimeType: "" })).toBe(true);
+    expect(isImageAttachment({ status: "local", name: "photo.JPG", mimeType: "application/octet-stream" })).toBe(true);
+    expect(isImageAttachment({ status: "missing", name: "Screenshot_1.png", mimeType: "image/png" })).toBe(false);
+    expect(isImageAttachment({ status: "local", name: "notes.txt", mimeType: "" })).toBe(false);
+    expect(previewMimeType("image", "Screenshot_1.png", "")).toBe("image/png");
+    expect(previewMimeType("image", "photo.jpeg", "application/octet-stream")).toBe("image/jpeg");
+    expect(previewMimeType("image", "shot.webp", "image/webp")).toBe("image/webp");
   });
 });
