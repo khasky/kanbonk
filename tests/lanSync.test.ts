@@ -1,9 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LanSync } from "../src/sync/lanSync";
-import { loadAttachment, saveAttachment } from "../src/lib/storage";
+import { loadAttachment, type PartialFile, saveAttachment } from "../src/lib/storage";
 import { emptyState, markMediaLocal } from "../src/model";
 
-vi.mock("../src/lib/storage", () => ({ loadAttachment: vi.fn(), saveAttachment: vi.fn() }));
+const partials = new Map<string, PartialFile>();
+vi.mock("../src/lib/storage", () => ({
+  loadAttachment: vi.fn(),
+  saveAttachment: vi.fn(),
+  loadPartialFile: async (id: string) => partials.get(id),
+  savePartialFile: async (id: string, partial: PartialFile) => void partials.set(id, partial),
+  listPartialFiles: async () => [...partials.keys()],
+  deletePartialFile: async (id: string) => void partials.delete(id),
+}));
 
 interface Packet {
   type: string;
@@ -169,7 +177,66 @@ describe("LAN media transfer", () => {
       },
     });
     await receiver.requestFiles(state);
-    expect(packets).toEqual([{ type: "request-files", ids: ["attachment-1"] }]);
+    expect(packets).toEqual([{ type: "request-files", ids: ["attachment-1"], from: {} }]);
+  });
+
+  it("continues a file from the parts kept before the connection dropped", async () => {
+    const source = new Blob([new Uint8Array(7000 * 200).map((_, index) => index % 251)], { type: "image/png" });
+    const files = new Map<string, Blob>();
+    vi.mocked(loadAttachment).mockImplementation(async (id) => files.get(id));
+    vi.mocked(saveAttachment).mockImplementation(async (id, value) => void files.set(id, value));
+    const state = emptyState();
+    state.cards.push({
+      id: "card-1",
+      boardId: "board-1",
+      listId: "list-1",
+      name: "Card",
+      description: "",
+      position: 1,
+      labelIds: [],
+      checklists: [],
+      comments: [],
+      attachments: [{ id: "file-1", name: "big.png", mimeType: "image/png", size: source.size, status: "missing" }],
+    });
+    const open = (packets: Packet[]) =>
+      ({
+        readyState: "open",
+        bufferedAmount: 0,
+        send: (data: string) => packets.push(JSON.parse(data)),
+      }) as unknown as RTCDataChannel;
+    type Internals = {
+      channel: RTCDataChannel;
+      receive: (packet: unknown) => Promise<void>;
+      sendFiles: (ids: string[], from?: Record<string, unknown>) => Promise<void>;
+    };
+    const send = async (from?: Record<string, unknown>) => {
+      const packets: Packet[] = [];
+      const sender = session() as unknown as Internals;
+      sender.channel = open(packets);
+      files.set("file-1", source);
+      await sender.sendFiles(["file-1"], from);
+      files.delete("file-1");
+      return packets;
+    };
+
+    // The connection drops after 160 of 200 parts: the first 150 were kept.
+    const first = session() as unknown as Internals;
+    for (const packet of (await send()).slice(0, 161)) await first.receive(packet);
+    expect(files.has("file-1")).toBe(false);
+
+    const requests: Packet[] = [];
+    const second = session() as unknown as Internals & LanSync;
+    second.channel = open(requests);
+    await second.requestFiles(state);
+    const request = requests[0] as unknown as { ids: string[]; from: Record<string, number> };
+    expect(request.from).toEqual({ "file-1": 150 });
+    const resumed = await send(request.from);
+    expect(resumed.filter((packet) => packet.type === "file-part")).toHaveLength(50);
+    for (const packet of resumed) await second.receive(packet);
+    expect(new Uint8Array(await files.get("file-1")!.arrayBuffer())).toEqual(
+      new Uint8Array(await source.arrayBuffer()),
+    );
+    expect(partials.size).toBe(0);
   });
 
   it("reports a stalled connection attempt instead of waiting forever", async () => {

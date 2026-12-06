@@ -3,12 +3,12 @@ import { migrateLegacyState } from "../model/legacy";
 import { t } from "../i18n";
 import { attachmentStore, databaseName } from "./database";
 
-const storeNames = [attachmentStore, "backups", "settings", "app"] as const;
+const storeNames = [attachmentStore, "backups", "settings", "app", "partialFiles"] as const;
 type StoreName = (typeof storeNames)[number];
 
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(databaseName, 2);
+    const request = indexedDB.open(databaseName, 3);
     request.onupgradeneeded = () => {
       for (const store of storeNames)
         if (!request.result.objectStoreNames.contains(store)) request.result.createObjectStore(store);
@@ -63,6 +63,32 @@ export async function saveState(state: AppState): Promise<void> {
 
 export async function saveAttachment(id: string, blob: Blob): Promise<void> {
   await accessStore("attachments", "readwrite", (store) => store.put(blob, id));
+}
+
+/** The first parts of a file still arriving from another device, kept so a dropped connection resumes there. */
+export interface PartialFile {
+  total: number;
+  mimeType: string;
+  /** How many parts `data` holds. */
+  received: number;
+  data: Blob;
+}
+
+export async function savePartialFile(id: string, partial: PartialFile): Promise<void> {
+  await accessStore("partialFiles", "readwrite", (store) => store.put(partial, id));
+}
+
+export async function loadPartialFile(id: string): Promise<PartialFile | undefined> {
+  return accessStore<PartialFile | undefined>("partialFiles", "readonly", (store) => store.get(id));
+}
+
+export async function listPartialFiles(): Promise<string[]> {
+  const keys = await accessStore("partialFiles", "readonly", (store) => store.getAllKeys());
+  return keys.map(String);
+}
+
+export async function deletePartialFile(id: string): Promise<void> {
+  await accessStore("partialFiles", "readwrite", (store) => store.delete(id));
 }
 
 export async function loadAttachment(id: string): Promise<Blob | undefined> {

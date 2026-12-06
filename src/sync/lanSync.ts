@@ -1,5 +1,13 @@
 import { mediaReferences, newId, type AppState } from "../model";
-import { loadAttachment, saveAttachment } from "../lib/storage";
+import {
+  deletePartialFile,
+  listPartialFiles,
+  loadAttachment,
+  loadPartialFile,
+  type PartialFile,
+  savePartialFile,
+  saveAttachment,
+} from "../lib/storage";
 import { validState } from "../backup/backup";
 import { t } from "../i18n";
 import { sha256 } from "@noble/hashes/sha2.js";
@@ -48,9 +56,19 @@ interface Transfer {
   parts: string[];
   mimeType: string;
   total: number;
-  chunks?: Uint8Array[];
+  chunks?: Uint8Array<ArrayBuffer>[];
   received?: number;
+  /** A file's parts already kept on this device; `chunks` holds the ones received after them. */
+  saved?: Blob;
+  savedCount?: number;
 }
+
+/** The bytes of one file part; a received file is kept every `partsPerSave` parts (about 1 MB). */
+const partSize = 7000;
+const partsPerSave = 150;
+
+/** Where a headless device (with its own `files`) keeps unfinished files: in memory, for as long as it runs. */
+const memoryPartials = new Map<string, PartialFile>();
 
 async function connectionStep<T>(promise: Promise<T>): Promise<T> {
   let timeout: ReturnType<typeof setTimeout> | undefined;
@@ -335,22 +353,35 @@ export class LanSync {
       await this.sendState();
   }
 
+  /**
+   * Asks the peer for the files this device lacks. A file that was arriving when the connection dropped is asked for
+   * from the first part not yet kept (`from`), so it continues instead of starting over; unfinished files nothing
+   * refers to any more are dropped.
+   */
   async requestFiles(state: AppState) {
     const missing: string[] = [];
+    const from: Record<string, number> = {};
     const { fileIds, missingIds } = mediaReferences(state);
-    for (const id of new Set([...fileIds, ...missingIds])) if (!(await this.loadFile(id))) missing.push(id);
-    if (missing.length) this.send({ type: "request-files", ids: missing });
+    for (const id of new Set([...fileIds, ...missingIds]))
+      if (!(await this.loadFile(id))) {
+        missing.push(id);
+        const partial = await this.partials.load(id);
+        if (partial) from[id] = partial.received;
+      }
+    for (const id of await this.partials.list()) if (!missing.includes(id)) await this.partials.remove(id);
+    if (missing.length) this.send({ type: "request-files", ids: missing, from });
   }
 
-  private async sendFiles(ids: string[]) {
+  private async sendFiles(ids: string[], from: Record<string, unknown> = {}) {
     for (const id of ids) {
       const blob = await this.loadFile(id);
       if (!blob) continue;
-      const size = 7000;
-      const total = Math.max(1, Math.ceil(blob.size / size));
-      if (!(await this.send({ type: "file-start", id, total, mimeType: blob.type }))) return;
-      for (let index = 0; index < total; index++) {
-        const chunk = new Uint8Array(await blob.slice(index * size, (index + 1) * size).arrayBuffer());
+      const total = Math.max(1, Math.ceil(blob.size / partSize));
+      const requested = Number(from[id] ?? 0);
+      const first = Number.isSafeInteger(requested) && requested > 0 && requested < total ? requested : 0;
+      if (!(await this.send({ type: "file-start", id, total, mimeType: blob.type, from: first }))) return;
+      for (let index = first; index < total; index++) {
+        const chunk = new Uint8Array(await blob.slice(index * partSize, (index + 1) * partSize).arrayBuffer());
         if (!(await this.send({ type: "file-part", id, index, data: btoa(String.fromCharCode(...chunk)) }))) return;
       }
     }
@@ -403,37 +434,67 @@ export class LanSync {
         await this.handlers.onState(remote as AppState);
       }
     } else if (packet.type === "request-files") {
-      await this.sendFiles(packet.ids as string[]);
+      const from = packet.from && typeof packet.from === "object" ? (packet.from as Record<string, unknown>) : {};
+      await this.sendFiles(packet.ids as string[], from);
     } else if (packet.type === "file-start") {
+      const id = String(packet.id);
       const total = Number(packet.total);
-      this.transfers.set(String(packet.id), {
+      const mimeType = String(packet.mimeType);
+      if (!Number.isSafeInteger(total) || total < 1) return;
+      // A peer that cannot resume sends no `from` and starts over; so does a file kept for another version of it.
+      const from = Number(packet.from ?? 0);
+      const partial = from > 0 ? await this.partials.load(id) : undefined;
+      const resumes = partial && partial.received === from && partial.total === total && partial.mimeType === mimeType;
+      if (!resumes) await this.partials.remove(id);
+      this.transfers.set(id, {
         parts: [],
         total,
-        mimeType: String(packet.mimeType),
-        chunks: new Array(total),
-        received: 0,
+        mimeType,
+        chunks: [],
+        received: resumes ? from : 0,
+        saved: resumes ? partial.data : new Blob([]),
+        savedCount: resumes ? from : 0,
       });
     } else if (packet.type === "file-part") {
       const id = String(packet.id);
       const transfer = this.transfers.get(id);
-      if (!transfer?.chunks) return;
-      const index = Number(packet.index);
-      if (!Number.isInteger(index) || index < 0 || index >= transfer.total) return;
-      if (!transfer.chunks[index]) transfer.received = (transfer.received ?? 0) + 1;
-      transfer.chunks[index] = Uint8Array.from(atob(String(packet.data)), (character) => character.charCodeAt(0));
+      if (!transfer?.chunks || transfer.saved === undefined) return;
+      // Parts arrive in order over the channel; one out of place means a lost part, so the file is asked for again.
+      if (Number(packet.index) !== transfer.received) return;
+      transfer.chunks.push(Uint8Array.from(atob(String(packet.data)), (character) => character.charCodeAt(0)));
+      transfer.received = (transfer.received ?? 0) + 1;
+      const data = () =>
+        new Blob([transfer.saved ?? new Blob([]), ...(transfer.chunks ?? [])], { type: transfer.mimeType });
       if (transfer.received === transfer.total) {
         this.transfers.delete(id);
-        await (this.handlers.files?.save ?? saveAttachment)(
-          id,
-          new Blob(
-            transfer.chunks.map((chunk) => new Uint8Array(chunk)),
-            { type: transfer.mimeType },
-          ),
-        );
+        await (this.handlers.files?.save ?? saveAttachment)(id, data());
+        await this.partials.remove(id);
         this.handlers.onFile(id);
         this.handlers.onStatus(t("sync.fileReceived"));
+      } else if (transfer.received - (transfer.savedCount ?? 0) >= partsPerSave) {
+        transfer.saved = data();
+        transfer.chunks = [];
+        transfer.savedCount = transfer.received;
+        await this.partials.save(id, {
+          total: transfer.total,
+          mimeType: transfer.mimeType,
+          received: transfer.received,
+          data: transfer.saved,
+        });
       }
     }
+  }
+
+  /** Unfinished files: in IndexedDB, or in memory on a headless device. */
+  private get partials() {
+    if (!this.handlers.files)
+      return { load: loadPartialFile, save: savePartialFile, list: listPartialFiles, remove: deletePartialFile };
+    return {
+      load: async (id: string) => memoryPartials.get(id),
+      save: async (id: string, partial: PartialFile) => void memoryPartials.set(id, partial),
+      list: async () => [...memoryPartials.keys()],
+      remove: async (id: string) => void memoryPartials.delete(id),
+    };
   }
 
   private loadFile(id: string): Promise<Blob | undefined> {
