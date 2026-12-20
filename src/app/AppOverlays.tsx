@@ -23,6 +23,7 @@ import { ImportDialog } from "../dialogs/ImportDialog";
 import { SettingsDialog } from "../dialogs/SettingsDialog";
 import { SyncDialog } from "../dialogs/SyncDialog";
 import { refreshIdentity } from "../lib/identity";
+import { dataConsent } from "../lib/platform";
 import { saveLocalAuthor } from "../lib/storage";
 import {
   type Card,
@@ -323,7 +324,9 @@ export function AppOverlays({
         <AiSettingsDialog
           settings={aiSettings}
           onClose={() => overlays.close("ai")}
-          onSave={(next) => {
+          onSave={async (next) => {
+            // The key and the text of an AI action go to the provider.
+            if (next && !(await dataConsent(["authenticationInfo", "personalCommunications"]))) return;
             saveAiSettings(next);
             onAiSettings(next);
             overlays.close("ai");

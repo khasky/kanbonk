@@ -11,7 +11,7 @@ import { build } from "vite";
  * Firefox runs MV3 backgrounds as event pages (no service_worker), ignores `key`, has no externally_connectable and
  * identifies an add-on by its gecko ID.
  */
-function firefoxManifest(manifest, id) {
+function firefoxManifest(manifest, id, dataCollection) {
   const { key, background, externally_connectable, ...rest } = manifest;
   return {
     ...rest,
@@ -21,8 +21,7 @@ function firefoxManifest(manifest, id) {
         id,
         // 140: the first Firefox to read data_collection_permissions, which addons.mozilla.org requires.
         strict_min_version: "140.0",
-        // Neither add-on sends anything to its developer or a third party.
-        data_collection_permissions: { required: ["none"] },
+        data_collection_permissions: dataCollection,
       },
     },
   };
@@ -35,7 +34,7 @@ function copyIcons(outDir) {
 }
 
 /** Copies `<outRoot>/chromium` to `<outRoot>/firefox` under a Firefox manifest. */
-function browserBuilds(outRoot, id, firefoxChanges = (manifest) => manifest) {
+function browserBuilds(outRoot, id, dataCollection, firefoxChanges = (manifest) => manifest) {
   const chromium = `${outRoot}/chromium`;
   const firefox = `${outRoot}/firefox`;
   rmSync(firefox, { recursive: true, force: true });
@@ -43,7 +42,7 @@ function browserBuilds(outRoot, id, firefoxChanges = (manifest) => manifest) {
   const manifest = JSON.parse(readFileSync(`${chromium}/manifest.json`, "utf8"));
   writeFileSync(
     `${firefox}/manifest.json`,
-    `${JSON.stringify(firefoxChanges(firefoxManifest(manifest, id)), null, 2)}\n`,
+    `${JSON.stringify(firefoxChanges(firefoxManifest(manifest, id, dataCollection)), null, 2)}\n`,
   );
   console.log(`Ready in ${chromium}/ (Chromium) and ${firefox}/ (Firefox)`);
 }
@@ -73,7 +72,8 @@ async function buildTrelloImport() {
   });
   const chromiumManifest = JSON.parse(readFileSync(`${outRoot}/chromium/manifest.json`, "utf8"));
   const pages = chromiumManifest.externally_connectable.matches;
-  browserBuilds(outRoot, "kanbonk-trello-import@khasky", (manifest) => ({
+  // What it reads on trello.com goes into a file or to Kanbonk in the same browser.
+  browserBuilds(outRoot, "kanbonk-trello-import@khasky", { required: ["none"] }, (manifest) => ({
     ...manifest,
     content_scripts: [...manifest.content_scripts, { matches: pages, js: ["relay.js"] }],
   }));
@@ -86,7 +86,12 @@ const copyExtensionFiles = {
   closeBundle() {
     cpSync("extensions/kanbonk", outDir, { recursive: true });
     copyIcons(outDir);
-    browserBuilds("dist/extension", "kanbonk@khasky");
+    // Nothing leaves the browser until the user connects an AI provider or another device: dataConsent() in
+    // src/lib/platform.ts asks for these at that moment.
+    browserBuilds("dist/extension", "kanbonk@khasky", {
+      required: ["none"],
+      optional: ["authenticationInfo", "personallyIdentifyingInfo", "personalCommunications"],
+    });
   },
 };
 

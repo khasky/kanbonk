@@ -46,6 +46,7 @@ How it is put together ([`scripts/build-extension.mjs`](../scripts/build-extensi
 - Vite builds the regular app with a relative base (`./`).
 - [`extensions/kanbonk/manifest.json`](../extensions/kanbonk/manifest.json) (Manifest V3; `unlimitedStorage` keeps the browser from capping or evicting the extension's data, `downloads` lets automatic backups save to and prune `Downloads/kanbonk/backups`, and `key` pins the extension ID to `mocdkcnklkbfedhhpcbhljmiemaohemh`) and [`extensions/kanbonk/background.js`](../extensions/kanbonk/background.js) are copied next to it, plus icons from `src-tauri/icons/`.
 - The toolbar button opens `index.html` in a tab or focuses the open one.
+- Firefox asks for the user's consent before the first AI connection or device sync: `dataConsent` in [`src/lib/platform.ts`](../src/lib/platform.ts) requests the data permissions that the Firefox manifest lists as optional.
 - Routes use the URL hash (`index.html#/b/<id>`) because extension pages have no server fallback.
 
 The extension has its own storage; it syncs with other Kanbonk instances like any other device.

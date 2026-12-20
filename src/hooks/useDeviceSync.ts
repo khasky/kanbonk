@@ -21,7 +21,7 @@ import {
 } from "../sync/devices";
 import { LanSync, type Presence } from "../sync/lanSync";
 import { type AppState, markMediaLocal, rememberStateIds } from "../model";
-import { shareFile } from "../lib/platform";
+import { dataConsent, shareFile } from "../lib/platform";
 import { loadAttachment, loadState, saveAttachment } from "../lib/storage";
 import { chooseConflict, mergeStates, type SyncConflict } from "../sync/sync";
 import { t } from "../i18n";
@@ -30,6 +30,9 @@ const transportKey = "kanbonk-sync-transport";
 
 type Peer = { deviceId: string; name: string };
 type LocalRoom = { url: string; code: string };
+
+/** Boards, member names and this device's name go to the other device. */
+const syncConsent = () => dataConsent(["personallyIdentifyingInfo", "personalCommunications"]);
 
 /**
  * Sync with other devices (Wi-Fi relay, WebRTC, encrypted file packages) and with other tabs of this browser.
@@ -189,6 +192,7 @@ export function useDeviceSync({
 
   async function createOffer() {
     try {
+      if (!(await syncConsent())) return;
       setSignal(await startSession().createOffer());
       setStatus(t("hooks.offerCreated"));
     } catch (cause) {
@@ -198,6 +202,7 @@ export function useDeviceSync({
 
   async function acceptOffer() {
     try {
+      if (!(await syncConsent())) return;
       setResponse(await startSession().acceptOffer(signal));
       setStatus(t("hooks.offerAccepted"));
     } catch (cause) {
@@ -214,8 +219,9 @@ export function useDeviceSync({
     }
   }
 
-  function connectLocalRoom() {
+  async function connectLocalRoom() {
     try {
+      if (!(await syncConsent())) return;
       const server = new URL(serverUrl);
       if (server.protocol !== "http:" && server.protocol !== "https:") throw new Error(t("hooks.serverAddressHttp"));
       server.protocol = server.protocol === "https:" ? "wss:" : "ws:";

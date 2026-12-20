@@ -23,6 +23,23 @@ export const platform: Platform =
 /** Extension pages have no server that falls back to index.html, so routes live in the URL hash there. */
 export const hashRouting = platform === "extension";
 
+/**
+ * Asks for the user's consent before data of these Firefox categories leaves the browser; false if they decline.
+ * Only the Firefox extension asks, and only until it is granted. Its manifest lists the categories as optional, see
+ * scripts/build-extension.mjs. Call it before any await: Firefox accepts the request only during a user action.
+ */
+export async function dataConsent(categories: string[]): Promise<boolean> {
+  if (platform !== "extension") return true;
+  const { chrome } = globalThis as unknown as {
+    chrome: {
+      runtime: { getManifest(): { browser_specific_settings?: object } };
+      permissions: { request(permissions: { data_collection: string[] }): Promise<boolean> };
+    };
+  };
+  if (!chrome.runtime.getManifest().browser_specific_settings) return true;
+  return chrome.permissions.request({ data_collection: categories });
+}
+
 /** Saves a blob as a user-visible file. Returns false if the user cancelled the save dialog. */
 export async function saveFile(blob: Blob, name: string): Promise<boolean> {
   // Tauri WebViews (notably Android) ignore <a download>, so use the native save dialog there.
