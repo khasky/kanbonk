@@ -1,6 +1,11 @@
 import { t } from "../i18n";
 
-const extensionId = "cnmanboceimmaaghiefjagbfaajfgcmh";
+/**
+ * The ID that `key` in the extension's manifest pins for unpacked builds. The Chrome Web Store and Edge Add-ons assign
+ * IDs of their own: add them here once the first package is uploaded (docs/releasing.md).
+ */
+const extensionIds = ["cnmanboceimmaaghiefjagbfaajfgcmh"];
+let extensionId = extensionIds[0];
 
 interface BridgeReply {
   ok: boolean;
@@ -60,11 +65,16 @@ function request(message: unknown, timeout = 120_000): Promise<BridgeReply> {
 }
 
 export async function trelloBridgeAvailable(): Promise<boolean> {
-  try {
-    return (await request({ type: "probe" }, 2000)).ok;
-  } catch {
-    return false;
+  // The relay of the Firefox build needs no ID, so one try is enough there.
+  for (const id of runtime()?.sendMessage ? extensionIds : extensionIds.slice(0, 1)) {
+    extensionId = id;
+    try {
+      if ((await request({ type: "probe" }, 2000)).ok) return true;
+    } catch {
+      // Not installed under this ID.
+    }
   }
+  return false;
 }
 
 export async function downloadTrelloComments(boardId: string): Promise<unknown[]> {
