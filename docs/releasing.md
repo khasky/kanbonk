@@ -57,6 +57,41 @@ Each build job names its files `Kanbonk-<version>-<os>-<arch>[-setup].<ext>` (`s
 
 The Android job fails without the keystore: an unsigned release APK does not install. Desktop installers are unsigned, so Windows SmartScreen and macOS Gatekeeper warn on first launch.
 
+## Store submission
+
+Not automated. Kanbonk and Kanbonk Trello Import are two separate items in every store.
+
+```bash
+git checkout vX.Y.Z
+pnpm install --frozen-lockfile
+pnpm zip:store
+```
+
+| Store | Packages in `dist/store/` |
+| --- | --- |
+| Chrome Web Store, Edge Add-ons | `kanbonk-<version>-chromium.zip`, `kanbonk-trello-import-<version>-chromium.zip` |
+| Firefox Add-ons | `kanbonk-<version>-firefox.zip`, `kanbonk-trello-import-<version>-firefox.zip`, and `kanbonk-<version>-sources.zip` as the source code of both |
+
+The Chromium packages carry no manifest `key`: the stores assign their own extension ID and refuse a package with a key. The release page's ZIPs keep it, so an unpacked copy has a stable ID.
+
+What to fill in:
+
+- texts: [store-listing-copy.md](store-listing-copy.md), other languages in [store-listing-translations.md](store-listing-translations.md);
+- images: [`assets/store/kanbonk/`](../assets/store/kanbonk/) and [`assets/store/trello-import/`](../assets/store/trello-import/). `pnpm build:extension && node scripts/store-images.mjs` draws them again after the interface changes;
+- privacy policy: [PRIVACY.md](../PRIVACY.md); the Kanbonk listing links to <https://kanbonk.com/privacy>;
+- Firefox reviewer's build steps: [amo-reviewer-build.md](amo-reviewer-build.md).
+
+Kanbonk Trello Import has its own version, which `pnpm release` does not bump: raise it in `extensions/trello-import/manifest.json` whenever that extension changes, because a store refuses a version it already has.
+
+### The store IDs of Kanbonk Trello Import
+
+A Kanbonk page on localhost reaches the extension in Chromium browsers by its ID, and each store assigns a new one. Before the listing goes public:
+
+1. upload the package as a draft in the Chrome Web Store and Edge Add-ons, and copy the two IDs;
+2. add them to `extensionIds` in [`src/trello/bridge.ts`](../src/trello/bridge.ts) and release Kanbonk.
+
+Until then the store version exports ZIP archives, but Kanbonk on localhost does not find it. Firefox needs no ID.
+
 ## Not built
 
 - iOS: needs an Apple developer account and signing certificates.

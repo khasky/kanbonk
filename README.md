@@ -111,7 +111,7 @@ What each suite covers and what has been verified by hand is in [docs/testing.md
 - **AI only on request.** The assistant is off until you add your own key. The key stays on the device, and board data goes straight to the chosen provider only when you press an AI action (see [docs/ai.md](docs/ai.md#privacy)).
 - **Trusted networks only for the LAN server.** It serves the app over plain HTTP, so anyone on that network could tamper with the page before encryption starts.
 
-The design and its limits are described in [docs/sync.md](docs/sync.md).
+The design and its limits are described in [docs/sync.md](docs/sync.md), and the privacy policy of the browser extensions is in [PRIVACY.md](PRIVACY.md).
 
 ## Documentation
 
