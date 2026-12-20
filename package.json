@@ -44,6 +44,7 @@
     "build:mcp": "vite build --ssr src/mcp/agent.ts --outDir dist/mcp --emptyOutDir",
     "mcp": "node mcp/kanbonk-mcp.mjs",
     "build:extension": "tsc && node scripts/build-extension.mjs",
+    "zip:store": "pnpm build:extension && node scripts/zip-store.mjs",
     "dev:extension": "node scripts/build-extension.mjs --watch",
     "tauri": "tauri",
     "release": "commit-and-tag-version",
