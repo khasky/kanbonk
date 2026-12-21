@@ -1,4 +1,5 @@
-// Draws the images of both store listings into assets/store/ from the built extensions and a demo board:
+// Draws the images of both store listings into assets/store/ from the built extensions and a demo board, and the
+// icon of Kanbonk Trello Import into extensions/trello-import/icons/:
 //   pnpm build:extension && node scripts/store-images.mjs
 // Kanbonk is captured as the installed extension. The Trello Import panel runs its own code on a blank page at a
 // trello.com address with canned replies: nothing is requested from Trello and its interface is not shown.
@@ -254,6 +255,12 @@ async function capturePanel(browser) {
 }
 
 const icon = `data:image/png;base64,${readFileSync("src-tauri/icons/icon.png").toString("base64")}`;
+// Kanbonk Trello Import: a T of two cards, drawn like the K of Kanbonk, on blue.
+const trelloIcon = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0c66e4"/>
+  <rect x="210" y="124" width="92" height="300" rx="30" fill="#c8f07a"/>
+  <rect x="100" y="96" width="312" height="92" rx="30" fill="#fff0d5"/>
+</svg>`)}`;
 const style = `
   * { box-sizing: border-box; margin: 0; }
   body { width: 100vw; height: 100vh; overflow: hidden; color: #1a1a35; font-family: "Segoe UI", system-ui, sans-serif;
@@ -263,8 +270,8 @@ const style = `
   h1 { font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
   mark { color: inherit; background: linear-gradient(transparent 58%, #c8f07a 58%); }
   .shot { display: block; border-radius: 12px; box-shadow: 0 18px 50px rgba(26, 26, 53, .28); }`;
-const brand = (name, size) =>
-  `<div class="brand" style="font-size:${size}px;gap:${size * 0.5}px"><img src="${icon}" width="${size * 1.7}" height="${size * 1.7}" alt="">${name}</div>`;
+const brand = (name, size, image = name === "Kanbonk" ? icon : trelloIcon) =>
+  `<div class="brand" style="font-size:${size}px;gap:${size * 0.5}px"><img src="${image}" width="${size * 1.7}" height="${size * 1.7}" alt="">${name}</div>`;
 
 /** Headline above a wide view of the app. */
 const wide = (title, text, image) => `
@@ -418,11 +425,22 @@ try {
     await page.screenshot({ path });
     console.log(path);
   }
+  // The icon of Kanbonk Trello Import, in its package and for the stores.
+  mkdirSync("extensions/trello-import/icons", { recursive: true });
+  for (const [size, path] of [
+    [32, "extensions/trello-import/icons/32.png"],
+    [128, "extensions/trello-import/icons/128.png"],
+    [64, "assets/store/trello-import/icon-64.png"],
+    [300, "assets/store/trello-import/logo-300.png"],
+  ]) {
+    await page.setViewportSize({ width: size, height: size });
+    await page.setContent(`<style>${style}</style><img src="${trelloIcon}" width="${size}" style="display:block">`);
+    await page.screenshot({ path });
+    console.log(path);
+  }
   await browser.close();
-  for (const file of ["logo-300.png", "icon-64.png"])
-    copyFileSync(`assets/store/kanbonk/${file}`, `assets/store/trello-import/${file}`);
-  for (const folder of ["kanbonk", "trello-import"])
-    copyFileSync("src-tauri/icons/128x128.png", `assets/store/${folder}/icon-128.png`);
+  copyFileSync("extensions/trello-import/icons/128.png", "assets/store/trello-import/icon-128.png");
+  copyFileSync("src-tauri/icons/128x128.png", "assets/store/kanbonk/icon-128.png");
 } finally {
   rmSync(temp, { recursive: true, force: true });
 }

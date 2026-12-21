@@ -27,12 +27,6 @@ function firefoxManifest(manifest, id, dataCollection) {
   };
 }
 
-function copyIcons(outDir) {
-  mkdirSync(`${outDir}/icons`, { recursive: true });
-  copyFileSync("src-tauri/icons/32x32.png", `${outDir}/icons/32.png`);
-  copyFileSync("src-tauri/icons/128x128.png", `${outDir}/icons/128.png`);
-}
-
 /** Copies `<outRoot>/chromium` to `<outRoot>/firefox` under a Firefox manifest. */
 function browserBuilds(outRoot, id, dataCollection, firefoxChanges = (manifest) => manifest) {
   const chromium = `${outRoot}/chromium`;
@@ -51,7 +45,6 @@ async function buildTrelloImport() {
   const outRoot = "dist/trello-import";
   rmSync(outRoot, { recursive: true, force: true });
   cpSync("extensions/trello-import", `${outRoot}/chromium`, { recursive: true });
-  copyIcons(`${outRoot}/chromium`);
   // relay.js stands in for externally_connectable in Firefox; Chromium browsers message the worker directly.
   rmSync(`${outRoot}/chromium/relay.js`);
   // A content script cannot import modules: exporter.js is bundled with the ZIP writer it shares with the app.
@@ -85,7 +78,9 @@ const copyExtensionFiles = {
   name: "kanbonk-extension-files",
   closeBundle() {
     cpSync("extensions/kanbonk", outDir, { recursive: true });
-    copyIcons(outDir);
+    mkdirSync(`${outDir}/icons`, { recursive: true });
+    copyFileSync("src-tauri/icons/32x32.png", `${outDir}/icons/32.png`);
+    copyFileSync("src-tauri/icons/128x128.png", `${outDir}/icons/128.png`);
     // Nothing leaves the browser until the user connects an AI provider or another device: dataConsent() in
     // src/lib/platform.ts asks for these at that moment.
     browserBuilds("dist/extension", "kanbonk@khasky", {
