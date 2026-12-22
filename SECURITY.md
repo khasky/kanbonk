@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Kanbonk is in alpha. Only the latest version on the `main` branch receives fixes.
+Only the latest version on the `main` branch receives fixes.
 
 ## Reporting a vulnerability
 

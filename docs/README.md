@@ -13,6 +13,6 @@
 | [Trello import and export](trello.md) | move boards between Trello and Kanbonk |
 | [Platforms](platforms.md) | build or develop for web, the extension, Windows or Android |
 | [Releasing](releasing.md) | cut a release and submit the extensions to the stores (maintainers) |
-| [Testing](testing.md) | run tests, see what has been verified and what still needs checking |
+| [Testing](testing.md) | run the automated tests, the load test and the manual device checklist |
 
 Start with the [project README](../README.md) for an overview and quick start.

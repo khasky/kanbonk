@@ -77,41 +77,6 @@ Every browser origin and profile is a separate device for Kanbonk, so two device
 
 The desktop app, the extension and an Android emulator (which reaches the host as `10.0.2.2`) can join the same room.
 
-## What has been verified
-
-Last verification: November 2026.
-
-| Area | Result |
-|---|---|
-| Unit tests | 200 of 201 pass, 1 skipped; `pnpm build` passes |
-| Card features (Playwright, Chromium) | Clone below the original, sub-cards and parent hint, Markdown comments, share (QR, link, JSON, PNG, print layout), full-card color with readable text, custom label and board colors, assignee button only with a team |
-| Calendar editing (Chromium) | Drag a card to another day, resize its due date, × with confirmation |
-| Offline queue (Chromium, two devices) | Relay stopped, edits on one device show **Offline · N queued**, relay restarted, both devices reconnect on their own and the change arrives |
-| Board document and AI (Chromium, Claude API mocked) | Card links and backlinks, inbox triage creates a card with its source quote, document rewrite marks an unknown citation; requests use `claude-opus-5-5` with fallbacks |
-| MCP server | A stdio MCP client lists 27 tools and runs them; the agent pairs with the web app over the relay after the trust prompt, an agent-made board appears in the app and a rename in the app reaches the agent |
-| Heavy Trello export (14.6 MB, 1945 cards, 48 lists, 617 checklists) | Unit round trip keeps cards, lists, checklists and comments; through the UI: import and render in 679 ms, 1944 open cards on the board, JSON export with 1945 cards and 617 checklists, CSV export 1.5 MB, no page errors |
-| Web UI (Playwright, Chromium) | Workspaces → boards → lists → cards; `/w`, `/b`, `/c` addresses; card modal over the board and Esc back; visual Markdown editor saves headings and bold; drag and drop of cards within and between lists and of lists; dependency warning on delete; trash filter and restore; calendar week/month/year with a multi-day card; card by direct link as a page; rename in one tab appears in another; not-found pages |
-| Zones (Chromium) | Create a zone from the list menu, add lists, drag a list into a zone, drag a whole zone, persistence after reload, zone removal keeps lists |
-| Extension (Chromium, Edge 157) | Loads, hash routes survive reload, Wi-Fi sync with the web app |
-| Windows app ↔ Chrome | LAN sync of boards, lists, cards and a PNG attachment (SHA-256 identical), data kept after restart |
-| Android 15 emulator ↔ desktop browser | Trust prompt, data and files both ways, offline edits on both sides produce a conflict, choosing a version converges both devices, reconnect without a new trust prompt |
-| File bundles | Saved from the Android app through the system dialog, opened in the desktop browser (data and 3 files, no conflicts); a device's own bundle is rejected |
-| Internet P2P | Two isolated browser profiles on one machine connect and sync; invitations contain public (`srflx`) candidates from STUN |
-| Trello import | Several real board exports, including one with 397 cards and 431 attachments; all attachment hashes matched the originals |
-| Full backup | A real database with 456 files: 38 ZIP parts restored at once, hashes matched, data survived reload |
-
-## Not verified yet
-
-- AI with **real provider keys** (Anthropic, OpenAI, Gemini, compatible servers): requests were tested against mocked APIs only.
-- Performance on **real phones and tablets**; the load test emulates a phone with CPU throttling.
-- Sync between **physical** phones and computers on a real Wi-Fi network.
-- Sending a bundle over **Bluetooth**.
-- **Internet P2P across different networks** and NAT types. Without a TURN relay, peers behind symmetric NATs may not connect.
-- **Google Chrome** with the extension (Chrome blocks command-line extension loading; load it manually).
-- **iOS**, **macOS** and **Linux** builds.
-- Installing the Windows installers; release signing of any package.
-- Trello CSV against a live Trello export (requires Trello Premium).
-
 ## Manual device checklist
 
 Run these before a release, and report results in an issue.

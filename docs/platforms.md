@@ -2,15 +2,15 @@
 
 All platforms build from the same `src/`. Platform-specific behavior is limited to [`src/lib/platform.ts`](../src/lib/platform.ts) (see [architecture.md](architecture.md#platform-layer)).
 
-| Platform | Develop | Build | Output | Tested |
-|---|---|---|---|---|
-| Web | `pnpm dev` | `pnpm build` | `dist/web/` | yes |
-| Chrome / Edge extension | `pnpm dev:extension` | `pnpm build:extension` | `dist/extension/chromium/` | Edge 157, Chromium |
-| Firefox extension | `pnpm dev:extension` | `pnpm build:extension` | `dist/extension/firefox/` | no |
-| Windows | `pnpm tauri dev` | `pnpm tauri build` | NSIS `.exe`, `.msi` | build and LAN sync |
-| Android | `pnpm tauri android dev` | `pnpm tauri android build -- --apk` | `.apk` | Android 15 emulator |
-| macOS, Linux | `pnpm tauri dev` | `pnpm tauri build` | `.dmg`/`.app`, `.deb`/`.AppImage` | not built |
-| iOS | `pnpm tauri ios dev` | `pnpm tauri ios build` | `.ipa` | not built |
+| Platform | Develop | Build | Output |
+|---|---|---|---|
+| Web | `pnpm dev` | `pnpm build` | `dist/web/` |
+| Chrome / Edge extension | `pnpm dev:extension` | `pnpm build:extension` | `dist/extension/chromium/` |
+| Firefox extension | `pnpm dev:extension` | `pnpm build:extension` | `dist/extension/firefox/` |
+| Windows | `pnpm tauri dev` | `pnpm tauri build` | NSIS `.exe`, `.msi` |
+| Android | `pnpm tauri android dev` | `pnpm tauri android build -- --apk` | `.apk` |
+| macOS, Linux | `pnpm tauri dev` | `pnpm tauri build` | `.dmg`/`.app`, `.deb`/`.AppImage` |
+| iOS | `pnpm tauri ios dev` | `pnpm tauri ios build` | `.ipa` |
 
 Every build needs `pnpm install` first. Run `pnpm test` before shipping.
 
@@ -93,4 +93,4 @@ Notes:
 
 ## iOS
 
-Needs macOS with Xcode. Run `pnpm tauri ios init` once, then `pnpm tauri ios dev` or `pnpm tauri ios build`. iOS builds have not been made yet.
+Needs macOS with Xcode. Run `pnpm tauri ios init` once, then `pnpm tauri ios dev` or `pnpm tauri ios build`. Releases do not include an iOS build.

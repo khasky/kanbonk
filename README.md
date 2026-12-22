@@ -8,7 +8,7 @@ Local-first Kanban boards for desktop, browser and mobile. No account, no cloud,
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Version](https://img.shields.io/github/package-json/v/khasky/kanbonk?color=blue)](./package.json) [![GitHub issues](https://img.shields.io/github/issues/khasky/kanbonk)](https://github.com/khasky/kanbonk/issues) ![Platforms](https://img.shields.io/badge/platform-web%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android%20%7C%20extension-blue.svg) [![Downloads](https://img.shields.io/github/downloads/khasky/kanbonk/total)](https://github.com/khasky/kanbonk/releases) [![CI](https://github.com/khasky/kanbonk/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/khasky/kanbonk/actions/workflows/ci.yml) [![Sponsor](https://img.shields.io/badge/sponsor-%E2%9D%A4-ea4aaa.svg?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/khasky) [![Emojery](https://api.emojery.app/badge/github/khasky/kanbonk.svg)](https://emojery.app/react?t=github/khasky/kanbonk)
 
-[Features](#features) · [Install](#install) · [Build from source](#build-from-source-and-development) · [Privacy](#privacy-and-security) · [Documentation](#documentation) · [Project status](#project-status) · [Contributing](#contributing) · [Security](#security) · [Support](#support) · [License](#license)
+[Features](#features) · [Install](#install) · [Build from source](#build-from-source-and-development) · [Privacy](#privacy-and-security) · [Documentation](#documentation) · [Contributing](#contributing) · [Security](#security) · [Support](#support) · [License](#license)
 
 <img src="docs/images/board.png" width="100%" alt="A Kanbonk board with a Development zone grouping four lists">
 
@@ -100,7 +100,7 @@ pnpm test:e2e   # browser tests (Playwright)
 pnpm build      # type check and production build
 ```
 
-What each suite covers and what has been verified by hand is in [docs/testing.md](docs/testing.md).
+What each suite covers and the manual device checklist are in [docs/testing.md](docs/testing.md).
 
 ## Privacy and security
 
@@ -127,11 +127,7 @@ The design and its limits are described in [docs/sync.md](docs/sync.md), and the
 | [Backups](docs/backups.md) | Automatic snapshots, scheduled full backups, ZIP backup format |
 | [Trello import and export](docs/trello.md) | JSON, ZIP and CSV formats, the Trello import extension |
 | [Platforms](docs/platforms.md) | Building and developing for web, extension, Windows, Android |
-| [Testing](docs/testing.md) | Automated tests, what has been verified, manual device checklist |
-
-## Project status
-
-The web app, the Windows build, the Chrome/Edge extension and the Android build in an emulator have been tested. Sync between physical phones, Bluetooth transfer, peer-to-peer across different networks and iOS builds have not been verified yet. The full list is in [docs/testing.md](docs/testing.md).
+| [Testing](docs/testing.md) | Automated tests, load test, manual device checklist |
 
 ## Contributing
 
