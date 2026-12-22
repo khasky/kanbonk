@@ -2,6 +2,42 @@
 
 All notable changes are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org/) and the version scheme is [Semantic Versioning](https://semver.org/).
 
+## [0.1.2](https://github.com/khasky/kanbonk/compare/v0.1.1...v0.1.2) (2026-12-22)
+
+
+### Features
+
+* **card:** sync done state and approvals between mirrors and show mirrors with their boards ([e0b52b8](https://github.com/khasky/kanbonk/commit/e0b52b86203b49900b4f78dcc30d654f90db52cf))
+* **export:** export a board as a static HTML site with optional attachments ([50faa3d](https://github.com/khasky/kanbonk/commit/50faa3db44936b14fc16ca384e04f865559aee92))
+* **extension:** ask for consent in Firefox before AI and sync send data ([b990107](https://github.com/khasky/kanbonk/commit/b9901077e98cca4d08a16a89cd187f6fa65cb457))
+* **i18n:** show recent backup and history times as time ago ([69d020a](https://github.com/khasky/kanbonk/commit/69d020a806e0ce496af5e77f69db8809409d1180))
+* **import:** add icons to the Trello Import extension ([0ac2a8b](https://github.com/khasky/kanbonk/commit/0ac2a8baee3829e219c5f1a6784d3f25e8c4e4de))
+* **import:** give the Trello Import extension its own icon ([62fd255](https://github.com/khasky/kanbonk/commit/62fd255edadc84437255ea6f77956a4905da0e09))
+* **import:** look for the Trello Import extension under several IDs ([6cdc33e](https://github.com/khasky/kanbonk/commit/6cdc33ed2a0c61db2596e798a222122a856e8d32))
+* **layout:** move the header actions to the right and the sync badge into the app menu ([a96ce52](https://github.com/khasky/kanbonk/commit/a96ce52f114cf4e9c6c915f49253b81326141bef))
+* **layout:** open the app menu from a menu icon so it differs from the board menu ([46d4351](https://github.com/khasky/kanbonk/commit/46d4351456777949705493cd73357273b58ce20b))
+* **layout:** remove the Create button from the header ([55a3f1c](https://github.com/khasky/kanbonk/commit/55a3f1c9592cedb0f13b0119891dffb90892437e))
+* **mcp:** add tools for labels, board settings, zones, automation, comments, approvals and mirrors ([dd3ef39](https://github.com/khasky/kanbonk/commit/dd3ef390bb058be03454a2c7cf36fa8dd32fa4a6))
+* **sync:** resume a file transfer between devices after a dropped connection ([c157cf4](https://github.com/khasky/kanbonk/commit/c157cf437732159c82e7547826142a2aabb56d39))
+* **sync:** show the sync state in the device sync dialog instead of the app menu ([9d8a7b4](https://github.com/khasky/kanbonk/commit/9d8a7b4848ae437efb7b0e251a44435e8c97bc5f))
+* **trash:** drag boards and workspaces to the trash in the sidebar after a confirmation ([3c92ca5](https://github.com/khasky/kanbonk/commit/3c92ca52db94e2aeddaeca449d966a5edf3ed25e))
+* **trello:** export a Trello board as one streamed ZIP and import ZIPs of any size ([d86d67d](https://github.com/khasky/kanbonk/commit/d86d67dcf2685e9b4d9dffc6335693a1fd97833d))
+* **ui:** give lists and zones the full color picker and drop two bright gradients ([816af6f](https://github.com/khasky/kanbonk/commit/816af6fb9dd3f37f5d3fb4f9bb6c8e916aebb697))
+* **ui:** open attachments in a new tab, use the card dates popover in the table, wrap card titles ([6c5257b](https://github.com/khasky/kanbonk/commit/6c5257b3898580128ebca94572b238eab4a5b8a9))
+* **ui:** use one color picker with a hex field for boards, cards, lists and zones ([ac589ae](https://github.com/khasky/kanbonk/commit/ac589aeda02d9629a04d3105d504aec0bca0f0d2))
+
+
+### Bug Fixes
+
+* **board:** keep card shadows inside the list's scroll area ([6266baa](https://github.com/khasky/kanbonk/commit/6266baa126ddbc7684e65e361cc2e4573342adf2))
+* **card:** treat images imported without a type as images for previews, covers and new tabs ([e81fa86](https://github.com/khasky/kanbonk/commit/e81fa86718005b2d7d5693fbf668f17c8b7350a9))
+* **ui:** ring focused fields inside their border so no edge clips it ([1a6aff5](https://github.com/khasky/kanbonk/commit/1a6aff596e9aff35d0e37afe72aef886b0d32257))
+
+
+### Refactoring
+
+* **links:** remove epics and keep card links and the graph ([e1bcfc8](https://github.com/khasky/kanbonk/commit/e1bcfc87555e6818e5964b09ba6db1b88a2dc5c1))
+
 ## [0.1.1](https://github.com/khasky/kanbonk/compare/v0.1.0...v0.1.1) (2026-12-05)
 
 
