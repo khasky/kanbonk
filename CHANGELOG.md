@@ -2,6 +2,13 @@
 
 All notable changes are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org/) and the version scheme is [Semantic Versioning](https://semver.org/).
 
+## [0.1.3](https://github.com/khasky/kanbonk/compare/v0.1.2...v0.1.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* **import:** give the Trello Import extension the same version as Kanbonk ([31f9b57](https://github.com/khasky/kanbonk/commit/31f9b574b19695364355c1ba857605dc64ecc364))
+
 ## [0.1.2](https://github.com/khasky/kanbonk/compare/v0.1.1...v0.1.2) (2026-12-22)
 
 
