@@ -29,6 +29,27 @@ it("matches the browser extension ID and receives a downloaded file", async () =
   expect(sendMessage.mock.calls.every(([id]) => id === expectedId)).toBe(true);
 });
 
+it.each([
+  ["Edge Add-ons", "lfhkknbhnlnbkdldjcjhpajngjafagcp"],
+  ["Opera add-ons", "adhfhpgpijbngnfpbegkndfjokacbjlc"],
+])("finds the extension installed from %s and keeps using its ID", async (_store, storeId) => {
+  const runtime: { lastError?: { message: string }; sendMessage: unknown } = {
+    sendMessage: (id: string, message: { type: string }, callback: (reply?: unknown) => void) => {
+      runtime.lastError = id === storeId ? undefined : { message: "Receiving end does not exist." };
+      callback(
+        id !== storeId
+          ? undefined
+          : message.type === "probe"
+            ? { ok: true }
+            : { ok: true, actions: [], complete: true },
+      );
+    },
+  };
+  vi.stubGlobal("chrome", { runtime });
+  expect(await trelloBridgeAvailable()).toBe(true);
+  expect(await downloadTrelloComments("board")).toEqual([]);
+});
+
 it("assembles a file from verified chunks", async () => {
   const chunks = ["part one", " and part two", "!"];
   const file = chunks.join("");

@@ -87,7 +87,7 @@ Both extensions carry the version of the release. When a release changes nothing
 
 A Kanbonk page on localhost reaches the extension in Chromium browsers by its ID, and each store assigns a new one. Before the listing goes public:
 
-1. upload the package as a draft in the Chrome Web Store and Edge Add-ons, and copy the two IDs;
+1. upload the package as a draft in the Chrome Web Store, Edge Add-ons and Opera add-ons, and copy the IDs;
 2. add them to `extensionIds` in [`src/trello/bridge.ts`](../src/trello/bridge.ts) and release Kanbonk.
 
 Until then the store version exports ZIP archives, but Kanbonk on localhost does not find it. Firefox needs no ID.

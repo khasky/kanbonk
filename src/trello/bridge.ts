@@ -1,10 +1,14 @@
 import { t } from "../i18n";
 
 /**
- * The ID that `key` in the extension's manifest pins for unpacked builds. The Chrome Web Store and Edge Add-ons assign
- * IDs of their own: add them here once the first package is uploaded (docs/releasing.md).
+ * `key` in the extension's manifest pins the first ID for unpacked builds. Every store assigns an ID of its own: add it
+ * here once the first package is uploaded (docs/releasing.md).
  */
-const extensionIds = ["cnmanboceimmaaghiefjagbfaajfgcmh"];
+const extensionIds = [
+  "cnmanboceimmaaghiefjagbfaajfgcmh", // unpacked
+  "lfhkknbhnlnbkdldjcjhpajngjafagcp", // Edge Add-ons
+  "adhfhpgpijbngnfpbegkndfjokacbjlc", // Opera add-ons
+];
 let extensionId = extensionIds[0];
 
 interface BridgeReply {
