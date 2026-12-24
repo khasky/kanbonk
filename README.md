@@ -27,7 +27,7 @@ Everything a Kanban board needs, kept on your own devices.
 - 📅 **Calendar, graph and links** — week, month and year views where cards stretch like events; Jira-style links (sub-cards, blocks, relates, duplicates) and a graph that shows what blocks what.
 - 🔎 **Instant search** — on the board and across all workspaces, with filters such as `board:`, `label:`, `due:overdue` and `has:attachments`.
 - ⚡ **Fast on big boards** — stays responsive with thousands of cards, on phones too ([load test results](docs/testing.md#performance)).
-- 🛟 **Your data stays yours** — a 30-day trash that restores what an item needs, full revision history, version snapshots every 10 minutes and scheduled full ZIP backups with all files.
+- 💾 **Your data stays yours** — a 30-day trash that restores what an item needs, full revision history, version snapshots every 10 minutes and scheduled full ZIP backups with all files.
 - 🔄 **Sync without a cloud** — over Wi-Fi through a relay that only sees encrypted packets, peer-to-peer over the internet, or an encrypted file by Bluetooth, USB or messenger. A new device must be trusted first, and concurrent edits ask which version to keep.
 - 🤖 **AI with your own key, and agents** — Claude, ChatGPT, Gemini or any OpenAI-compatible server turns emails and notes into cards and writes the board's project document; nothing is sent without a click. An MCP server lets AI agents work on boards.
 - 📦 **Trello in and out** — import Trello JSON, CSV and ZIP archives with every attachment (the Kanbonk Trello Import extension exports a board in one click); export any board as Trello-shaped JSON or CSV.
